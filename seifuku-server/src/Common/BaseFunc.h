@@ -100,4 +100,5 @@ inline void pos2lt(POINT* pTarget, const POINT& pos, int nRange) { pTarget->x = 
 inline void posadd(POINT* pTarget, int nOffsetX, int nOffsetY) { pTarget->x += nOffsetX; pTarget->y += nOffsetY; }
 inline void possub(POINT* pTarget, int nOffsetX, int nOffsetY) { pTarget->x -= nOffsetX; pTarget->y -= nOffsetY; }
 
+#include "RuntimeNumber.h"
 #endif

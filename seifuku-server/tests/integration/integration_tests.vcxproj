@@ -34,6 +34,7 @@
     <ClCompile Include="accountgate_tests.cpp" />
     <ClCompile Include="account_standin.cpp" />
     <ClCompile Include="account_standin_tests.cpp" />
+    <ClCompile Include="ownserver_tests.cpp" />
     <ClInclude Include="account_standin.h" />
     <ClInclude Include="msggate_env.h" />
   </ItemGroup>

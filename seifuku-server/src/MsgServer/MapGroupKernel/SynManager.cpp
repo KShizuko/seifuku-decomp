@@ -191,7 +191,7 @@ OBJID CSynManager::XSynMngModify::CreateSyndicate(const CreateSyndicateInfo* pIn
 
 bool CSynManager::XSynMngModify::DestroySyndicate(OBJID idSyn)
 {
-	CHECKF (idSyn!=ID_NONE);
+	CHECKF (idSyn);
 
 	SQLBUF	szSQL;
 	sprintf(szSQL, "UPDATE cq_syndicate SET del_flag=1 WHERE id=%u LIMIT 1", idSyn);

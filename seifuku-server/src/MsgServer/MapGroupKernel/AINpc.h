@@ -194,7 +194,7 @@ public:
 	virtual bool	IsVirtuous()			{ return (m_pType->GetInt(NPCTYPEDATA_ATKUSER)&ATKUSER_RIGHTEOUS) != 0; }
 	virtual bool	IsEvil();
 	virtual bool	IsBowman()				{ return CItem::IsBowSort(GetWeaponRTypeID()); }
-	virtual bool	IsShieldEquip()			{ return CItem::IsShield(GetWeaponLTypeID()); }
+	virtual bool	IsShieldEquip()			{ return (((int)GetWeaponLTypeID()%10000000)/100000) == ITEMSORT_SHIELD; }
 	virtual bool	IsWing()				{ return (m_pType->GetInt(NPCTYPEDATA_ATKUSER)&ATKUSER_WING) != 0; }
 	int			GetData()			{ CHECKF(m_pData); return m_pData->GetInt(PETDATA_DATA); }
 

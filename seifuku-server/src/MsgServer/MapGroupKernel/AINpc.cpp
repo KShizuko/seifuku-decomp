@@ -75,7 +75,7 @@ bool CMonster::Create(PROCESS_ID idProcess, IRecordset* pRes)
 	m_pType			= MonsterType()->GetObj(idType);
 	if(!m_pType)
 	{
-		LOGERROR("Bad monster type [%d]", idType);
+		LOGWARNING("Bad monster type [%d]", idType);
 		return false;
 	}
 
@@ -679,7 +679,7 @@ bool CMonster::AutoSkillAttack(IRole* pTarget)
 	if(!m_pMagicType)
 	{
 		if(m_pType)
-			::LogSave("CMonster::AutoSkillAttack() MonsterType id=%u, name=%s, magic_type=%u at %s, %d", m_pType->GetID(), m_pType->GetStr(NPCTYPEDATA_NAME), GetMagicType(), __FILE__, __LINE__);
+			LOGERROR("CMonster::AutoSkillAttack() MonsterType id=%u, name=%s, magic_type=%u at %s, %d", m_pType->GetID(), m_pType->GetStr(NPCTYPEDATA_NAME), GetMagicType(), __FILE__, __LINE__);
 		return false;
 	}
 	switch(m_pMagicType->GetInt(MAGICTYPEDATA_SORT))
@@ -750,7 +750,7 @@ bool CMonster::AdditionMagic(int nLifeLost, int nDamage)
 	if(!m_pMagicType)
 	{
 		if(m_pType)
-			::LogSave("CMonster::AutoSkillAttack() MonsterType id=%u, name=%s, magic_type=%u at %s, %d", m_pType->GetID(), m_pType->GetStr(NPCTYPEDATA_NAME), GetMagicType(), __FILE__, __LINE__);
+			LOGERROR("CMonster::AutoSkillAttack() MonsterType id=%u, name=%s, magic_type=%u at %s, %d", m_pType->GetID(), m_pType->GetStr(NPCTYPEDATA_NAME), GetMagicType(), __FILE__, __LINE__);
 		return false;
 	}
 	switch(m_pMagicType->GetInt(MAGICTYPEDATA_SORT))
@@ -879,7 +879,7 @@ void CMonster::ProcessBomb()
 		for (int i = 0; i < (int)setRole.size(); i++)
 		{
 			setPower[i] = setRole[i]->BeAttackEx(QueryRole(), setPower[i], true);
-			int nLifeLost = __min(setRole[i]->GetLife(), setPower[i]);
+			int nLifeLost = setRole[i]->GetLife();	nLifeLost = __min(nLifeLost, setPower[i]);
 			if(nLifeLost <= 0)
 				continue;
 
@@ -1218,7 +1218,7 @@ bool CMonster::DropMoney(DWORD dwMoney, OBJID idOwner)
 			}
 			else
 			{
-				::LogSave("CMonster::DropMoney(): monster_type[%d], dwMoney[%u].", GetType(), dwMoney);
+				LOGWARNING("CMonster::DropMoney(): monster_type[%d], dwMoney[%u].", GetType(), dwMoney);
 				pMapItem->ReleaseByOwner();
 			}
 		}
@@ -1247,7 +1247,7 @@ bool CMonster::DropItem(OBJID idItemType, OBJID idOwner)
 			}
 			else
 			{
-				::LogSave("CMonster::DropItem(): monster_type[%d], item_type[%u].", GetType(), idItemType);
+				LOGWARNING("CMonster::DropItem(): monster_type[%d], item_type[%u].", GetType(), idItemType);
 				pMapItem->ReleaseByOwner();
 			}
 		}
@@ -1337,7 +1337,7 @@ bool CMonster::DropEquipment (DWORD dwValue, OBJID idOwner, DWORD dwQuality )
 				}
 				else
 				{
-					::LogSave("CMonster::DropEquipment(): monster_type[%d], item_type[%u].", GetType(), info.idType);
+					LOGWARNING("CMonster::DropEquipment(): monster_type[%d], item_type[%u].", GetType(), info.idType);
 					pMapItem->ReleaseByOwner();
 					return false;
 				}

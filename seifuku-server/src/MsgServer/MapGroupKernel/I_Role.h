@@ -141,8 +141,8 @@ enum {	MOVEMODE_WALK=0,
 		MOVEMODE_RUN_DIR7 = 27,
 };
 
-const int _DELTA_X[9]={ 0, -1, -1, -1, 0, 1, 1, 1, 0 };
-const int _DELTA_Y[9]={ 1, 1, 0, -1, -1, -1, 0, 1, 0 };
+const int _DELTA_X[8]={ 0, -1, -1, -1, 0, 1, 1, 1 };
+const int _DELTA_Y[8]={ 1, 1, 0, -1, -1, -1, 0, 1 };
 const int MAX_DIRSIZE = 8;
 inline int GetDirByPos(int nFromX, int nFromY, int nToX, int nToY)
 {

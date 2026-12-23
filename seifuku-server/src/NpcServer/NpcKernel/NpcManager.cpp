@@ -108,7 +108,7 @@ OBJID CNpcManager::SpawnNewNpcID()
 	else
 	{
 		m_idLastNewNpc = MONSTERID_FIRST;
-		::LogSave("CNpcManager::SpawnNewNpcID() MONSTER ID space wrapped at %s, %d", __FILE__, __LINE__);
+		LOGERROR("CNpcManager::SpawnNewNpcID() MONSTER ID space wrapped at %s, %d", __FILE__, __LINE__);
 		return m_idLastNewNpc;
 	}
 }

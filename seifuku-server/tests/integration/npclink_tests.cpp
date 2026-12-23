@@ -2,6 +2,7 @@
 #include <windows.h>
 #include "CppUnitTest.h"
 #include "mysql.h"
+#include "ownserver.h"
 #include "realmaps.h"
 #include <stdio.h>
 #include <string.h>
@@ -58,6 +59,12 @@ namespace
 			std::string s = std::string("MariaDB not reachable (tools\\db.ps1 start): ") + mysql_error(h);
 			mysql_close(h);
 			Fail(s);
+		}
+		std::string strRefusal = OwnServerRefusal(h);
+		if(!strRefusal.empty())
+		{
+			mysql_close(h);
+			Fail(strRefusal);
 		}
 		return h;
 	}

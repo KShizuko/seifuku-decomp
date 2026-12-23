@@ -17,9 +17,9 @@ CSynWorldManager::CSynWorldManager()
 
 CSynWorldManager::~CSynWorldManager()
 {
-	SAFE_RELEASE (m_setSyn);
+	if(m_setSyn) m_setSyn->Release();
 
-	SAFE_RELEASE (m_pDefault);
+	if(m_pDefault) m_pDefault->Release();
 }
 bool CSynWorldManager::Create(IDatabase* pDb)
 {

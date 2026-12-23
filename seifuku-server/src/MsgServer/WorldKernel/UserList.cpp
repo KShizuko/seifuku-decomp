@@ -243,7 +243,7 @@ bool CUserList::LogoutUser(SOCKET_ID idSocket)
 		InterlockedIncrement(&g_stat.nLogoutPlayers);
 	}
 	{
-		SAFE_DELETE(m_setUser[idSocket]);
+		if(m_setUser[idSocket]) delete m_setUser[idSocket];
 		m_setUser[idSocket] = NULL;
 		return true;
 	}

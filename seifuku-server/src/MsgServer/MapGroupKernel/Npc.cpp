@@ -46,7 +46,7 @@ CNpc::~CNpc()
 		m_pMap->LeaveRoom(QueryMapThing(), WITH_BLOCK);
 	}
 
-	SAFE_RELEASE (m_setStatus);
+	if (m_setStatus)	m_setStatus->Release();
 
 	if(m_pData)
 	{
@@ -782,7 +782,7 @@ void CNpc::SetStatus(int nStatus, bool bSynchro)
 	if(bSynchro && dwOldEffect != GetEffect(0))
 	{
 		CMsgUserAttrib msg;
-		IF_OK(msg.Create(GetID(), _USERATTRIB_KEEPEFFECT, GetEffect(0)))
+		IF_OK(msg.Create(GetID(), _USERATTRIB_KEEPEFFECT, GetEffect()))
 			BroadcastRoomMsg(&msg, INCLUDE_SELF);
 	}
 }
@@ -918,7 +918,7 @@ void CNpc::ClsStatus(int nStatus, bool bSynchro)
 	if(bSynchro && dwOldEffect != GetEffect(0))
 	{
 		CMsgUserAttrib msg;
-		IF_OK(msg.Create(GetID(), _USERATTRIB_KEEPEFFECT, GetEffect(0)))
+		IF_OK(msg.Create(GetID(), _USERATTRIB_KEEPEFFECT, GetEffect()))
 			BroadcastRoomMsg(&msg, INCLUDE_SELF);
 	}
 }

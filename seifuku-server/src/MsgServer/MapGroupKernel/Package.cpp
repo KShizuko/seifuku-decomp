@@ -35,7 +35,7 @@ bool CPackage::Create(int nType, OBJID idOwner, OBJID idPlayer, IDatabase* pDb)
 	IRecordset* pRes = pDb->CreateNewRecordset(szSQL, false);
 	if(!pRes)
 		return true;
-	for(int i = 0; i < pRes->RecordCount(); i++,pRes->MoveNext())
+	for(int i = 0; i < (int)pRes->RecordCount(); i++,pRes->MoveNext())
 	{
 		CItemPtr pItem = CItem::CreateNew();
 		MYASSERT(pItem);

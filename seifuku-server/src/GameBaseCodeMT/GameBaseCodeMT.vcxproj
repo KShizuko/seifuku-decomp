@@ -26,8 +26,8 @@
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="source\mydatabase.cpp" />
-    <ClCompile Include="source\myrecordset.cpp" />
+    <ClCompile Include="source\MyDatabase.cpp" />
+    <ClCompile Include="source\MyRecordset.cpp" />
     <ClCompile Include="source\MyRecord.cpp" />
     <ClCompile Include="source\MyConstRecord.cpp" />
     <ClCompile Include="source\MyField.cpp" />
@@ -40,7 +40,7 @@
     <ClInclude Include="source\mydatabase.h" />
     <ClInclude Include="source\myrecordset.h" />
     <ClInclude Include="source\myrecord.h" />
-    <ClInclude Include="source\myConstrecord.h" />
+    <ClInclude Include="source\MyConstRecord.h" />
     <ClInclude Include="source\MyField.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

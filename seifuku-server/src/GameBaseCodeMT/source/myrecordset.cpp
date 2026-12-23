@@ -279,7 +279,7 @@ bool CMyRecordset::Open(const char * szSQL)
 			return false;
 
 		int nLen = strlen(szSQL);
-		char * p,* sz= strstr((char*)szSQL, "FROM");
+		char * p = (char*)szSQL,* sz= strstr((char*)szSQL, "FROM");
 		int nSize = 0;
 		if(sz == NULL)
 			sz= strstr((char*)szSQL, "from");

@@ -2,6 +2,7 @@
 #include "CppUnitTest.h"
 #include "mysql.h"
 #include "Mydb.h"
+#include "ownserver.h"
 #include <string.h>
 
 using namespace Microsoft::VisualStudio::CppUnitTestFramework;
@@ -25,6 +26,12 @@ namespace
 			wchar_t wsz[512];
 			mbstowcs(wsz, szMsg, 511);
 			Assert::Fail(wsz);
+		}
+		std::string strRefusal = OwnServerRefusal(h);
+		if(!strRefusal.empty())
+		{
+			mysql_close(h);
+			Assert::Fail(std::wstring(strRefusal.begin(), strRefusal.end()).c_str());
 		}
 		return h;
 	}

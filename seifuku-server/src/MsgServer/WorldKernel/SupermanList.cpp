@@ -99,7 +99,7 @@ bool CSupermanList::AddMember(OBJID idUser, int nNumber)
 	{
 		SynchroInfo(m_setUser[SUPERMAN_SIZE].id, RANK_0);
 		DeleteInfo(m_setUser[SUPERMAN_SIZE].id);
-		m_setUser.resize(SUPERMAN_SIZE);
+		m_setUser.resize(SUPERMAN_SIZE, info);
 	}
 
 	if(nOldRank != nNewRank)
@@ -198,7 +198,8 @@ void CSupermanList::SendList(OBJID idUser, int idx, int nNumber, OBJID idxTask)
 		CMsgDialog	msg;
 		IF_OK(msg.Create(MSGDIALOG_TEXT, STR_KO_LIST_TITLE, INDEX_NONE, nData))
 			pUser->SendMsg(&msg);
-		IF_OK_(msg.Create(MSGDIALOG_TEXT, "-------------------------", INDEX_NONE, nData))
+		BOOL	ret = msg.Create(MSGDIALOG_TEXT, "-------------------------", INDEX_NONE, nData);
+		IF_OK_(ret)
 			pUser->SendMsg(&msg);
 	}
 	for(i = idx; i < idx+nNumber && i < (int)m_setUser.size(); i++)
@@ -216,7 +217,8 @@ void CSupermanList::SendList(OBJID idUser, int idx, int nNumber, OBJID idxTask)
 	{
 		int		nData = 0;
 		CMsgDialog	msg;
-		IF_OK_(msg.Create(MSGDIALOG_TEXT, "-------------------------", INDEX_NONE, nData))
+		BOOL	ret = msg.Create(MSGDIALOG_TEXT, "-------------------------", INDEX_NONE, nData);
+		IF_OK_(ret)
 			pUser->SendMsg(&msg);
 	}
 	if(i >= idx+nNumber)

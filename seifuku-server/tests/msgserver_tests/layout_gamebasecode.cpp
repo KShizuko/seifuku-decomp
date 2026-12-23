@@ -11,7 +11,7 @@
 #define protected public
 #include "mydb.h"
 #include "MyThread.h"
-#include "myConstrecord.h"
+#include "MyConstRecord.h"
 #include "mydatabase.h"
 #include "myrecord.h"
 #include "myrecordset.h"

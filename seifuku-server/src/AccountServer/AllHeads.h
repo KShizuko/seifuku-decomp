@@ -4,6 +4,8 @@
 #include "StdAfx.h"
 #include <assert.h>
 #include <afxmt.h>
+#include "../Common/RuntimeNumber.h"
+#include "AccountClock.h"
 
 #include "Typedef.h"
 #ifdef	ENCRYPT

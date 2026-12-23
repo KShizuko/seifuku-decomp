@@ -1736,6 +1736,27 @@ public:
 		});
 	}
 
+	TEST_METHOD(S1106_NegativeProfferFromTheDatabase)
+	{
+		Twice([&]()
+		{
+			auto member = [](unsigned long idUser)
+			{
+				MYSQL* h = Connect(GATE_DB);
+				Exec(h, "INSERT cq_synattr SET id=" + std::to_string(idUser) + ", syn_id=8, rank=50, proffer=4294967289");
+				mysql_close(h);
+			};
+			Player a;
+			NewPlayer(a, "Syn", NULL, member);
+			Drain(a);
+			GameMsg msg;
+			Assert::IsTrue(a.client.Send(Msg1107(12, 0)));
+			Assert::IsTrue(Expect(a, msg, [](const GameMsg& m) { return m.usType == 1106; }), L"no syndicate attributes");
+			Assert::AreEqual(8, (int)Get32(msg.buf, 4));
+			Assert::AreEqual(-7, (int)Get32(msg.buf, 8), L"the proffer read from the unsigned column");
+		});
+	}
+
 	TEST_METHOD(S1027_GemEmbed)
 	{
 		Twice([&]()

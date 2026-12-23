@@ -601,7 +601,7 @@ bool CUser::AddAttrib(int idxAttr, __int64 i64Data, int nSynchro, DWORD* pMask)
 			{
 				IF_NOT (nDataTemp >= 0)
 					return false;
-				m_data.SetLev(__min(g_nMaxLevel, this->GetLev() + nDataTemp), true);
+				int nNewLev = this->GetLev() + nDataTemp;	m_data.SetLev(__min(g_nMaxLevel, nNewLev), true);
 			}
 			break;
 		case	_USERATTRIB_MONEY:
@@ -2276,7 +2276,7 @@ __int64	CUser::CalcExpLostOfDeath (IRole* pKiller)
 			}
 			else
 			{
-				if (pSyn->IsWhiteSynMapOwner() || pSyn->IsBlackSynMapOwner())
+				if (pSyn->IsWhiteSynMapOwner() || pSyn->IsWhiteSynMapOwner())
 				{
 					nDecPercent = 20;
 				}
@@ -2589,8 +2589,8 @@ void CUser::ProcessPk (CUser* pTargetUser)
 
 				this->ResetWantedInfo();
 
-				CMsgName msg;
-				IF_OK_ (msg.Create(NAMEACT_WANTED, ""))
+				CMsgName msg;	BOOL ret = msg.Create(NAMEACT_WANTED, "");
+				IF_OK_ (ret)
 					this->SendMsg(&msg);
 
 				__int64 i64LevExp	= LevupexpSet()->GetObj(pTargetUser->GetLev())->GetInt64(LEVUPEXPDATA_EXP);
@@ -3578,7 +3578,7 @@ void CUser::TransPos(int nPosX, int nPosY)
 	if(!pMap)
 		return;
 	if(!pMap->IsValidPoint(nPosX, nPosY))
-		{ ::LogSave("CUser::TransPos() from map%u(%d, %d) to (%d, %d) at %s, %d", GetMapID(), GetPosX(), GetPosY(), nPosX, nPosY, __FILE__, __LINE__); return; }
+		{ LOGERROR("CUser::TransPos() from map%u(%d, %d) to (%d, %d) at %s, %d", GetMapID(), GetPosX(), GetPosY(), nPosX, nPosY, __FILE__, __LINE__); return; }
 
 	if(GetMap() && !GetMap()->IsStandEnable(nPosX, nPosY))
 	{
@@ -4092,7 +4092,7 @@ bool CUser::IsPkEnable(IRole* pRole)
 		return false;
 
 	CMonster* pMonster = NULL;
-	if (pRole->QueryObj(OBJ_MONSTER, IPP_OF(pMonster)))
+	pRole->QueryObj(OBJ_MONSTER, IPP_OF(pMonster));	if (pMonster)
 	{
 		if (pMonster->IsMonster())
 			return true;
@@ -4207,7 +4207,7 @@ void CUser::TransformGhost()
 {
 	m_bGhost = true;
 
-	SetAttrib(_USERATTRIB_KEEPEFFECT, SetEffect(KEEPEFFECT_GHOST, 0), SYNCHRO_BROADCAST);
+	SetAttrib(_USERATTRIB_KEEPEFFECT, (int)SetEffect(KEEPEFFECT_GHOST, 0), SYNCHRO_BROADCAST);
 	SetAttrib(_USERATTRIB_LOOKFACE, GetLookFace(), SYNCHRO_BROADCAST);
 }
 
@@ -4813,7 +4813,7 @@ CTradeBuddy* CUser::GetTradeBuddyByIndex(int idx)
 bool CUser::CreateAllBusiness(IDatabase* pDb)
 {
 	SQLBUF		szSQL;
-	_snprintf(szSQL, 1024, "SELECT * FROM cq_business WHERE userid = %u LIMIT %d", GetID(), _MAX_TRADE_BUDDY_SIZE);
+	_snprintf(szSQL, 1024, "SELECT * FROM cq_business WHERE userid = %u LIMIT %d", GetID(), _MAX_TRADE_BUDDY_SIZE);	szSQL[1023] = 0;
 	IRecordset*	pRes = pDb->CreateNewRecordset(szSQL);
 	if(pRes)
 	{
@@ -4866,7 +4866,7 @@ void CUser::SendTradeBuddyInfo()
 	}
 
 	SQLBUF	szSQL;
-	_snprintf(szSQL, 1024, "update cq_business set date=0 where (259200 - (%u-date)) / 60 <= 0 and userid=%u", dwNow, GetID());
+	_snprintf(szSQL, 1024, "update cq_business set date=0 where (259200 - (%u-date)) / 60 <= 0 and userid=%u", dwNow, GetID());	szSQL[1023] = 0;
 	Database()->ExecuteSQL(szSQL);
 
 }
@@ -6265,7 +6265,7 @@ bool CUser::CallPet(OBJID idMonsterType, int x, int y, int nKeepSecs )
 	if ((idMonsterType >= 9005 && idMonsterType <= 9008) || (idMonsterType >= 9010 && idMonsterType <= 9013))
 	{
 		if (!(QueryRole()->GetEffect(0) & KEEPEFFECT_INSTEAD))
-			SetAttrib(_USERATTRIB_KEEPEFFECT, SetEffect(KEEPEFFECT_INSTEAD, 0), SYNCHRO_TRUE);
+			SetAttrib(_USERATTRIB_KEEPEFFECT, (int)SetEffect(KEEPEFFECT_INSTEAD, 0), SYNCHRO_TRUE);
 	}
 
 	return true;
@@ -6671,7 +6671,7 @@ bool CUser::IsBeAtkable			()
 
 bool CUser::CheckRebirth(int nProf, CRebirthData* pData)
 {
-	if(this->GetMetempsychosis() >= pData->GetInt(REBIRTHDATA_METEMPSYCHOSIS))
+	if((int)this->GetMetempsychosis() >= pData->GetInt(REBIRTHDATA_METEMPSYCHOSIS))
 		return false;
 	if((int)GetLev() < pData->GetInt(REBIRTHDATA_NEED_LEVEL))
 		return false;

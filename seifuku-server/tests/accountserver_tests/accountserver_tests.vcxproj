@@ -26,6 +26,7 @@
     <ClCompile Include="cipher_tests.cpp" />
     <ClCompile Include="rc5_tests.cpp" />
     <ClCompile Include="msg_tests.cpp" />
+    <ClCompile Include="clock_tests.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\AccountServer\AccountKernel.vcxproj"><Project>{4AD554EB-9DB9-4726-B2E9-BF07EEA66B52}</Project></ProjectReference>

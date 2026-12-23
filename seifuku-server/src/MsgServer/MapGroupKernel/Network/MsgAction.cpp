@@ -230,7 +230,7 @@ void CMsgAction::Process(void *pInfo)
 				}
 
 				bool bFaceOK = true;
-				if (strcmp(CStringManager::Instance()->GetStr("Language"), "English") == 0)
+				if (stricmp(CStringManager::Instance()->GetStr("Language"), "English") == 0)
 					bFaceOK = (m_pInfo->dwData <= 400);
 				if (!bFaceOK)
 					break;

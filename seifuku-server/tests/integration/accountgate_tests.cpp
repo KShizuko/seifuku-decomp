@@ -88,7 +88,7 @@ namespace
 		Exec(h, std::string("DROP DATABASE IF EXISTS ") + ACCOUNT_DB);
 		Exec(h, std::string("CREATE DATABASE ") + ACCOUNT_DB);
 		Exec(h, std::string("USE ") + ACCOUNT_DB);
-		std::string sql = ReadFile(g_strRepo + "\\src\\AccountServer\\account.sql"), stmt;
+		std::string sql = ReadFile(g_strRepo + "\\database\\account_schema.sql"), stmt;
 		size_t i = 0;
 		while(i < sql.size())
 		{

@@ -32,7 +32,7 @@ bool CNpcShop::Create(PROCESS_ID idProcess, CNpc* pOwner, OBJID idNpc)
 	if(!pRes)
 		return true;
 
-	for(int i = 0; i < pRes->RecordCount(); i++)
+	for(int i = 0; i < (int)pRes->RecordCount(); i++)
 	{
 		OBJID	idType = pRes->GetInt(SHOPDATA_ITEMTYPE);
 		CItemTypeData* pType = ItemType()->QueryItemType(idType);

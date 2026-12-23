@@ -25,6 +25,8 @@
     <ClCompile Include="common_tests.cpp" />
     <ClCompile Include="debug_new.cpp" />
     <ClCompile Include="header_tests.cpp" />
+    <ClCompile Include="runtime_fault_tests.cpp" />
+    <ClCompile Include="runtime_number_tests.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Common\Common.vcxproj"><Project>{042AD06E-54F5-474D-8522-107DFAFBDDC3}</Project></ProjectReference>

@@ -40,7 +40,7 @@ void LoadDetectData()
 	FILE*	fp = fopen(szFile, "rb");
 	if(!fp)
 	{
-		::LogSave("Cannot open verify data file [%s]", szFile);
+		LOGERROR("Cannot open verify data file [%s]", szFile);
 		return;
 	}
 
@@ -63,7 +63,7 @@ void CreateDetectData(DWORD* pData, DWORD* pKey, DWORD* pAnswer)
 		int idx = ::RandGet(nAmount);
 		*pData		= g_setDetectData[idx].dwData;
 		*pKey		= ::RandGet(3);
-		*pAnswer	= (int)g_setDetectData[idx].fAnswer[*pKey];
+		*pAnswer	= RuntimeFtol(g_setDetectData[idx].fAnswer[*pKey]);
 	}
 }
 CMapGroup::CMapGroup()
@@ -195,7 +195,7 @@ bool CMapGroup::Create(PROCESS_ID idProcess, ISocket* pSocket, IDatabase* pDb, I
 	CMapManager* pMapManager = new CMapManager(m_idProcess);
 	if (!pMapManager || !pMapManager->Create())
 	{
-		ASSERT(!"pMapManager->Create");
+		MYASSERT(!"pMapManager->Create");
 		return false;
 	}
 	m_pMapManager = pMapManager->GetInterface();
@@ -203,7 +203,7 @@ bool CMapGroup::Create(PROCESS_ID idProcess, ISocket* pSocket, IDatabase* pDb, I
 	CRoleManager* pRoleManager = new CRoleManager(m_idProcess);
 	if (!pRoleManager || !pRoleManager->Create())
 	{
-		ASSERT(!"pRoleManager->Create");
+		MYASSERT(!"pRoleManager->Create");
 		return false;
 	}
 	m_pRoleManager = pRoleManager->GetInterface();
@@ -211,7 +211,7 @@ bool CMapGroup::Create(PROCESS_ID idProcess, ISocket* pSocket, IDatabase* pDb, I
 	CUserManager* pUserManager = new CUserManager(m_idProcess);
 	if (!pUserManager || !pUserManager->Create())
 	{
-		ASSERT(!"pUserManager->Create");
+		MYASSERT(!"pUserManager->Create");
 		return false;
 	}
 	m_pUserManager = pUserManager->GetInterface();
@@ -219,14 +219,14 @@ bool CMapGroup::Create(PROCESS_ID idProcess, ISocket* pSocket, IDatabase* pDb, I
 	m_pSynManager = new CSynManager(m_idProcess);
 	if (!m_pSynManager || !m_pSynManager->Create())
 	{
-		ASSERT(!"m_pSynManager->Create");
+		MYASSERT(!"m_pSynManager->Create");
 		return false;
 	}
 
 	CNpcManager* pNpcManager = new CNpcManager(m_idProcess);
 	if (!pNpcManager || !pNpcManager->Create())
 	{
-		ASSERT(!"pNpcManager->Create");
+		MYASSERT(!"pNpcManager->Create");
 		return false;
 	}
 	m_pNpcManager = pNpcManager->GetInterface();
@@ -234,14 +234,14 @@ bool CMapGroup::Create(PROCESS_ID idProcess, ISocket* pSocket, IDatabase* pDb, I
 	m_pLeaveWord = new CLeaveWord();
 	if (!m_pLeaveWord || !m_pLeaveWord->Create(m_idProcess))
 	{
-		ASSERT(!"m_pLeaveWord->Create");
+		MYASSERT(!"m_pLeaveWord->Create");
 		return false;
 	}
 
 	m_pGameAction = CGameAction::CreateNew(m_idProcess);
 	if (!m_pGameAction)
 	{
-		ASSERT(!"m_pGameAction->Create");
+		MYASSERT(!"m_pGameAction->Create");
 		return false;
 	}
 
@@ -250,7 +250,7 @@ bool CMapGroup::Create(PROCESS_ID idProcess, ISocket* pSocket, IDatabase* pDb, I
 		m_pAdapter = ::AdapterCreate(m_idProcess);
 		if(!m_pAdapter)
 		{
-			ASSERT(!"AdapterCreate");
+			MYASSERT(!"AdapterCreate");
 			return false;
 		}
 	}
@@ -355,7 +355,7 @@ void CMapGroup::OnTimer(time_t tCurr)
 	}
 	clock_t tUsed = timeGetTime()-tStart;
 	if(tUsed > 1000)
-		ASSERT(!"EVENT定时任务超时!");
+		MYASSERT(!"EVENT定时任务超时!");
 	DEBUG_CATCH("ProcessEvent();")
 }
 
@@ -741,9 +741,9 @@ void CMapGroup::SynchroNpc(OBJID idNpc, OBJID idOwner, OBJID idRecord, int nData
 		CNpc* pNpc;
 		if(pRole && pRole->QueryObj(OBJ_NPC, IPP_OF(pNpc)) && pNpc->GetRecordID() == idRecord)
 		{
-			CNpc* pTarget;
-			IF_OK(pRole->QueryObj(OBJ_NPC, IPP_OF(pTarget)))
-				pTarget->SynchroData(idNpc, idOwner, nData0, nData1, nData2);
+			CNpc* pNpc;
+			IF_OK(pRole->QueryObj(OBJ_NPC, IPP_OF(pNpc)))
+				pNpc->SynchroData(idNpc, idOwner, nData0, nData1, nData2);
 			return;
 		}
 	}
@@ -887,7 +887,7 @@ void CMapGroup::LoadConfig()
 	{
 		CONFIG_INFO	info;
 		memset(&info, 0, sizeof(info));
-		for(int i = 0; i < pRes->RecordCount(); i++)
+		for(int i = 0; i < (int)pRes->RecordCount(); i++)
 		{
 			info.nData[0]	= pRes->GetInt(2);
 			info.nData[1]	= pRes->GetInt(3);

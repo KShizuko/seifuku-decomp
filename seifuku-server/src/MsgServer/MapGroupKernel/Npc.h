@@ -179,7 +179,7 @@ public:
 	virtual DWORD	GetLookFace			()						{ if(GetType()==_STATUARY_NPC) return m_pData->GetInt(STATUARYDATA_LOOKFACE); return m_pData->GetInt(NPCDATA_LOOKFACE); }
 	virtual DWORD	GetHair				()						{ return m_pData->GetInt(STATUARYDATA_RANKSHOW_HAIR)&0xFFFF; }
 	virtual int 	GetDir				()						{ return MaskDir(m_pData->GetInt(NPCDATA_LOOKFACE))%MAX_DIRSIZE; }
-	virtual DWORD	GetEffect			(int nIndex)			{ return m_dwEffect; }
+	virtual DWORD	GetEffect			(int nIndex = 0)			{ return m_dwEffect; }
 	virtual int 	GetPose				()						{ return m_pData->GetInt(STATUARYDATA_POSE); }
 	virtual DWORD	GetLev				()						{ if(IsGoal()) return GetData(GOALNPC_LEVEL); return 0; }
 

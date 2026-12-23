@@ -3108,7 +3108,7 @@ bool CUser::UpEquipmentLevel		(int nPosition, bool bFree)
 	if (!pType)
 		return false;
 
-	if (pType->GetInt(ITEMTYPEDATA_REQ_LEVEL) > this->GetLev())
+	if (pType->GetInt(ITEMTYPEDATA_REQ_LEVEL) > (int)this->GetLev())
 	{
 		this->SendSysMsg(_TXTATR_NORMAL, STR_NEXTEQP_OVERLEV);
 		return false;
@@ -3188,7 +3188,7 @@ bool CUser::UpEquipmentLevelUltra2		(int nPosition)
 	if (!pType)
 		return false;
 
-	if (pType->GetInt(ITEMTYPEDATA_REQ_LEVEL) > this->GetLev())
+	if (pType->GetInt(ITEMTYPEDATA_REQ_LEVEL) > (int)this->GetLev())
 	{
 		this->SendSysMsg(_TXTATR_NORMAL, STR_NEXTEQP_OVERLEV);
 		return false;
@@ -3224,7 +3224,7 @@ bool CUser::UpEquipmentLevelUltra		(int nPosition)
 	if (!pType)
 		return false;
 
-	if (pType->GetInt(ITEMTYPEDATA_REQ_LEVEL) > this->GetLev())
+	if (pType->GetInt(ITEMTYPEDATA_REQ_LEVEL) > (int)this->GetLev())
 	{
 		this->SendSysMsg(_TXTATR_NORMAL, STR_NEXTEQP_OVERLEV);
 		return false;
@@ -4642,7 +4642,7 @@ bool CUser::EnhanceItem(OBJID idItem, OBJID idGem)
 
 bool CUser::IsBackPackSpare(int nNum, int nWeight)
 {
-	if (nWeight > 0 && GetWeight() + nWeight > GetWeightLimit())
+	if (nWeight > 0 && GetWeight() + nWeight > (int)GetWeightLimit())
 		return false;
 	if (nNum > 0 && m_setItem.size() + nNum > _MAX_USERITEMSIZE)
 		return false;

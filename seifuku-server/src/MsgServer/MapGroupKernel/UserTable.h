@@ -25,7 +25,7 @@ enum TASKDATA{
 		TASKDATA_CLIENTACT,
 };
 extern char	szTaskTable[];
-typedef	CConstGameData<TASKDATA,szTaskTable,TASKDATA_ID_>		CTaskData;
+typedef	CGameData<TASKDATA,szTaskTable,szID>		CTaskData;
 typedef	ISingleObjSet2<CTaskData>	ITaskSet;
 typedef	CSingleObjSet2<CTaskData>	CTaskSet;
 
@@ -38,7 +38,7 @@ enum ACTIONDATA{
 		ACTIONDATA_PARAM,
 };
 extern char	szActionTable[];
-typedef	CConstGameData<ACTIONDATA,szActionTable,ACTIONDATA_ID_>	CActionData;
+typedef	CGameData<ACTIONDATA,szActionTable,szID>	CActionData;
 typedef	ISingleMap2<CActionData>	IActionSet;
 typedef	CSingleMap2<CActionData>	CActionSet;
 
@@ -73,8 +73,8 @@ enum TRAPTYPEDATA
 };
 extern char	szTrapTypeTable[];
 typedef	CGameData<TRAPTYPEDATA, szTrapTypeTable, szID>	CTrapTypeData;
-typedef	ISingleObjSet2<CTrapTypeData>		ITrapTypeSet;
-typedef	CSingleObjSet2<CTrapTypeData>		CTrapTypeSet;
+typedef	ISingleMap2<CTrapTypeData>		ITrapTypeSet;
+typedef	CSingleMap2<CTrapTypeData>		CTrapTypeSet;
 
 enum NPCTYPEDATA
 {

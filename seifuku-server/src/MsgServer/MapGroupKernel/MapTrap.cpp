@@ -22,7 +22,7 @@ CMapTrap::~CMapTrap()
 	if (m_pBattleSystem)
 		delete m_pBattleSystem;
 
-	SAFE_RELEASE (m_setStatus);
+	if(m_setStatus) m_setStatus->Release();
 
 	if(m_pMap)
 		m_pMap->LeaveRoom(QueryMapThing());

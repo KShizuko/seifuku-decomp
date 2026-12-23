@@ -397,7 +397,7 @@ bool CSynAttr::DonateMoney(int nMoney)
 		SynchroInfo();
 
 		if(nMoney >= 10000)
-			::MsgLogSave("gmlog/syndenote", "User:%s[%u] denote syn money %u", m_pUser->GetName(), m_pUser->GetID(), nMoney);
+			::MyLogSave("gmlog/syndenote", "User:%s[%u] denote syn money %u", m_pUser->GetName(), m_pUser->GetID(), nMoney);
 		return true;
 	}
 

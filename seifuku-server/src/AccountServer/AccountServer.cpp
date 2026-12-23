@@ -2,6 +2,7 @@
 #include "AccountServer.h"
 #include "AccountServerDlg.h"
 #include <afxsock.h>
+#include "../Common/RuntimeFault.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -21,6 +22,8 @@ CAccountServerApp theApp;
 
 BOOL CAccountServerApp::InitInstance()
 {
+	RuntimeFaultInstall();
+
 	if (!AfxSocketInit())
 	{
 		AfxMessageBox(IDP_SOCKETS_INIT_FAILED);

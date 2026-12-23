@@ -22,7 +22,7 @@
     <ClCompile><AdditionalIncludeDirectories>.;..\Common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="source\messageport.cpp" />
+    <ClCompile Include="source\MessagePort.cpp" />
     <ClCompile Include="source\InternetPort.cpp" />
     <ClInclude Include="I_MessagePort.h" />
     <ClInclude Include="MessagePort.h" />

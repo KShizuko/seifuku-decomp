@@ -464,10 +464,10 @@ CSyndicate* CSyndicate::GetMasterSyn()
 {
 	if(GetInt(SYNDATA_FEALTY) != ID_NONE)
 	{
-		CSyndicate* pFealtySyn= SynManager()->QuerySyndicate(GetInt(SYNDATA_FEALTY));
+		CSyndicate* pMaster= SynManager()->QuerySyndicate(GetInt(SYNDATA_FEALTY));
 
-		IF_OK(pFealtySyn)
-			return pFealtySyn;
+		IF_OK(pMaster)
+			return pMaster;
 	}
 
 	return this;

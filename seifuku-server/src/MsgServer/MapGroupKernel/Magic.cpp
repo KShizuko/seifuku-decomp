@@ -419,7 +419,7 @@ bool CMagic::AddMagicExp(int nType, int nExp)
 	int nNeedExp = pMagic->GetInt(MAGICDATA_NEED_EXP);
 	if(nNeedExp == -1 || nNeedExp == 0)
 		return false;
-	if(m_pUser->GetLev() < pMagic->GetInt(MAGICDATA_NEED_LEVEL))
+	if((int)m_pUser->GetLev() < pMagic->GetInt(MAGICDATA_NEED_LEVEL))
 		return false;
 	if(pMagic->GetInt(MAGICDATA_NEED_PROFMASK))
 	{
@@ -432,7 +432,7 @@ bool CMagic::AddMagicExp(int nType, int nExp)
 	while(true)
 	{
 		nNeedExp = pMagic->GetInt(MAGICDATA_NEED_EXP);
-		if(nNeedExp == -1 || nNeedExp == 0 || m_pUser->GetLev() < pMagic->GetInt(MAGICDATA_NEED_LEVEL))
+		if(nNeedExp == -1 || nNeedExp == 0 || (int)m_pUser->GetLev() < pMagic->GetInt(MAGICDATA_NEED_LEVEL))
 		{
 			nCurExp = 0;
 			break;
@@ -477,7 +477,7 @@ bool CMagic::MagicAttack(int nType, OBJID idTarget, int x, int y)
 	IMagicData* pData = FindMagic(nType);
 	if(!pData || pData->GetInt(MAGICDATA_AUTO_ACTIVE))
 	{
-		LOGCHEAT("invalid magic type: %d, user[%s][%d]", nType, m_pUser->GetName(), m_pUser->GetID());
+		LOGCHEAT("invalid magic type: %d, user[%s][%d]", nType, m_pUser->GetName(), m_pUser->GetAccountID());
 		AbortMagic(true);
 		return false;
 	}
@@ -871,7 +871,7 @@ bool CMagic::AutoLearnWeaponSkill(int nWeaponSkillType, int nWeaponSkillLevel, i
 				const int nMaxRand = 30000;
 
 				int nRand = (nExp / nWeaponSkillExp) / 2;
-				if(::RandGet(nRand <= nMaxRand ? nRand : nMaxRand) == 0 && ::RandGet(nRand/nMaxRand) == 0)
+				if(nRand <= nMaxRand ? ::RandGet(nRand) == 0 : (::RandGet(nMaxRand) == 0 && ::RandGet(nRand/nMaxRand) == 0))
 				{
 					pLearnMagic = pData;
 					break;
@@ -1353,7 +1353,7 @@ int CMagic::CalcMagicPower(IRole* pAtker, IRole* pTarget, int nAtk)
 		nAtk = 0;
 
 	CNpc* pNpc = NULL;
-	if(pTarget->QueryObj(OBJ_NPC, IPP_OF(pNpc)) && pNpc->IsSynFlag() && pNpc->IsSynMoneyEmpty())
+	pTarget->QueryObj(OBJ_NPC, IPP_OF(pNpc));	if(pNpc && pNpc->IsSynFlag() && pNpc->IsSynMoneyEmpty())
 		nAtk *= SYNWAR_NOMONEY_DAMAGETIMES;
 
 	nAtk = CBattleEffect::AdjustDamage(pAtker, pTarget, nAtk);

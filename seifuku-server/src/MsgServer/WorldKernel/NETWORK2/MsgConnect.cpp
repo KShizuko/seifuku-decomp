@@ -57,7 +57,7 @@ void CMsgConnect::Process(void* pSocket)
 	if (!pSocket || m_pInfo->idAccount == ID_NONE)
 		return;
 
-	bool bWrongLanguage = strcmp(CStringManager::Instance()->GetStr("Language"), "中文") != 0
+	bool bWrongLanguage = stricmp(CStringManager::Instance()->GetStr("Language"), "中文") != 0
 							&& strncmp(m_pInfo->szLanguage, "中", 2) == 0;
 	if (bWrongLanguage)
 	{

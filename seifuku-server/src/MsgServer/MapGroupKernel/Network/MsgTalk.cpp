@@ -1011,7 +1011,7 @@ void CMsgTalk::Process(void *pInfo)
 			CUser* pUser = UserManager()->GetUser(this);
 			if(!pUser)
 				return ;
-			if(pUser->GetLev() < LOGIN_FREE_LEVEL)
+			if((int)pUser->GetLev() < LOGIN_FREE_LEVEL)
 			{
 				pUser->SendSysMsg(STR_LOW_LEVEL);
 				return ;

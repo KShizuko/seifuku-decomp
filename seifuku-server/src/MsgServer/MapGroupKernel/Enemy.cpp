@@ -25,7 +25,7 @@ bool CEnemy::Create(PROCESS_ID idProcess, CUser *pOwner, IDatabase* pDb)
 	IRecordset*	pRes = pDb->CreateNewRecordset(szSQL, false);
 	if(pRes)
 	{
-		for(int i = 0; i < pRes->RecordCount(); i++, pRes->MoveNext())
+		for(int i = 0; i < (int)pRes->RecordCount(); i++, pRes->MoveNext())
 		{
 			NAMESTR	szName;
 			pRes->LoadString(szName, "enemyname", _MAX_NAMESIZE);

@@ -15,8 +15,8 @@ void _cdecl operator delete[](void* p, LPCSTR lpszFileName, int nLine);
 #include "logfile.h"
 
 bool SafeCopy(char * pTarget, const char * pSource, int nBufLen = 0);
-#define SAFE_DELETE(ptr) { if(ptr){	try{ delete ptr; }catch(...){ ::LogSave("CATCH: *** SAFE_DELETE(" #ptr ") at %s, %d", __FILE__, __LINE__); } ptr = 0; } }
-#define SAFE_RELEASE(ptr) { if(ptr){ try{ ptr->Release(); }catch(...){ ::LogSave("CATCH: *** SAFE_RELEASE(" #ptr ") at %s, %d", __FILE__, __LINE__); } ptr = 0; } }
+#define SAFE_DELETE(ptr) { try{ if(ptr){ delete ptr; ptr = 0; } }catch(...){ ::LogSave("CATCH: *** SAFE_DELETE(" #ptr ") at %s, %d", __FILE__, __LINE__); } }
+#define SAFE_RELEASE(ptr) { try{ if(ptr){ ptr->Release(); ptr = 0; } }catch(...){ ::LogSave("CATCH: *** SAFE_RELEASE(" #ptr ") at %s, %d", __FILE__, __LINE__); } }
 #define SAFE_RELEASEBYOWNER(ptr) { if(ptr){ try{ ptr->ReleaseByOwner(); }catch(...){ ::LogSave("CATCH: *** SAFE_RELEASEBYOWNER(" #ptr ") at %s, %d", __FILE__, __LINE__); } ptr = 0; } }
 
 #include <assert.h>
@@ -69,4 +69,5 @@ template<TYPENAME T>
 	inline void		safe_release(T*& pT)			{ pT->Release(); pT=NULL; }
 #define		SafeRelease	safe_release
 
+#include "RuntimeNumber.h"
 #endif

@@ -20,4 +20,7 @@ BOOL	NameStrCheck(char* pszString);
 double	RandomRateGet	(double dRange);
 int		Double2Int		(double dValue);
 
+#include "../AccountClock.h"
+#include "../Common/RuntimeNumber.h"
+
 #endif

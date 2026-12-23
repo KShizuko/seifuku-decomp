@@ -1564,7 +1564,7 @@ bool CMagic::ProcessSerialCut()
 						setRole.push_back(pRole);
 						setPower.push_back(nPower);
 
-						if(nPower >= pRole->GetLife())
+						if(nPower >= (int)pRole->GetLife())
 							pTarget = pRole;
 						break;
 					}

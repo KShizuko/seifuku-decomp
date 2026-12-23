@@ -179,9 +179,9 @@ void CGameAction::ReplaceAttrStr(char* pszTarget, const char* pszSource, LPCTSTR
 				}
 				else if (strnicmp(ptr, PARA_USER_TEAM, sizeof(PARA_USER_TEAM)-1) == 0)
 				{
-					OBJID idTeam = pUser->GetTeam() ? pUser->GetTeam()->GetID() : ID_NONE;
+					int nAmount = pUser->GetTeam() ? pUser->GetTeam()->GetMemberAmount() : 0;
 					char szString[256] = "--";
-					sprintf(szString, "%d", idTeam);
+					sprintf(szString, "%d", nAmount);
 
 					strcpy(ptr2, szString);
 
@@ -1922,7 +1922,7 @@ bool CGameAction::ProcessActionItemOnly(CActionData* pAction, LPCTSTR szParam, C
 			{
 				pName				= pUser->GetName();
 				info.nLookFace		= ::MaskDir(nDir);
-				info.setTask[0]		= pUser->GetMountTypeID();
+				info.setTask[0]		= pUser->GetHelmetTypeID();
 				info.setTask[1]		= pUser->GetArmorTypeID();
 				info.setTask[2]		= pUser->GetWeaponRTypeID();
 				info.setTask[3]		= pUser->GetWeaponLTypeID();
@@ -3893,11 +3893,11 @@ bool CGameAction::ProcessActionUser(CActionData* pAction, LPCTSTR szParam, CUser
 				}
 				else if(strcmp(szOpt, ">=") == 0)
 				{
-					return (pUser->GetProfession() >= nData);
+					return ((int)pUser->GetProfession() >= nData);
 				}
 				else if(strcmp(szOpt, "<=") == 0)
 				{
-					return (pUser->GetProfession() <= nData);
+					return ((int)pUser->GetProfession() <= nData);
 				}
 				else if(strcmp(szOpt, "set") == 0)
 				{

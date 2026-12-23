@@ -1,6 +1,7 @@
 #include <string.h>
 #include "LogFile.h"
 #include "IniFile.h"
+#include "../Common/RuntimeNumber.h"
 
 CIniFile::CIniFile(const char * pFilename, const char * pSection)
 {

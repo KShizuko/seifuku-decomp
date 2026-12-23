@@ -99,7 +99,7 @@ template<class T>
 bool CAutoLinkSet<T>::DelObj(OBJID idObj)
 {
 	CHECKF(idObj);
-	for(int i=0;i<m_setObj.size();i++)
+	for(int i=0;i<(int)m_setObj.size();i++)
 	{ 
 		T* pObj=m_setObj[i];
 		if(pObj && pObj->GetID()==idObj)

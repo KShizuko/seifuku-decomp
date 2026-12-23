@@ -2,6 +2,7 @@
 #include "NpcServer.h"
 #include "NpcServerDlg.h"
 #include "IniFile.h"
+#include "RuntimeFault.h"
 
 BEGIN_MESSAGE_MAP(CNpcServerApp, CWinApp)
 	ON_COMMAND(ID_HELP, CWinApp::OnHelp)
@@ -16,6 +17,8 @@ CNpcServerApp theApp;
 
 BOOL CNpcServerApp::InitInstance()
 {
+	RuntimeFaultInstall();
+
 	CIniFile	ini("shell.ini", "AccountServer");
 	char	szServerName[16];
 	ini.GetString(szServerName, "SERVERNAME", 16);

@@ -36,6 +36,8 @@
     <ClCompile Include="MsgQueryFee.cpp" />
     <ClCompile Include="typedef.cpp" />
     <ClCompile Include="Global.cpp" />
+    <ClCompile Include="AccountClock.cpp" />
+    <ClInclude Include="AccountClock.h" />
     <ClCompile Include="ListenSocket.cpp" />
     <ClCompile Include="Account.cpp" />
     <ClCompile Include="OnlineTable.cpp" />

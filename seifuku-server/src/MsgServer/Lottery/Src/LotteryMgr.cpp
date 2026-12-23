@@ -4,6 +4,7 @@
 #include "Cn_DDRes.h"
 #include "common.h"
 #include "BaseFunc.h"
+#include "RuntimeFault.h"
 #include <mmsystem.h>
 
 static CLotteryMgr*	s_pLotteryMgr	= NULL;
@@ -255,6 +256,8 @@ bool CLotteryMgr::AwardPrize(CLottery* pLottery, ILotteryActor* pActor)
 
 bool ModuleCreate(IRegister* pRegister, IDatabase* pDb)
 {
+	RuntimeFaultInstall();
+
 	IF_NOT(pDb && pRegister)
 		return false;
 

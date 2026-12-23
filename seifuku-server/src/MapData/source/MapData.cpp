@@ -15,7 +15,6 @@ typedef	unique_ptr<FILE, int (__cdecl*)(FILE*)>	FILE_GUARD;
 
 CMapData::CMapData()
 {
-	m_setPassage.clear();
 }
 CMapData::~CMapData()
 {
@@ -549,7 +548,7 @@ struct MAPFILE_INFO
 	int		nBlockSize;
 	char	szFileName[_MAX_PATH];
 };
-typedef	map<OBJID, MAPFILE_INFO>	MAPFILE_SET;
+typedef	map<int, MAPFILE_INFO>	MAPFILE_SET;
 static MAPFILE_SET	s_setMapFile;
 IMapData* IMapData::CreateNew(int nMapDoc, LPCTSTR pszVersion )
 {
