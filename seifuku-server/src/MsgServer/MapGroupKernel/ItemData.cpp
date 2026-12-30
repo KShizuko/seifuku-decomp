@@ -4,11 +4,14 @@
 #include "ItemAddition.h"
 
 char	szItemTable[] = _TBL_ITEM;
+
 CItemData::CItemData()
 {
 	m_pData		= NULL;
 	m_pType		= NULL;
+
 	m_pAddition	= NULL;
+
 }
 
 CItemData::~CItemData()

@@ -23,6 +23,15 @@ namespace realmaps
 		return ::GetFileAttributesA(strMap.c_str()) == INVALID_FILE_ATTRIBUTES;
 	}
 
+	inline std::string DropLink(const std::string& strRun)
+	{
+		std::string strMap = strRun + "\\map";
+		DWORD dwAttr = ::GetFileAttributesA(strMap.c_str());
+		if(dwAttr == INVALID_FILE_ATTRIBUTES || !(dwAttr & FILE_ATTRIBUTE_REPARSE_POINT) || ClearMapFolder(strMap))
+			return "";
+		return "cannot unlink " + strMap;
+	}
+
 	inline std::string Use(const std::string& strRepo, const std::string& strRun, int& nDocs)
 	{
 		std::string strSrc = strRepo + "\\distributable\\GameServer";

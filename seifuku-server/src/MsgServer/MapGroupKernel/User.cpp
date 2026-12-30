@@ -2800,14 +2800,14 @@ void CUser::BeKill(IRole* pRole, int nReserved)
 				}
 			}
 		}
-
+		this->DropEquipmentWhenKilled();
 		if (PoliceWanted().GetWanted(this->GetID()))
 		{
 			this->GotoJail(6000, STR_GOTO_JAIL);
 			PoliceWanted().DelWanted(this->GetID());
 		}
 
-		if (this->GetPk() >= 30 && pMap->GetID() != 6002)
+		if (this->GetPk() >= PKVALUE_BLACKNAME && pMap->GetID() != 6002)
 		{
 			char szText[1024] = "";
 			sprintf(szText, STR_GOTO_BLKNAME_JAIL, pUserKiller->GetName(), "%s");
@@ -2854,11 +2854,34 @@ void CUser::BeKill(IRole* pRole, int nReserved)
 			}
 		}
 	}
-
-	if (pMonster && (pMonster->IsGuard() || pMonster->IsPkKiller()) && this->GetPk() >= 30)
+	if (pMonster && (pMonster->IsGuard() || pMonster->IsPkKiller()) && this->GetPk() >= PKVALUE_BLACKNAME)	this->DropEquipmentWhenKilled();
+	if (pMonster && (pMonster->IsGuard() || pMonster->IsPkKiller()) && this->GetPk() >= PKVALUE_BLACKNAME)
 		this->GotoJail(6000, STR_GOTO_JAIL);
 }
 
+void CUser::DropEquipmentWhenKilled()
+{
+	if (this->GetPk() < PKVALUE_REDNAME
+			|| this->GetPk() < PKVALUE_BLACKNAME && ::RandGet(100) >= __min(90, 20+this->GetPk()/2))
+		return;
+
+	int setPosition[ITEMPOSITION_EQUIPEND], nAmount = 0;
+	for (int i = ITEMPOSITION_EQUIPBEGIN; i < ITEMPOSITION_EQUIPEND; i++)
+	{
+		CItem* pEquip = GetEquipItemByPos(i);
+		if (pEquip && !pEquip->IsNeverDropWhenDead() && pEquip->IsSellEnable() && pEquip->IsExchangeEnable() && !IsItemProtected(pEquip))
+			setPosition[nAmount++] = i;
+	}
+	if (nAmount == 0)
+		return;
+	CItem* pEquip = GetEquipItemByPos(setPosition[::RandGet(nAmount)]);
+	if (pEquip == GetEquipItemByPos(ITEMPOSITION_WEAPONR) && GetEquipItemByPos(ITEMPOSITION_WEAPONL))
+		pEquip = GetEquipItemByPos(ITEMPOSITION_WEAPONL);
+	POINT	pos = { GetPosX(), GetPosY() };
+	CMsgPlayer	msg;
+	if (GetMap()->FindDropItemCell(USERDROPITEM_RANGE, &pos) && this->DropItem(pEquip->GetID(), pos.x, pos.y) && msg.Create(this->QueryRole()))
+		this->BroadcastRoomMsg(&msg, EXCLUDE_SELF);
+}
 void CUser::ContributeExp(bool bLev)
 {
 	if (this->GetLev() >= g_nMaxLevel)

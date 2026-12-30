@@ -621,14 +621,14 @@ bool	COnlineTable::RemoveOvertime()
 	bool	ret = false;
 	for(int nIndex = 1; nIndex < ONLINETABLESIZE; nIndex++)
 	{
-		if(m_pAccount[nIndex].m_nState && m_pAccount[nIndex].m_tTimeWait && clock() > m_pAccount[nIndex].m_tTimeWait)
+		if(m_pAccount[nIndex].m_nState && m_pAccount[nIndex].m_tTimeWait && ClockReached(m_pAccount[nIndex].m_tTimeWait))
 		{
 			Remove_0(nIndex);
 			ret = true;
 		}
 
 		if(m_pAccount[nIndex].m_nState 
-					&& clock() > m_pAccount[nIndex].m_tHeartbeat+ONLINEHEARTBEATSECS*CLOCKS_PER_SEC)
+					&& ClockElapsed(m_pAccount[nIndex].m_tHeartbeat) > ONLINEHEARTBEATSECS*CLOCKS_PER_SEC)
 		{
 			m_pAccount[nIndex].m_tEndPoint	= time(NULL);
 			LogFee(nIndex, COnlineAccount::c_endAccountOvertimeKick);

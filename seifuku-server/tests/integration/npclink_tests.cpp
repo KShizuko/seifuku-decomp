@@ -164,6 +164,9 @@ namespace
 
 	void BuildRunDirectory()
 	{
+		std::string strLink = realmaps::DropLink(g_strRun);
+		if(!strLink.empty())
+			Fail(strLink);
 		::CreateDirectoryA((g_strRepo + "\\db").c_str(), NULL);
 		::CreateDirectoryA(g_strRun.c_str(), NULL);
 		::CreateDirectoryA((g_strRun + "\\ini").c_str(), NULL);

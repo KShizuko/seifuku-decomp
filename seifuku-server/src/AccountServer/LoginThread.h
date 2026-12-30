@@ -28,13 +28,13 @@ public:
 	}
 private:
 	bool ClearErrorTimeout(){
-		if(m_tLastError && m_nClientIP && !m_tStartBan && clock() >= m_tLastError + BANERRORSECS*CLOCKS_PER_SEC){
+		if(m_tLastError && m_nClientIP && !m_tStartBan && ClockElapsed(m_tLastError) >= BANERRORSECS*CLOCKS_PER_SEC){
 			Clear(); return true; 
 		}
 		return false;
 	}
 	bool ClearBanTimeout(){
-		if(m_tStartBan && m_nClientIP && m_tStartBan && clock() >= m_tStartBan + BANSECS*CLOCKS_PER_SEC){
+		if(m_tStartBan && m_nClientIP && m_tStartBan && ClockElapsed(m_tStartBan) >= BANSECS*CLOCKS_PER_SEC){
 			Clear(); return true;
 		}
 		return false;

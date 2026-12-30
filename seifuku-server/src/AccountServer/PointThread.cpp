@@ -800,7 +800,7 @@ OBJID	CPointThread::GetServerIndex_0(const char * pServerName)
 
 bool	CPointThread::CheckHeartbeat(int nIndex)
 {
-	if((m_aState[nIndex] == STATE_BUSY || m_aState[nIndex] == STATE_FULL) && clock() > m_aServerDelay[nIndex])
+	if((m_aState[nIndex] == STATE_BUSY || m_aState[nIndex] == STATE_FULL) && ClockReached(m_aServerDelay[nIndex]))
 	{
 		m_aState[nIndex] = STATE_NORMAL;
 		::SetServerState(nIndex, c_flagNormal);

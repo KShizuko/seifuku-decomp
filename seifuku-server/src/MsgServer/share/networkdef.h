@@ -67,7 +67,7 @@ const unsigned short _MSG_FRIENDINFO	=_MSG_GENERAL+1033;
 const unsigned short _MSG_TIME			=_MSG_GENERAL+1034;
 const unsigned short _MSG_PETINFO		=_MSG_GENERAL+1035;
 const unsigned short _MSG_DATAARRAY		=_MSG_GENERAL+1036;
-const unsigned short _MSG_EUDEMONATTRIB	=_MSG_GENERAL+1037;
+
 const unsigned short _MSG_SCHOOLMEMBER	=_MSG_GENERAL+1038;
 const unsigned short _MSG_PLAYERTASK	=_MSG_GENERAL+1039;
 const unsigned short _MSG_TASK_LIST		=_MSG_GENERAL+1040;

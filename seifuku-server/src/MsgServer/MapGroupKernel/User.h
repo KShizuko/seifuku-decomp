@@ -494,7 +494,7 @@ public:
 	OBJID		GetRecordMapID					();
 	bool		ChangeMap						();
 	int 		FlyMap							(OBJID idMap, int nPosX, int nPosY);
-	void		GotoJail						(OBJID idMap, LPCTSTR pszText);
+	void		DropEquipmentWhenKilled	();	void		GotoJail						(OBJID idMap, LPCTSTR pszText);
 	virtual bool		SendSelfToBlock			();
 	
 public:

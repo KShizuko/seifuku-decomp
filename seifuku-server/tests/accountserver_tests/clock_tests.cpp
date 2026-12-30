@@ -48,6 +48,40 @@ public:
 		Assert::AreEqual((long)(unsigned long)nMilli, (long)AccountClockFromCount(nMilli * 3579, 3579000));
 	}
 
+	TEST_METHOD(DeadlinesAcrossBothWraps)
+	{
+		auto old = [](long stamp, long n, long now) { return now >= (long)((unsigned long)stamp + (unsigned long)n); };
+		const long N = 30000;
+		const unsigned long wraps[2] = { 0x80000000ul, 0ul };
+		for(int w = 0; w < 2; w++)
+		{
+			for(unsigned long before = 1000; before <= 60000; before += 59000)
+			{
+				const long stamp = (long)(wraps[w] - before);
+				const long justBefore = (long)((unsigned long)stamp + N - 1), due = (long)((unsigned long)stamp + N), late = (long)(wraps[w] + 60000);
+				Assert::AreEqual((unsigned long)N - 1, ClockElapsed(stamp, justBefore));
+				Assert::AreEqual((unsigned long)N, ClockElapsed(stamp, due));
+				Assert::AreEqual(before + 60000, ClockElapsed(stamp, late));
+				Assert::IsFalse(ClockReached(due, justBefore));
+				Assert::IsTrue(ClockReached(due, due));
+				Assert::IsTrue(ClockReached(due, late));
+			}
+		}
+		Assert::IsFalse(old((long)(0x80000000ul - 60000), N, (long)(0x80000000ul + 60000)));
+		Assert::IsTrue(old((long)(0x80000000ul - 1000), N, (long)(0x80000000ul - 999)));
+	}
+
+	TEST_METHOD(DeadlineLimits)
+	{
+		Assert::AreEqual(0ul, ClockElapsed(5000, 4000));
+		Assert::AreEqual(0x80000005ul, ClockElapsed(0, (clock_t)0x80000005ul));
+		Assert::IsFalse(ClockReached(0x7FFF0000, 0));
+		const clock_t t = clock();
+		Assert::IsTrue(ClockElapsed(t - 5000) >= 5000 && ClockElapsed(t - 5000) < 10000);
+		Assert::IsFalse(ClockReached(t + 60000));
+		Assert::IsTrue(ClockReached(t - 1));
+	}
+
 	TEST_METHOD(SitesCallIt)
 	{
 		clock_t (*pfn)() = clock;

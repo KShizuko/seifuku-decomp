@@ -149,6 +149,11 @@ Stop, in order:
 A program that sets the named event `TQ ConqerOnline Exit Event` stops both game servers in order by itself:
 MsgServer announces the maintenance, kicks everyone 50 seconds later and closes; NpcServer closes after 50 seconds.
 
+**Reboot the machine at least every three weeks.** The two game servers time everything by a counter that starts with the
+machine, and 2008's code, kept as it is, goes wrong when it turns over: 24.8 days after the machine's start a server's timers can
+stop (monsters, magic, saves), and at 49.7 days most of them do. Restarting only the servers beforehand does not help, since
+the counter is the machine's; if it has happened, restarting them does. The AccountServer is not affected.
+
 ## 6. Cautions
 
 - `/reloadaction 0` and `/reloadmagictype` swap tables every map group shares without a lock: they can crash a running

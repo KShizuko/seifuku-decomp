@@ -1,7 +1,7 @@
 #ifndef CN_RES_H
 #define CN_RES_H
 #include "StringManager.h"
-#define STR_GHOSTLEVEL_EUDEMON_NOTCOMPETENT	CStringManager::Instance()->GetStr("STR_GHOSTLEVEL_EUDEMON_NOTCOMPETENT")
+
 #define STR_GHOSTLEVEL_SUCCESS				CStringManager::Instance()->GetStr("STR_GHOSTLEVEL_SUCCESS")
 #define STR_GHOSTLEVEL_FAILED				CStringManager::Instance()->GetStr("STR_GHOSTLEVEL_FAILED")
 #define STR_GHOSTLEVEL_FAILED_NOTYPE		CStringManager::Instance()->GetStr("STR_GHOSTLEVEL_FAILED_NOTYPE")
@@ -472,8 +472,7 @@
 #define STR_ILLEGAL_TASK_ITEM		CStringManager::Instance()->GetStr("STR_ILLEGAL_TASK_ITEM")
 #define STR_NOANY_ANNOUNCE          CStringManager::Instance()->GetStr("STR_NOANY_ANNOUNCE")
 #define STR_CANNOT_ACCEPT_MYTASK	CStringManager::Instance()->GetStr("STR_CANNOT_ACCEPT_MYTASK")
-#define STR_EUDEMON_LOW_LEVEL		CStringManager::Instance()->GetStr("STR_EUDEMON_LOW_LEVEL")
-#define STR_EUDEMON_CANNOT_EVOLVE	CStringManager::Instance()->GetStr("STR_EUDEMON_CANNOT_EVOLVE")
+
 #define STR_AVOID_DEATH				CStringManager::Instance()->GetStr("STR_AVOID_DEATH")
 #define STR_AUTO_USE_SCAPEGOAT		CStringManager::Instance()->GetStr("STR_AUTO_USE_SCAPEGOAT")
 #define STR_AUTO_USE_REBORN			CStringManager::Instance()->GetStr("STR_AUTO_USE_REBORN")
@@ -504,7 +503,7 @@
 #define STR_AUCTION_HAMMER          CStringManager::Instance()->GetStr("STR_AUCTION_HAMMER")
 #define STR_AUCTION_NEW             CStringManager::Instance()->GetStr("STR_AUCTION_NEW")
 #define STR_AUCTION_SYS_ITEM_INVALID CStringManager::Instance()->GetStr("STR_AUCTION_SYS_ITEM_INVALID")
-#define STR_EUDEMON_DEAD			CStringManager::Instance()->GetStr("STR_EUDEMON_DEAD")
+
 #define STR_TOOMUCH_MONEY_SAVED		CStringManager::Instance()->GetStr("STR_TOOMUCH_MONEY_SAVED")
 #define STR_TOOMUCH_MONEY			CStringManager::Instance()->GetStr("STR_TOOMUCH_MONEY")
 #define STR_TOOMUCH_MONEY_TO_DRAW	CStringManager::Instance()->GetStr("STR_TOOMUCH_MONEY_TO_DRAW")
@@ -523,8 +522,6 @@
 #define STR_INCPK_BLACKNAME_PUNISH	CStringManager::Instance()->GetStr("STR_INCPK_BLACKNAME_PUNISH")
 #define STR_INCPK_BLACKNAME_PUNISH2	CStringManager::Instance()->GetStr("STR_INCPK_BLACKNAME_PUNISH2")
 #define STR_NOT_FOR_TASK_PRIZE		CStringManager::Instance()->GetStr("STR_NOT_FOR_TASK_PRIZE")
-#define STR_EUDEMON_OVERLEVEL		CStringManager::Instance()->GetStr("STR_EUDEMON_OVERLEVEL")
-#define STR_MAX_EUDEMONAMOUNT		CStringManager::Instance()->GetStr("STR_MAX_EUDEMONAMOUNT")
 
 #define STR_SYNWAR_ANNOUNCE			CStringManager::Instance()->GetStr("STR_SYNWAR_ANNOUNCE")
 #define STR_SYNWAR_ANNOUNCE2		CStringManager::Instance()->GetStr("STR_SYNWAR_ANNOUNCE2")

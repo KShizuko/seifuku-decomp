@@ -985,7 +985,7 @@ void CMonster::BeKill(IRole* pRole , int nReserved)
 	if(pActionUser)
 		idMapItemOwner = pActionUser->GetID();
 
-	if((IsCallPet() ) && IsMagicAtk() && m_pMagicType && m_pMagicType->GetInt(MAGICTYPEDATA_SORT) == MAGICSORT_BOMB)
+	if(IsCallPet() && IsMagicAtk() && m_pMagicType && m_pMagicType->GetInt(MAGICTYPEDATA_SORT) == MAGICSORT_BOMB)
 	{
 		DEBUG_TRY
 		ProcessBomb();
@@ -1766,7 +1766,7 @@ bool CMonster::IsInsteadMagic()
 
 OBJID CMonster::GetMasterID()
 {
-	if((IsCallPet() ) && m_pOwner)
+	if(IsCallPet() && m_pOwner)
 		return m_pOwner->GetID();
 	return ID_NONE;
 }
@@ -1775,7 +1775,7 @@ bool CMonster::IsImmunity(IRole* pRole)
 {
 	CHECKF(pRole);
 
-	if((IsCallPet() ) && m_pOwner)
+	if(IsCallPet() && m_pOwner)
 		return m_pOwner->IsImmunity(pRole);
 
 	const bool	ATK_IT = false;

@@ -218,6 +218,9 @@ namespace
 
 	void BuildRunDirectory()
 	{
+		std::string strLink = realmaps::DropLink(g_strRun);
+		if(!strLink.empty())
+			Fail(strLink);
 		const char* dirs[] = { "\\db", "\\db\\msggate", "\\db\\msggate\\ini", "\\db\\msggate\\map", "\\db\\msggate\\map\\synth",
 								"\\db\\msggate\\syslog", "\\db\\msggate\\gmlog" };
 		for(int i = 0; i < sizeof(dirs)/sizeof(dirs[0]); i++)

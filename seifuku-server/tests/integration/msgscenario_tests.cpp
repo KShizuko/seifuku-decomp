@@ -1542,6 +1542,68 @@ public:
 		});
 	}
 
+	void KillWearing(int nPk, int& nDropped, bool& bJailed)
+	{
+		const char* pszMap = "recordmap_id=1000, recordx=499, recordy=650";
+		unsigned long idBlade = 0, idHelmet = 0;
+		Player c, d;
+		NewPlayer(c, "Pn", pszMap);
+		NewPlayer(d, "Pn", (std::string(pszMap) + ", life=5, level=20, pk=" + std::to_string(nPk)).c_str(), [&](unsigned long idUser)
+			{ idBlade = GiveItem(idUser, 410005, 1599, 1599, 4); idHelmet = GiveItem(idUser, 111303, 3998, 3998, 1); });
+		Assert::IsTrue(c.client.Send(Msg1010(c.idUser, 0, 0, 0, 0, 96)));
+		Assert::IsTrue(d.client.Send(Msg1005(d.idUser, 0, 0)));
+		Drain(c);
+		Drain(d);
+		Assert::IsTrue(c.client.Send(Msg1022(2, c.idUser, d.idUser, c.usX, c.usY, 0)));
+		nDropped = 0;
+		GameMsg msg;
+		bool bKilled = false;
+		DWORD tEnd = ::GetTickCount() + 45000;
+		while((int)(tEnd - ::GetTickCount()) > 0)
+		{
+			if(!d.client.Recv(msg, 500))
+				continue;
+			if(msg.usType == 1009 && Get16(msg.buf, 0x0C) == 18 && (Get32(msg.buf, 4) == idBlade || Get32(msg.buf, 4) == idHelmet))
+				nDropped++;
+			if(!bKilled && msg.usType == 1022 && Get16(msg.buf, 0x14) == 14 && Get32(msg.buf, 0x0C) == d.idUser)
+			{
+				bKilled = true;
+				tEnd = ::GetTickCount() + 3000;
+			}
+		}
+		Assert::IsTrue(bKilled, L"the victim saw no kill");
+		Assert::AreEqual(2 - nDropped, CountRows("cq_item", "owner_id=" + std::to_string(d.idUser) + " AND id IN (" + std::to_string(idBlade) + "," + std::to_string(idHelmet) + ")"),
+			L"cq_item does not agree with the 1009s");
+		bJailed = CountRows("cq_pk_bonus", "target=" + std::to_string(d.idUser)) == 1;
+		Log("  pk %d: %d dropped, jailed %d", nPk, nDropped, bJailed);
+	}
+
+	TEST_METHOD(S1022_002_PkPenalties)
+	{
+#ifndef _DEBUG
+		int nDropped = 0;
+		bool bJailed = false;
+		KillWearing(10, nDropped, bJailed);
+		Assert::AreEqual(0, nDropped, L"a white name lost what it wore");
+		Assert::IsFalse(bJailed, L"a white name went to jail");
+		KillWearing(150, nDropped, bJailed);
+		Assert::AreEqual(1, nDropped, L"a black name did not lose exactly one worn item");
+		Assert::IsTrue(bJailed, L"a black name did not go to jail");
+		KillWearing(100, nDropped, bJailed);
+		Assert::AreEqual(1, nDropped, L"pk 100 is not a black name's");
+		Assert::IsTrue(bJailed, L"pk 100 did not go to jail");
+		int nRed = 0;
+		for(int i = 0; i < 8 && nRed == 0; i++)
+		{
+			KillWearing(98, nDropped, bJailed);
+			Assert::IsTrue(nDropped <= 1, L"a red name lost more than one worn item");
+			Assert::IsFalse(bJailed, L"a red name went to jail");
+			nRed += nDropped;
+		}
+		Assert::IsTrue(nRed > 0, L"eight red names lost nothing (1 in 11,700 by chance)");
+#endif
+	}
+
 	TEST_METHOD(S1024_Allot)
 	{
 		Twice([&]()

@@ -126,7 +126,7 @@ extern IDatabase*	CreateDatabase(const char* szDBServer = NULL, const char* szLo
 #define		_TBL_NPC				_TBL_PREHEAD "npc"
 #define		_TBL_PASSWAY			_TBL_PREHEAD "passway"
 #define		_TBL_PET				_TBL_PREHEAD "pet"
-#define		_TBL_EUDEMON			_TBL_PREHEAD "eudemon"
+
 #define		_TBL_POINTALLOT			_TBL_PREHEAD "point_allot"
 #define		_TBL_PORTAL				_TBL_PREHEAD "portal"
 #define		_TBL_REBIRTH			_TBL_PREHEAD "rebirth"

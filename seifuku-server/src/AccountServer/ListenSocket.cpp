@@ -116,7 +116,7 @@ bool	CListenSocket::Rebuild()
 {
 	if(!m_bState)
 	{
-		if(clock() < m_tCloseTime + REBUILDLISTENDELAYSEC*CLOCKS_PER_SEC)
+		if(ClockElapsed(m_tCloseTime) < REBUILDLISTENDELAYSEC*CLOCKS_PER_SEC)
 			return false;
 		else
 		{
@@ -155,7 +155,7 @@ SOCKET	CListenSocket::Accept(u_long & nClientIP)
 			const int	nTimes2 = ACCEPTPROFILESEC;
 			static	clock_t tNextTime2 = clock() + nTimes2 * CLOCKS_PER_SEC;
 			static long	nCount2	= 0;
-			if(clock() >= tNextTime2)
+			if(ClockReached(tNextTime2))
 			{
 				LOGPROFILE("Every [%d] seconds Accept() ran [%d] times", nTimes2, InterlockedExchange(&nCount2, 0));
 				tNextTime2 = clock() + nTimes2 * CLOCKS_PER_SEC;
@@ -226,7 +226,7 @@ SOCKET	CListenSocket::Accept(u_long & nClientIP)
 			const int	nTimes = ACCEPTPROFILESEC;
 			static	clock_t tNextTime = clock() + nTimes * CLOCKS_PER_SEC;
 			static long	nCount	= 0;
-			if(clock() >= tNextTime)
+			if(ClockReached(tNextTime))
 			{
 				LOGPROFILE("Port[%d]: every [%d] seconds Accept() succeeded [%d] times",
 							m_nPort, nTimes, InterlockedExchange(&nCount, 0));
