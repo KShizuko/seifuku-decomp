@@ -1,7 +1,7 @@
 #include "Hero.h"
 #include "AllMsg.h"
-#include "3DGameMap.h"
-#include "GamePlayerSet.h"
+#include "3DGamemap.h"
+#include "GamePlayerset.h"
 
 void CHero::DestroyTaskDialog()
 {

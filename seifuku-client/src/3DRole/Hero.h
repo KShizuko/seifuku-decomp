@@ -71,8 +71,8 @@ typedef struct
 	float	fValue;
 	int		nData;
 } TableRecord;
-typedef map<int, TableRecord>		MAP_TABLERECORD;
-typedef map<int, MAP_TABLERECORD>	MAP_TABLE;
+typedef map<DWORD, TableRecord>		MAP_TABLERECORD;
+typedef map<DWORD, MAP_TABLERECORD>	MAP_TABLE;
 const int _TABLERECORD_NONE = 999;
 
 typedef struct

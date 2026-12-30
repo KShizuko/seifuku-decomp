@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "MyShell.h"
+#include "myshell.h"
 #include "DlgInsHelp.h"
 
 #include "Hero.h"
@@ -42,7 +42,7 @@ BEGIN_MESSAGE_MAP(CDlgInsHelp, CDialog)
 	ON_BN_CLICKED(IDC_INSHELP_BTN_CLOSES, OnInshelpBtnCloses)
 	ON_BN_CLICKED(IDC_INSHELP_BTN_MORE, OnInshelpBtnMore)
 	ON_BN_CLICKED(IDC_INSHELP_BTN_HELP, OnInshelpBtnHelp)
-	ON_BN_CLICKED(IDC_INSHELP_BTN_CLOSEB, OnInshelpBtnCloses)
+	ON_BN_CLICKED(IDC_INSHELP_BTN_CLOSEB, OnInshelpBtnCloseb)
 	ON_BN_CLICKED(IDC_INSHELP_BTN_TIP, OnInshelpBtnTip)
 	ON_BN_CLICKED(IDC_INSHELP_BTN_PAGEUP, OnInshelpBtnPageup)
 	ON_BN_CLICKED(IDC_INSHELP_BTN_PAGEDOWN, OnInshelpBtnPagedown)
@@ -188,8 +188,8 @@ void CDlgInsHelp::OnInshelpBtnCloses()
 	m_bTipShow = false ;
 	m_nCurTipIndex = 0 ;
 	CDlgInsHelp::ShowWindow ( SW_HIDE ) ;
-	m_InsHelpBtnHelp.EnableWindow ( true ) ;
 	m_bFlash = false ;
+	m_InsHelpBtnHelp.EnableWindow ( true ) ;
 	CDlgInsHelp::MoveWindow ( 110, CMyBitmap::GetScreenHeight () - 105, 38, 32, true ) ;
 	CDlgInsHelp::ShowWindow ( SW_SHOW ) ;
 }
@@ -209,6 +209,11 @@ void CDlgInsHelp::OnInshelpBtnHelp()
 	m_InsHelpBtnHelp.SetCurFrame ( 0 ) ;
 	CDlgInsHelp::MoveWindow ( ( CMyBitmap::GetScreenWidth () - 494 ) / 2, ( CMyBitmap::GetScreenHeight () - 288 ) / 2, 494, 288, true ) ;
 	CDlgInsHelp::GetParent ()->PostMessage ( WM_MY_MESSAGE, ON_INSHELP_SHOW ) ;
+}
+
+void CDlgInsHelp::OnInshelpBtnCloseb()
+{
+	CDlgInsHelp::OnInshelpBtnCloses () ;
 }
 
 void CDlgInsHelp::OnInshelpBtnTip()

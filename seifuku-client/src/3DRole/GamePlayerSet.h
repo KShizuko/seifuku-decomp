@@ -5,7 +5,7 @@
 #pragma once
 #endif
 
-#include "BaseFunc.h"
+#include "basefunc.h"
 #include "Role.h" 
 #include "Game3DEffectEx.h"
 #include <deque>

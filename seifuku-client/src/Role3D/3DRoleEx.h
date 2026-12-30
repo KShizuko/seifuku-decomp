@@ -11,6 +11,8 @@
 
 struct RolePartNode
 {
+	RolePartNode ()		{ pPart = NULL; }
+	~RolePartNode ()	{ SAFE_DELETE ( pPart ); }
 	std::string		strBone;
 	std::string		strParent;
 	C3DRolePart*	pPart;

@@ -4,6 +4,7 @@
 #include "Item.h"
 
 C2DMapItem::C2DMapItem(OBJID idItemType)
+	: m_pEffectEx(NULL)
 {
 	m_dwFrame		= 0;
 	m_idItemType	= idItemType;
@@ -18,7 +19,7 @@ C2DMapItem::~C2DMapItem()
 {
 	if(m_pEffectEx)
 	{
-		m_pEffectEx->Release();
+		try{ m_pEffectEx->Release(); } catch(...){}
 		m_pEffectEx = NULL;
 	}
 }

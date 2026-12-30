@@ -34,7 +34,7 @@ void CMsgDataArray::Process(void* pInfo)
 	}
 }
 
-BOOL CMsgDataArray::Create(DWORD dwData0, DWORD dwData1, DWORD dwData2, DWORD dwData3, DWORD dwData4)
+void CMsgDataArray::Create(DWORD dwData0, DWORD dwData1, DWORD dwData2, DWORD dwData3, DWORD dwData4)
 {
 	m_pInfo->ucAction	= 0;
 	m_pInfo->ucAmount	= 5;
@@ -45,5 +45,4 @@ BOOL CMsgDataArray::Create(DWORD dwData0, DWORD dwData1, DWORD dwData2, DWORD dw
 	m_pInfo->dwLong[4]	= dwData4;
 	m_pInfo->unMsgType		= _MSG_DATAARRAY;
 	m_pInfo->unMsgSize		= sizeof(MSG_Info)-sizeof(unsigned long) + 5*sizeof(unsigned long);
-	return true;
 }

@@ -40,6 +40,7 @@ public:
 	virtual BOOL OnInitDialog();
 	afx_msg void OnMove(int x, int y);
 	afx_msg void OnInshelpBtnCloses();
+	afx_msg void OnInshelpBtnCloseb();
 	afx_msg void OnInshelpBtnMore();
 	afx_msg void OnInshelpBtnHelp();
 	afx_msg void OnInshelpBtnTip();

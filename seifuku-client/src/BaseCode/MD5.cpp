@@ -228,7 +228,8 @@ bool CMD5::Final(char* pszOut)
 	pszOut[0] = 0;
 	for (int i = 0; i < 16; i++)
 	{
-		char szTemp[12] = "";
+		char szTemp[12];
+		szTemp[0] = 0;
 		if (digest[i] == 0)
 			strcpy(szTemp, "00");
 		else if (digest[i] <= 0x0F)
@@ -248,7 +249,7 @@ const char* MD5String(const char* pszSrc, int nLen)
 		return NULL;
 
 	CMD5 md5;
-	char szTemp[52] = "";
+	char szTemp[52];
 	strcpy(szTemp, pszSrc);
 	strcat(szTemp, "，。fdjf,jkgfkl");
 	md5.Update((const unsigned char*)szTemp, strlen(szTemp));

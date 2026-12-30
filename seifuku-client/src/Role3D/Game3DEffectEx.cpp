@@ -278,7 +278,7 @@ void CGame3DEffectEx2::Scale(float x, float y, float z, int nIndex, bool bById)
 	}
 }
 
-void CGame3DEffectEx2::SetDir(int nAngle, int nId)
+void CGame3DEffectEx2::SetDir(int nId, int nAngle)
 {
 	float fAngle = D3DXToRadian((float)nAngle);
 	int nAmount = m_setInfo.size();
@@ -608,8 +608,6 @@ void CGame3DEffectEx2::DeleteInfo(Game3DEffectExInfo* pInfo)
 {
 	if(m_pHandler)
 		m_pHandler->OnDelete(pInfo->nId);
-	delete[] pInfo->pIDInfo;
-	pInfo->pIDInfo = NULL;
 	SAFE_DELETE(pInfo);
 }
 
@@ -641,8 +639,6 @@ void CGame3DEffectEx2::Clear()
 			m_pHandler->OnDelete(pInfo->nId);
 		if(pInfo)
 		{
-			delete[] pInfo->pIDInfo;
-			pInfo->pIDInfo = NULL;
 			SAFE_DELETE(pInfo);
 			m_setInfo[i] = NULL;
 		}
@@ -669,8 +665,6 @@ void CGame3DEffectEx2::DeleteByName(const char* pszIndex)
 			if(m_pHandler)
 				m_pHandler->OnDelete(pInfo->nId);
 			m_setInfo.erase(m_setInfo.begin()+i);
-			delete[] pInfo->pIDInfo;
-			pInfo->pIDInfo = NULL;
 			SAFE_DELETE(pInfo);
 			return;
 		}
@@ -690,8 +684,6 @@ void CGame3DEffectEx2::Delete(int nId)
 			m_setInfo.erase(m_setInfo.begin()+i);
 			if(pInfo)
 			{
-				delete[] pInfo->pIDInfo;
-				pInfo->pIDInfo = NULL;
 				SAFE_DELETE(pInfo);
 			}
 			return;
@@ -772,8 +764,11 @@ BOOL CGame3DEffectEx2::Reload()
 		const CMy3DEffectInfo* pEffectInfo = GameDataSetQuery()->GetMy3DEffectInfo(pInfo->szIndex);
 		if(!pEffectInfo)
 			continue;
-		delete[] pInfo->pIDInfo;
-		pInfo->pIDInfo = NULL;
+		if (pInfo->pIDInfo)
+		{
+			try { delete[] pInfo->pIDInfo; } catch(...) {}
+			pInfo->pIDInfo = NULL;
+		}
 		this->BuildInfo(pInfo, pEffectInfo);
 	}
 	return true;

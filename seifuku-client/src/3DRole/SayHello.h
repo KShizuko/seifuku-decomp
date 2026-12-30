@@ -2,7 +2,7 @@
 #define _SAYHELLO_H
 
 #include "windows.h"
-#include "BaseFunc.h"
+#include "basefunc.H"
 
 class CSayHello
 {

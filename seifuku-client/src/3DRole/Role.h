@@ -1,7 +1,7 @@
 #ifndef _ROLE_H
 #define _ROLE_H
 
-#include "BaseFunc.h"
+#include "basefunc.h"
 #include "Path.h"
 #include "MapObj.h"
 #include "IRoleView.h"
@@ -460,7 +460,7 @@ public:
 
 public:
 	BOOL	IsNpc(void) {return GetID() <= _IDMAX_NPC;}
-	BOOL	IsPlayer(void) {return (GetID() >= PLAYER_ID_FIRST && GetID() <= PLAYER_ID_LAST);}
+	BOOL	IsPlayer(void) {return GetID() > _IDMAX_NPC;}
 
 	BOOL	IsMonster(void) {return (GetID() >= MONSTERID_FIRST && GetID() <= MONSTERID_LAST);}
 	

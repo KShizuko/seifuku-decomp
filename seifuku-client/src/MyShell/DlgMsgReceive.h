@@ -41,6 +41,7 @@ protected:
 	afx_msg HBRUSH OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor);
 	virtual BOOL OnInitDialog();
 	afx_msg void OnMove(int x, int y);
+	afx_msg void OnMsgreceiveBtnCloses();
 	afx_msg void OnMsgreceiveCloseb();
 	afx_msg void OnBtnHelp();
 	afx_msg void OnMsgreceiveRevert();

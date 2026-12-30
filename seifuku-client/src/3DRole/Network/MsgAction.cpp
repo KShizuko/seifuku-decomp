@@ -320,8 +320,8 @@ void CMsgAction::Process(void* pInfo)
 				g_objHero.ResetActionData();
 				CMyPos posWorld;
 				g_objHero.GetWorldPos(posWorld);
-				posWorld.x	-=_SCR_WIDTH/2;
-				posWorld.y	-=_SCR_HEIGHT/2;
+				posWorld.x	-=CMyBitmap::GetScreenWidth()/2;
+				posWorld.y	-=CMyBitmap::GetScreenHeight()/2;
 				g_objGameMap.SetViewPos(posWorld);
 				CCommand cmd;
 				cmd.iType	=_COMMAND_STANDBY;
@@ -336,7 +336,7 @@ void CMsgAction::Process(void* pInfo)
 			CPlayer* pPlayer = g_objPlayerSet.GetPlayer(m_pInfo->idUser);
 			if (pPlayer)
 			{
-				if (pPlayer->GetID() <= 999999 && pPlayer->IsDead() && pPlayer->IsNpc())
+				if (pPlayer->IsNpc() && pPlayer->IsDead() && pPlayer->IsVisible())
 				{
 					CMyPos posWorld;
 					pPlayer->GetWorldPos(posWorld);
@@ -437,7 +437,7 @@ void CMsgAction::Process(void* pInfo)
 		break;
 	case actionSetCheckKey:
 		{
-			((CCheckKeys*)&g_objHero)->SetKey(m_pInfo->idUser, m_pInfo->dwData);
+			g_objHero.UniteSyn(m_pInfo->idUser, m_pInfo->dwData);
 		}
 		break;
 	case actionGetMoney:

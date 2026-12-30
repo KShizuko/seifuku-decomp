@@ -12,7 +12,7 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{A1B2C3D4-0015-4000-8000-000000000015}</ProjectGuid>
-    <RootNamespace>roleview_tests</RootNamespace>
+    <RootNamespace>RoleView_tests</RootNamespace>
     <Keyword>Win32Proj</Keyword>
     <ProjectSubType>NativeUnitTestProject</ProjectSubType>
   </PropertyGroup>
@@ -28,7 +28,7 @@
   <Import Project="..\..\props\seifuku.props" />
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\include;$(SeifukuRoot)src\RoleView;$(SeifukuRoot)src\Role3D;$(SeifukuRoot)src\GameData;$(SeifukuRoot)src\3DBaseCode;$(SeifukuRoot)src\GraphicData;$(SeifukuRoot)src\Graphic;$(SeifukuRoot)src\C3_CORE_DLL;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\include;$(SeifukuRoot)src\RoleView;$(SeifukuRoot)src\Role3D;$(SeifukuRoot)src\GameData;$(SeifukuRoot)src\BaseCode;$(SeifukuRoot)src\GraphicData;$(SeifukuRoot)src\graphic;$(SeifukuRoot)src\C3_CORE_DLL\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <UseFullPaths>true</UseFullPaths>
     </ClCompile>
     <Link>
@@ -49,7 +49,7 @@
     <ClCompile Include="NpcXView_tests.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\RoleView\roleview.vcxproj">
+    <ProjectReference Include="..\..\src\RoleView\RoleView.vcxproj">
       <Project>{A1B2C3D4-0014-4000-8000-000000000014}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>

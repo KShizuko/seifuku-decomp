@@ -1,6 +1,6 @@
 #ifndef HEADER_SKY_KATTY
 #define HEADER_SKY_KATTY
-#include "MapLayer.h"
+#include "maplayer.h"
 #include "weather.h"
 #include "airbubble.h"
 

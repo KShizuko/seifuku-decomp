@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "MyShell.h"
+#include "myshell.h"
 #include "DlgMsgReceive.h"
 
 #include "GameMsg.h"
@@ -40,7 +40,7 @@ void CDlgMsgReceive::DoDataExchange(CDataExchange* pDX)
 BEGIN_MESSAGE_MAP(CDlgMsgReceive, CDialog)
 	ON_WM_CTLCOLOR()
 	ON_WM_MOVE()
-	ON_BN_CLICKED(IDC_MSGRECEIVE_BTN_CLOSES, OnMsgreceiveCloseb)
+	ON_BN_CLICKED(IDC_MSGRECEIVE_BTN_CLOSES, OnMsgreceiveBtnCloses)
 	ON_BN_CLICKED(IDC_MSGRECEIVE_CLOSEB, OnMsgreceiveCloseb)
 	ON_BN_CLICKED(IDC_BTN_HELP, OnBtnHelp)
 	ON_BN_CLICKED(IDC_MSGRECEIVE_REVERT, OnMsgreceiveRevert)
@@ -90,7 +90,9 @@ LRESULT CDlgMsgReceive::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 HBRUSH CDlgMsgReceive::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor)
 {
 	pDC->SetBkMode ( TRANSPARENT ) ;
-	return m_HbrBlack ;
+	if ( nCtlColor = CTLCOLOR_EDIT )
+		return m_HbrBlack ;
+	return m_Hbr ;
 }
 
 BOOL CDlgMsgReceive::OnInitDialog()
@@ -157,6 +159,10 @@ void CDlgMsgReceive::Show()
 	}
 }
 
+void CDlgMsgReceive::OnMsgreceiveBtnCloses()
+{
+	CDlgMsgReceive::ShowWindow ( SW_HIDE ) ;
+}
 
 void CDlgMsgReceive::OnMsgreceiveCloseb()
 {

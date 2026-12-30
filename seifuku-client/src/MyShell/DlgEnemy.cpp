@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "MyShell.h"
+#include "myshell.h"
 #include "DlgEnemy.h"
 
 #include "Hero.h"

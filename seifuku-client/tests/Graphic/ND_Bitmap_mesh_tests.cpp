@@ -206,7 +206,7 @@ public:
         Assert::IsTrue(tex->GetTextureID() >= 0);
         typedef int (__fastcall *FnInt)(void*, void*);
         Assert::AreEqual(tex->GetTextureID(), ((FnInt) Vtbl(tex)[3])(tex, 0));
-        typedef BOOL (__fastcall *FnLock)(void*, void*, RECT);
+        typedef bool (__fastcall *FnLock)(void*, void*, RECT);
         typedef void (__fastcall *FnPixel)(void*, void*, int, int, DWORD);
         typedef void (__fastcall *FnVoid)(void*, void*);
         RECT lock = { 0, 0, 2, 2 };

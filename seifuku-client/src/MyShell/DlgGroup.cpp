@@ -3,9 +3,9 @@
 #include "DlgGroup.h"
 
 #include "Hero.h"
-#include "GamePlayerSet.h"
+#include "GamePlayerset.h"
 #include "GameMsg.h"
-#include "3DGameMap.h"
+#include "3dGameMap.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -271,7 +271,7 @@ void CDlgGroup::SetGroupContain()
 	for ( i = 0; i < g_objHero.GetTeamMemberAmount (); i++ )
 	{
 		TeamMemberInfo *pTeamInfo = g_objHero.GetTeamMemberInfo ( i ) ;
-		char strFace[16] ;
+		char strFace[32] ;
 		itoa ( pTeamInfo->dwFace, strFace, 10 ) ;
 		switch ( i )
 		{

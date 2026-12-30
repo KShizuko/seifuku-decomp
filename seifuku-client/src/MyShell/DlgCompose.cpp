@@ -579,7 +579,7 @@ void CDlgCompose::OnComposeBtnOk()
 		return ;
 	}
 
-	if ( m_idItem1 != 0 && m_idItem2 != 0 )
+	if ( m_idItem != 0 && m_idItem1 != 0 && m_idItem2 != 0 )
 	{
 		g_objHero.SendDataArray ( m_idItem, m_idItem1, m_idItem2, m_idGem1, m_idGem2 ) ;
 		CDlgCompose::OnBtnClose () ;

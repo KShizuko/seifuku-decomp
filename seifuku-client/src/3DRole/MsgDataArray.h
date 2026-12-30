@@ -31,7 +31,7 @@ public:
 	BOOL			Create		(char* pMsgBuf, DWORD dwSize);
 	void			Process		(void* pInfo);
 
-	BOOL	Create(DWORD dwData0, DWORD dwData1, DWORD dwData2, DWORD dwData3, DWORD dwData4);
+	void	Create(DWORD dwData0, DWORD dwData1, DWORD dwData2, DWORD dwData3, DWORD dwData4);
 
 protected:
 	typedef struct 

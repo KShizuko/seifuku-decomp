@@ -13,7 +13,7 @@ public:
 	CMsgFuse();
 	virtual ~CMsgFuse();
 
-	BOOL	Create		(OBJID idUser, USHORT usAction, DWORD dwData);
+	void	Create		(OBJID idUser, USHORT usAction, DWORD dwData);
 	void	Append		(DWORD dwData);
 
 public:

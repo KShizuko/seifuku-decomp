@@ -30,7 +30,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(SeifukuRoot)src\3DBaseCode;$(SeifukuRoot)src\C3_CORE_DLL;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(SeifukuRoot)src\BaseCode;$(SeifukuRoot)src\C3_CORE_DLL\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>GRAPHIC_EXPORTS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebugDLL</RuntimeLibrary>
       <RuntimeLibrary Condition="'$(Configuration)'=='Release'">MultiThreadedDLL</RuntimeLibrary>
@@ -52,11 +52,11 @@
     <ClInclude Include="MyBitmapX.h" />
     <ClInclude Include="AlphaMask.h" />
     <ClCompile Include="BaseFunc.cpp" />
-    <ClCompile Include="..\3DBaseCode\MyHeap.cpp" />
+    <ClCompile Include="..\BaseCode\MyHeap.cpp" />
     <ClCompile Include="ND_Bitmap.cpp" />
     <ClInclude Include="ND_Bitmap.h" />
     <ClInclude Include="BaseFunc.h" />
-    <ClInclude Include="..\3DBaseCode\MyHeap.h" />
+    <ClInclude Include="..\BaseCode\MyHeap.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

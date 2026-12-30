@@ -1,7 +1,7 @@
 #include	<windows.h>
 #include	"3DAniObj.h"
 #include	"c3_common.h"
-#include	"BaseFunc.h"
+#include	"basefunc.h"
 #include	"MyHeap.h"
 #include	<vector>
 

@@ -1,12 +1,12 @@
-#include "BaseFunc.h"
+#include "basefunc.h"
 #include "Player.h"
 #include "Hero.h"
 #include "gamedataset.h"
 #include "GamePlayerSet.h"
-#include "../NDSound/NDsound.h"
+#include "../NdSound/NdSound.h"
 #include "3DGameMap.h"
 #include "3DRoleData.h"
-#include "Pet.h"
+#include "pet.h"
 #include "GameDataSetProvisional.h"
 
 BOOL	CPlayer::s_bShowName	=false;
@@ -426,7 +426,7 @@ void CPlayer::ShowInfo(void)
 	CMyPos posShadow;
 	posShadow.x = 1;
 	posShadow.y = 1;
-	int nTextX = nShowX+dwIconSize+2;
+	int nTextX = nShowX+32*g_objGameMap.GetScale()/_NORMAL_SCALE+2;
 	const char* pszString	=this->GetName();
 	if (strlen(pszString) > 0)
 	{
@@ -466,7 +466,7 @@ void CPlayer::ShowInfo(void)
 			dwSyndicateColor = _COLOR_WHITE;
 			break;
 		}
-		int nSynX = nShowX+dwIconSize+2;
+		int nSynX = nShowX+32*g_objGameMap.GetScale()/_NORMAL_SCALE+2;
 		int nSynY = nShowY;
 		CMyBitmap::ShowString(nSynX+1, nSynY+1-this->GetOffsetY(), 0x0, this->GetSyndicate());
 		CMyBitmap::ShowString(nSynX, nSynY-this->GetOffsetY(), dwSyndicateColor, this->GetSyndicate());
@@ -772,7 +772,6 @@ void CPlayer::ReplaceStatus	(DWORD dwStatus)
 			CMyPos posCell;
 			this->GetPos(posCell);
 			CCommand cmd;
-			memset(&cmd, 0, sizeof(CCommand));
 			cmd.iType		=_COMMAND_TAKEOFF;
 			cmd.iStatus		=_CMDSTATUS_BEGIN;
 			cmd.posTarget	=posCell;
@@ -786,7 +785,6 @@ void CPlayer::ReplaceStatus	(DWORD dwStatus)
 			CMyPos posCell;
 			this->GetPos(posCell);
 			CCommand cmd;
-			memset(&cmd, 0, sizeof(CCommand));
 			cmd.iType		=_COMMAND_LANDING;
 			cmd.iStatus		=_CMDSTATUS_BEGIN;
 			cmd.posTarget	=posCell;

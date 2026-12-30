@@ -13,7 +13,7 @@
 #include "TqPackage.h"
 #include "DataThread.h"
 
-typedef std::map<unsigned __int64, std::string>	MAP_RES;
+typedef std::map<__int64, std::string>	MAP_RES;
 
 #define GRAPHIC_RELEASE(p) { if(p){ try{ (p)->Release(); } catch(...){} p=NULL; }}
 
@@ -67,7 +67,7 @@ struct C3DEffectInfo
 const DWORD _3DOBJ_DEADLINE = 30*1000;
 
 typedef std::map<OBJID, C3DObjInfo* >				MAP_3DOBJEX;
-typedef std::map<unsigned __int64, C3DMotionInfo* >	MAP_3DMOTIONEX;
+typedef std::map<__int64, C3DMotionInfo* >	MAP_3DMOTIONEX;
 typedef std::map<OBJID, C3DTextureInfo* >			MAP_3DTEXTUREEX;
 typedef std::map<OBJID, C3DEffectInfo* >			MAP_3DEFFECTEX;
 
@@ -88,7 +88,7 @@ public:
 	unsigned __int64	id;
 
 	CDataItem()	{ p3DTexture = NULL; p3DEffect = NULL; p3DMotion = NULL; p3DObj = NULL; bImmediate = 0; nKind = 0; id = 0; }
-	virtual ~CDataItem()	{}
+	~CDataItem()	{}
 	virtual unsigned __int64	GetID ()		{ return id; }
 	virtual void	Process ();
 	virtual int		IsImmediate ()	{ return bImmediate; }
@@ -212,7 +212,7 @@ public:
 	struct PartKind;
 	PartKind*	FindPartKind ( const char* pszKind );
 	BOOL	CreateMotionRes ( const char* pszMotionIni, BOOL bBin );
-	void	CreateActionTransInfo ( void );
+	BOOL	CreateActionTransInfo ( void );
 	BOOL	CreateMaterialInfo ( void );
 	D3DMATERIAL8*	GetMaterial ( const char* pszName );
 	void	Color2Value ( DWORD dwColor, D3DCOLORVALUE* pValue );
@@ -1528,6 +1528,7 @@ void CGameDataSetX::DestroyImmediateInfo ( void )
 {
 	for (std::map<std::string, MAP_ID64*>::iterator it = m_mapImmediate.begin(); it != m_mapImmediate.end(); it++)
 	{
+		it->second->clear();
 		if (it->second)
 			delete it->second;
 	}
@@ -2350,7 +2351,7 @@ BOOL CGameDataSetX::CreateRolePartInfo ( BOOL bBin )
 		m_setDumy.insert(strDumy);
 	}
 
-	delete pIni;
+	SAFE_DELETE(pIni);
 	return bSuc;
 }
 
@@ -2676,14 +2677,14 @@ const char* CGameDataSetX::GetMotionRes ( const char* pszKind, OBJID id )
 	return iter->second.c_str();
 }
 
-void CGameDataSetX::CreateActionTransInfo ( void )
+BOOL CGameDataSetX::CreateActionTransInfo ( void )
 {
 	CONST CHAR INI_FILE[] = "ini/ActionTransition.ini";
 	FILE* fp = fopen(INI_FILE, "r");
 	if (!fp)
 	{
 		::ErrorMsg("error on open %s.", INI_FILE);
-		return;
+		return false;
 	}
 	while(true)
 	{
@@ -2713,11 +2714,12 @@ void CGameDataSetX::CreateActionTransInfo ( void )
 		if (!bSuc)
 		{
 			::ErrorMsg("error data: %s of %s", szTitle, INI_FILE);
-			return;
+			return false;
 		}
 		m_mapActionTrans[idAction] = mapTrans;
 	}
 	fclose(fp);
+	return true;
 }
 
 DWORD CGameDataSetX::GetActionTransTime ( DWORD idAction, DWORD idTrans )

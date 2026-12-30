@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "MyShell.h"
+#include "myshell.h"
 #include "DlgNpcFace.h"
 
 #include "3DRoleData.h"

@@ -489,7 +489,8 @@ int CTerrainPuzzle::GetRandom(int nRange)
 {
 	static __int64 s_qwSeed = 0x2537;
 	s_qwSeed = (s_qwSeed * 0x08088405 + 1) % 4294967296i64;
-	return (int)((double)s_qwSeed * (1.0 / 4294967296.0) * nRange);
+	double dRandom = (double)s_qwSeed / 4294967295.0;
+	return (int)(nRange * dRandom);
 }
 void CTerrainPuzzle::ShowBlastTrace(int nPosX, int nPosY)
 {

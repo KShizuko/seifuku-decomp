@@ -25,8 +25,8 @@ BOOL CMsgTeamAward::Create(char* pMsgBuf, DWORD dwSize)
 BOOL CMsgTeamAward::Create(DWORD dwTeamData0, DWORD dwTeamData1, DWORD dwTeamData2)
 {
 	this->Init();
-	m_pInfo->unMsgSize	= sizeof(MSG_Info);
-	m_pInfo->unMsgType	= _MSG_TYPE1029;
+	m_unMsgSize	= sizeof(MSG_Info);
+	m_unMsgType	= _MSG_TYPE1029;
 	m_pInfo->dwTeamData[0] = dwTeamData0;
 	m_pInfo->dwTeamData[1] = dwTeamData1;
 	m_pInfo->dwTeamData[2] = dwTeamData2;

@@ -305,7 +305,7 @@ inline D3DXMATRIX* D3DXMatrixInverse(D3DXMATRIX* pOut, float* pDeterminant, cons
     float fDet = DirectX::XMVectorGetX(det);
     if (pDeterminant)
         *pDeterminant = fDet;
-    if (fDet == 0.0f)
+    if (fDet == 0.0f || fDet != fDet)
         return NULL;
     return SeifukuD3DX::StoreM(pOut, inv);
 }
@@ -339,9 +339,13 @@ inline D3DXMATRIX* D3DXMatrixRotationZ(D3DXMATRIX* pOut, float Angle)
     return SeifukuD3DX::StoreM(pOut, DirectX::XMMatrixRotationZ(Angle));
 }
 
+inline D3DXVECTOR3* D3DXVec3Normalize(D3DXVECTOR3* pOut, const D3DXVECTOR3* pV);
+
 inline D3DXMATRIX* D3DXMatrixRotationAxis(D3DXMATRIX* pOut, const D3DXVECTOR3* pV, float Angle)
 {
-    return SeifukuD3DX::StoreM(pOut, DirectX::XMMatrixRotationAxis(SeifukuD3DX::LoadV3(pV), Angle));
+    D3DXVECTOR3 axis;
+    D3DXVec3Normalize(&axis, pV);
+    return SeifukuD3DX::StoreM(pOut, DirectX::XMMatrixRotationNormal(SeifukuD3DX::LoadV3(&axis), Angle));
 }
 
 inline D3DXMATRIX* D3DXMatrixRotationQuaternion(D3DXMATRIX* pOut, const D3DXQUATERNION* pQ)
@@ -441,6 +445,12 @@ inline D3DXVECTOR3* D3DXVec3Lerp(D3DXVECTOR3* pOut, const D3DXVECTOR3* pV1, cons
 
 inline D3DXVECTOR3* D3DXVec3Normalize(D3DXVECTOR3* pOut, const D3DXVECTOR3* pV)
 {
+    const float lsq = pV->x * pV->x + pV->y * pV->y + pV->z * pV->z;
+    if (1.4210854715202004e-14f > lsq)
+    {
+        pOut->x = pOut->y = pOut->z = 0.0f;
+        return pOut;
+    }
     return SeifukuD3DX::StoreV3(pOut, DirectX::XMVector3Normalize(SeifukuD3DX::LoadV3(pV)));
 }
 
@@ -530,10 +540,11 @@ inline D3DXVECTOR3* D3DXPlaneIntersectLine(D3DXVECTOR3* pOut, const D3DXPLANE* p
 {
     D3DXVECTOR3 dir;
     D3DXVec3Subtract(&dir, pV2, pV1);
-    float fDenom = D3DXPlaneDotNormal(pP, &dir);
-    if (fDenom == 0.0f)
+    const float fA = D3DXPlaneDotNormal(pP, pV1), fB = D3DXPlaneDotNormal(pP, pV2);
+    const float fDenom = fA - fB;
+    if (fDenom == 0.0f || fDenom != fDenom)
         return NULL;
-    float t = -D3DXPlaneDotCoord(pP, pV1) / fDenom;
+    float t = (fA + pP->d) / fDenom;
     pOut->x = pV1->x + t * dir.x;
     pOut->y = pV1->y + t * dir.y;
     pOut->z = pV1->z + t * dir.z;
@@ -546,6 +557,8 @@ inline BOOL D3DXBoxBoundProbe(const D3DXVECTOR3* pMin, const D3DXVECTOR3* pMax, 
     const float* hi = &pMax->x;
     const float* pos = &pRayPosition->x;
     const float* dir = &pRayDirection->x;
+    if (lo[0] == hi[0] && lo[1] == hi[1] && lo[2] == hi[2])
+        return FALSE;
     float tNear = -3.402823466e+38F, tFar = 3.402823466e+38F;
     for (int i = 0; i < 3; i++)
     {
@@ -567,7 +580,7 @@ inline BOOL D3DXBoxBoundProbe(const D3DXVECTOR3* pMin, const D3DXVECTOR3* pMax, 
 }
 
 #define D3DX_DEFAULT         ((UINT) -1)
-#define D3DXERR_INVALIDDATA  MAKE_HRESULT(1, 0x876, 2900)
+#define D3DXERR_INVALIDDATA  MAKE_HRESULT(1, 0x876, 2905)
 #define D3DX_FILTER_NONE     (1 << 0)
 #define D3DX_FILTER_POINT    (2 << 0)
 #define D3DX_FILTER_LINEAR   (3 << 0)

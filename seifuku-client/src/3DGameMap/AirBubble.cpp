@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include "airbubble.h"
-#include "3DGameMap.h"
+#include "3dGameMap.h"
 #include "gamedataset.h"
 #include <math.h>
 

@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "MyShell.h"
+#include "myshell.h"
 #include "DlgDice.h"
 
 #include "Hero.h"
@@ -681,7 +681,7 @@ BOOL CDlgDice::OnSetCursor(CWnd* pWnd, UINT nHitTest, UINT message)
 	switch ( m_btChipType )
 	{
 	case 0:
-		::SetCursor ( ::LoadCursor ( AfxGetResourceHandle (), MAKEINTRESOURCE ( IDC_CURSOR_H ) ) ) ;
+		::SetCursor ( ( ( CMyShellApp* ) AfxGetApp () )->m_hCursor[3] ) ;
 		return true ;
 		break ;
 	case 1:

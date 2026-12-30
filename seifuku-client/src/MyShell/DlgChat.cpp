@@ -218,7 +218,7 @@ void CDlgChat::Show()
 		if ( ShowAni != NULL )
 			ShowAni->Show ( 0,
 							m_Pnt.x + 90,
-							m_Pnt.y + 6 ) ;
+							m_Pnt.y + 21 ) ;
 		else
 			return ;
 

@@ -12,7 +12,7 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{A1B2C3D4-0004-4000-8000-000000000004}</ProjectGuid>
-    <RootNamespace>c3core_tests</RootNamespace>
+    <RootNamespace>C3_CORE_DLL_tests</RootNamespace>
     <Keyword>Win32Proj</Keyword>
     <ProjectSubType>NativeUnitTestProject</ProjectSubType>
   </PropertyGroup>
@@ -28,14 +28,14 @@
   <Import Project="..\..\props\seifuku.props" />
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\include;$(SeifukuRoot)src\C3_CORE_DLL;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\include;$(SeifukuRoot)src\C3_CORE_DLL\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebugDLL</RuntimeLibrary>
       <RuntimeLibrary Condition="'$(Configuration)'=='Release'">MultiThreadedDLL</RuntimeLibrary>
       <UseFullPaths>true</UseFullPaths>
     </ClCompile>
     <Link>
       <AdditionalLibraryDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\lib\x86;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>$(SeifukuRoot)obj\c3core\$(Configuration)\d3dx8compat.obj;$(SeifukuRoot)obj\c3core\$(Configuration)\seifuku_jpegenc.obj;d3d9.lib;winmm.lib;windowscodecs.lib;ole32.lib;uuid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>$(SeifukuRoot)obj\C3_CORE_DLL\$(Configuration)\d3dx8compat.obj;$(SeifukuRoot)obj\C3_CORE_DLL\$(Configuration)\seifuku_jpegenc.obj;d3d9.lib;winmm.lib;windowscodecs.lib;ole32.lib;uuid.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -59,7 +59,7 @@
     <ClCompile Include="c3_capscreen_tests.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\C3_CORE_DLL\c3core.vcxproj">
+    <ProjectReference Include="..\..\src\C3_CORE_DLL\C3_CORE_DLL.vcxproj">
       <Project>{A1B2C3D4-0003-4000-8000-000000000003}</Project>
       <LinkLibraryDependencies>true</LinkLibraryDependencies>
     </ProjectReference>

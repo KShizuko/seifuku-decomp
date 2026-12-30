@@ -12,7 +12,7 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{A1B2C3D4-0007-4000-8000-000000000007}</ProjectGuid>
-    <RootNamespace>clientlib</RootNamespace>
+    <RootNamespace>ClientLib</RootNamespace>
     <Keyword>MFCProj</Keyword>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -27,11 +27,11 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <Import Project="..\..\props\seifuku.props" />
   <PropertyGroup>
-    <TargetName>clientlib</TargetName>
+    <TargetName>ClientLib</TargetName>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)..\3DRole;$(ProjectDir)..\3DRole\Network;$(ProjectDir)..\3DGameMap;$(ProjectDir)..\3DBaseCode;$(SeifukuRoot)src\Graphic;$(SeifukuRoot)src\GraphicData;$(SeifukuRoot)src\GameData;$(SeifukuRoot)src\GameInput;$(SeifukuRoot)src\Role3D;$(SeifukuRoot)src\RoleView;$(SeifukuRoot)src\C3_CORE_DLL;$(SeifukuRoot)src\NDSound;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(SeifukuRoot)src\3DRole;$(SeifukuRoot)src\3DRole\Network;$(SeifukuRoot)src\3DGameMap;$(SeifukuRoot)src\BaseCode;$(SeifukuRoot)src\graphic;$(SeifukuRoot)src\GraphicData;$(SeifukuRoot)src\GameData;$(SeifukuRoot)src\GameInput;$(SeifukuRoot)src\Role3D;$(SeifukuRoot)src\RoleView;$(SeifukuRoot)src\C3_CORE_DLL\include;$(SeifukuRoot)src\NDSound;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>_ENGLISH_VERSION;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
   </ItemDefinitionGroup>
@@ -108,7 +108,7 @@
     <ClCompile Include="..\3DGameMap\Rose.cpp" />
     <ClCompile Include="..\3DGameMap\PatternRose.cpp" />
     <ClCompile Include="..\3DRole\3DSimpleRole.cpp" />
-    <ClCompile Include="..\3DBaseCode\Physics.cpp" />
+    <ClCompile Include="..\BaseCode\Physics.cpp" />
     <ClCompile Include="..\3DGameMap\3DMapSimpleObj.cpp" />
     <ClCompile Include="..\3DGameMap\MagicEffectArrow.cpp" />
     <ClCompile Include="..\3DGameMap\TerrainEffectManager.cpp" />
@@ -127,7 +127,7 @@
     <ClCompile Include="..\3DGameMap\3DGameMap.cpp" />
     <ClCompile Include="..\3DGameMap\MapManager.cpp" />
     <ClCompile Include="..\3DGameMap\MapInfo.cpp" />
-    <ClCompile Include="..\3DBaseCode\AStar.cpp" />
+    <ClCompile Include="..\BaseCode\AStar.cpp" />
     <ClCompile Include="..\3DRole\Network\MsgUserInfo.cpp" />
     <ClCompile Include="..\3DRole\Network\MsgTick.cpp" />
     <ClCompile Include="..\3DRole\GameMain.cpp" />
@@ -145,6 +145,7 @@
     <ClCompile Include="MySlider.cpp" />
     <ClCompile Include="MyStatic.cpp" />
     <ClCompile Include="BaseFunc.cpp" />
+    <ClCompile Include="SeifukuRuntime.cpp" />
     <ClCompile Include="ServerAdv.cpp" />
     <ClCompile Include="ServerStatus.cpp" />
     <ClCompile Include="WebBrowser.cpp" />
@@ -217,16 +218,16 @@
     <ClCompile Include="MyShellDlg.cpp" />
     <ClCompile Include="BkWnd.cpp" />
     <ClCompile Include="..\3DRole\RC5_321216.cpp" />
-    <ClCompile Include="..\3DBaseCode\MD5.cpp" />
-    <ClCompile Include="..\3DBaseCode\MyTimer.cpp" />
-    <ClCompile Include="..\3DBaseCode\MyHeap.cpp" />
-    <ClCompile Include="..\3DBaseCode\MyIni.cpp" />
-    <ClCompile Include="..\3DBaseCode\EncryptFile.cpp" />
+    <ClCompile Include="..\BaseCode\MD5.cpp" />
+    <ClCompile Include="..\BaseCode\MyTimer.cpp" />
+    <ClCompile Include="..\BaseCode\MyHeap.cpp" />
+    <ClCompile Include="..\BaseCode\MyIni.cpp" />
+    <ClCompile Include="..\BaseCode\EncryptFile.cpp" />
     <ClCompile Include="..\3DRole\Bank.cpp" />
     <ClCompile Include="..\3DRole\Register.cpp" />
     <ClCompile Include="..\3DRole\Entrance.cpp" />
-    <ClCompile Include="..\3DBaseCode\TxtMsgSet.cpp" />
-    <ClCompile Include="..\3DBaseCode\NetStringPacker.cpp" />
+    <ClCompile Include="..\BaseCode\TxtMsgSet.cpp" />
+    <ClCompile Include="..\BaseCode\NetStringPacker.cpp" />
     <ClCompile Include="..\3DRole\Package.cpp" />
     <ClCompile Include="..\3DRole\XpCounterDown.cpp" />
     <ClCompile Include="..\3DRole\TaskDialog.cpp" />

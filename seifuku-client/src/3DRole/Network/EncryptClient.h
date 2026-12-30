@@ -2,7 +2,7 @@
 #define ENCRYPTCLIENT_H
 
 #include <stdlib.h>
-#include "GameMsg.h"
+#include "gamemsg.h"
 
 template <unsigned char a1, unsigned char b1, unsigned char c1, unsigned char fst1, 
 					unsigned char a2, unsigned char b2, unsigned char c2, unsigned char fst2>

@@ -17,8 +17,8 @@
 #include <cguid.h>
 #include <math.h>
 #include <stdio.h>
-#include "3DSound.h"
-#include "dmutil.h"
+#include "3dSound.h"
+#include "DMUtil.h"
 
  
 C3DSound::C3DSound() 

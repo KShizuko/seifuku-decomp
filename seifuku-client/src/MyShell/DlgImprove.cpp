@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "MyShell.h"
+#include "myshell.h"
 #include "DlgImprove.h"
 
 #include "Hero.h"
@@ -200,9 +200,9 @@ void CDlgImprove::OnImproveImaGem()
 		if ( pItem != NULL )
 		{
 			OBJID ItemType = pItem->GetTypeID() ;
-			if ( ItemType == 1088000 )
+			if ( pItem->IsDragonBall () )
 				m_nImproveType = 1 ;
-			else if ( ItemType == 1088001 || ItemType == 1088002 )
+			else if ( pItem->IsShootingStar () )
 				m_nImproveType = 2 ;
 			else
 			{

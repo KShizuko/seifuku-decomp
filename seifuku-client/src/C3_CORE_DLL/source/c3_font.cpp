@@ -166,8 +166,7 @@ BOOL Font_Create ( C3Font **lpFont, LPCSTR lpFontName, int nSize, int bAntiAlias
 	}
 	else
 	{
-		char szFile[0x108];
-		ZeroMemory ( szFile, sizeof ( szFile ) );
+		char szFile[260] = "";
 		if ( !Font_ResolveFile ( lpFontName, szFile ) )
 			return false;
 

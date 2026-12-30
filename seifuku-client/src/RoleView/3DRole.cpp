@@ -68,7 +68,7 @@ C3DRole::~C3DRole ()
 {
 	if (m_pRole)
 	{
-		m_pRole->Release();
+		try { m_pRole->Release(); } catch(...) {}
 		m_pRole = NULL;
 	}
 }

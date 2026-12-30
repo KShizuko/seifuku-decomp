@@ -22,7 +22,7 @@ CMyCombo::~CMyCombo()
 {
 	if ( m_pBmp != NULL )
 	{
-		delete m_pBmp ;
+		try { delete m_pBmp ; } catch(...) {}
 		m_pBmp = NULL ;
 	}
 }
@@ -47,7 +47,10 @@ void CMyCombo::Show(int x, int y)
 void CMyCombo::ShowChar( int x, int y )
 {
 	char strChar[1024] = "";
-	if ( 0 >= CMyCombo::GetLine ( 0, strChar, sizeof( strChar ) ) )
+	int nLineLen = CMyCombo::GetLine ( 0, strChar, sizeof( strChar ) ) ;
+	if ( nLineLen > 0 && nLineLen < ( int ) sizeof( strChar ) )
+		strChar[nLineLen] = 0 ;
+	if ( 0 >= nLineLen )
 	{
 		if ( ::GetFocus () == m_hWnd && TimeGet () / 300 % 4 < 3 )
 		{
@@ -60,7 +63,7 @@ void CMyCombo::ShowChar( int x, int y )
 		return;
 	}
 
-	int nSelStart = 0, nSelEnd = 0;
+	int nSelStart, nSelEnd;
 	CMyCombo::GetSel( nSelStart, nSelEnd );
 	if ( nSelStart < 0 )
 		nSelStart = 0 ;
@@ -130,10 +133,10 @@ BOOL CMyCombo::Init(int xPos, int yPos, char *FileName, DWORD dwFontColor, DWORD
 	CMyCombo::GetWindowRect ( rect ) ;
 	m_IntPnt.x = rect.left - xPos ;
 	m_IntPnt.y = rect.top - yPos ;
-	m_nWidth = rect.right - rect.left ;
-	m_nHeight = rect.bottom - rect.top ;
+	m_nWidth = rect.Width () ;
+	m_nHeight = rect.Height () ;
 	m_nFontWidth = CMyBitmap::GetFontSize ( ) / 2 ;
-	m_nCharNum = m_nWidth / m_nFontWidth ;
+	m_nCharNum = ( DWORD ) m_nWidth / ( DWORD ) m_nFontWidth ;
 
 	m_dwFontColor = dwFontColor ;
 	m_dwBackColor = dwBackColor ;
@@ -164,10 +167,10 @@ void CMyCombo::ReInit(int xPos, int yPos)
 	m_EditRect.GetWindowRect ( rect ) ;
 	m_IntPnt.x = rect.left - xPos ;
 	m_IntPnt.y = rect.top - yPos ;
-	m_nWidth =	  rect.right - rect.left ;
-	m_nHeight =  rect.bottom - rect.top ;
+	m_nWidth =	  rect.Width () ;
+	m_nHeight =  rect.Height () ;
 	m_nFontWidth = CMyBitmap::GetFontSize ( ) / 2 ;
-	m_nCharNum = m_nWidth / m_nFontWidth ;
+	m_nCharNum = ( DWORD ) m_nWidth / ( DWORD ) m_nFontWidth ;
 }
 
 LRESULT CMyCombo::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)

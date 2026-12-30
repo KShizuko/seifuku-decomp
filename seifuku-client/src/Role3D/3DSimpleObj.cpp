@@ -43,7 +43,7 @@ I3DSimpleObj* Simple3DObjCreate ( OBJID idType )
 		return NULL;
 	if (idType && !pObj->Create(idType))
 	{
-		delete pObj;
+		SAFE_DELETE(pObj);
 		return NULL;
 	}
 	return pObj;
@@ -56,7 +56,7 @@ I3DSimpleObj* Simple3DObjCreate2 ( OBJID idMesh, OBJID idTexture, OBJID idMixTex
 		return NULL;
 	if (!pObj->Create2(idMesh, idTexture, idMixTex, nUnused, nAsb, nAdb))
 	{
-		delete pObj;
+		SAFE_DELETE(pObj);
 		return NULL;
 	}
 	return pObj;

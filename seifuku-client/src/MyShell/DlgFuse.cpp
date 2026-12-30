@@ -265,11 +265,7 @@ void CDlgFuse::OnBtnFuse()
 	}
 	if ( m_FuseInfo.setItem.size () > 0 )
 	{
-		FUSE_INFO infoFuse ;
-		infoFuse.btType = m_FuseInfo.btType ;
-		for ( list<OBJID>::iterator it = m_FuseInfo.setItem.begin (); it != m_FuseInfo.setItem.end (); ++it )
-			infoFuse.setItem.push_back ( *it ) ;
-		g_objHero.FuseItem ( m_idItem, infoFuse ) ;
+		g_objHero.FuseItem ( m_idItem, m_FuseInfo ) ;
 	}
 	CDlgFuse::OnBtnClose () ;
 }

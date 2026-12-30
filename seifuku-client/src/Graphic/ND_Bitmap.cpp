@@ -1,9 +1,9 @@
 #include	<windows.h>
 #include	<mmsystem.h>
-#include	"ND_Bitmap.h"
+#include	"nd_bitmap.h"
 #include	"c3_capscreen.h"
 #include	"c3_datafile.h"
-#include	"BaseFunc.h"
+#include	"basefunc.h"
 #include	"AlphaMask.h"
 #include	"MyHeap.h"
 #include	"3DObjX.h"
@@ -27,6 +27,8 @@ struct CMyFont
 	int					m_nSize;
 	map<DWORD, DWORD>	m_mapChar;
 	BYTE*				m_pData;
+	CMyFont ()	{ m_bDataFont = false; m_pFont = NULL; m_nSize = 0; m_pData = NULL; }
+	~CMyFont ()	{ delete[] m_pData; Font_Release(&m_pFont); }
 	int		LoadDbcsSpec	();
 	BYTE*	GetCharData		(DWORD dwCode);
 };
@@ -42,7 +44,7 @@ int s_nShowMode		=modeNone;
 float s_fZoom = 1.0;
 static int			s_nObliqueAngle = -30;
 static BOOL			s_bLight = false;
-static D3DXVECTOR3	s_vLight ( 0.0f, 0.0f, 0.0f );
+static D3DXVECTOR3	s_vLight ( 1.0f, 1.0f, 1.0f );
 static DWORD		s_dwLightDiffuse = 0xffffffff;
 static DWORD		s_dwLightAmbient = 0xff888888;
 
@@ -181,7 +183,7 @@ void CMyBitmapX::ShowBlend ( int x, int y, RECT *lpSrc, DWORD dwWidth, DWORD dwH
 		Sprite_Rotate ( m_sprite, nRotateAngle );
 	Sprite_DrawEx ( m_sprite, dwSrcBlend, dwDestBlend );
 }
-BOOL CMyBitmapX::LockRect ( RECT rect )
+bool CMyBitmapX::LockRect ( RECT rect )
 {
 	if (!m_sprite->lpTex || m_lock.pBits)
 		return false;
@@ -587,10 +589,7 @@ void CMyBitmap::GameFontDestroy()
 		CMyFont* pMyFont = s_FontSet[i];
 		if (!pMyFont)
 			continue;
-		delete[] pMyFont->m_pData;
-		Font_Release(&pMyFont->m_pFont);
-		pMyFont->m_mapChar.clear();
-		delete pMyFont;
+		SAFE_DELETE(pMyFont);
 	}
 	s_FontSet.clear();
 	s_setDbcsSmall.clear();
@@ -598,13 +597,9 @@ void CMyBitmap::GameFontDestroy()
 static CMyFont* CreateFont ( const char* pszFontName, int nSize, int bAntiAlias )
 {
 	CMyFont* pMyFont = new CMyFont;
-	pMyFont->m_bDataFont = false;
-	pMyFont->m_pFont = NULL;
-	pMyFont->m_nSize = 0;
-	pMyFont->m_pData = NULL;
 	if (!pszFontName)
 	{
-		delete pMyFont;
+		SAFE_DELETE(pMyFont);
 		return NULL;
 	}
 	if (Font_Create(&pMyFont->m_pFont, pszFontName, nSize, bAntiAlias, 1))
@@ -617,8 +612,7 @@ static CMyFont* CreateFont ( const char* pszFontName, int nSize, int bAntiAlias 
 	FILE* fp = fopen(pszFontName, "rb");
 	if (!fp)
 	{
-		Font_Release(&pMyFont->m_pFont);
-		delete pMyFont;
+		SAFE_DELETE(pMyFont);
 		return NULL;
 	}
 	struct { char szMagic[8]; DWORD dwFormat; DWORD dwCount; DWORD dwSize; } header;
@@ -628,8 +622,7 @@ static CMyFont* CreateFont ( const char* pszFontName, int nSize, int bAntiAlias 
 	if (!pMyFont->m_pData)
 	{
 		fclose(fp);
-		Font_Release(&pMyFont->m_pFont);
-		delete pMyFont;
+		SAFE_DELETE(pMyFont);
 		return NULL;
 	}
 	fread(pMyFont->m_pData, nData, 1, fp);
@@ -645,9 +638,7 @@ static CMyFont* CreateFont ( const char* pszFontName, int nSize, int bAntiAlias 
 	pMyFont->m_nSize = nSize;
 	if (!Font_Create(&pMyFont->m_pFont, pszFontName, header.dwSize, 0, 0))
 	{
-		delete[] pMyFont->m_pData;
-		Font_Release(&pMyFont->m_pFont);
-		delete pMyFont;
+		SAFE_DELETE(pMyFont);
 		return NULL;
 	}
 	return pMyFont;
@@ -669,7 +660,7 @@ int CMyFont::LoadDbcsSpec()
 	for (int i = 0; i < nAmount; i++)
 	{
 		char szFile[256] = "";
-		sprintf(szFile, "data/DbcsSpec/%x%x.dds", (char)LOBYTE(pwChar[i]), HIBYTE(pwChar[i]));
+		sprintf(szFile, "data/DbcsSpec/%x%x.dds", pwChar[i] % 256, pwChar[i] >> 8);
 		if (Font_CreateDbcsSpec(&m_pFont, pwChar[i], szFile))
 			nCount++;
 	}
@@ -752,6 +743,8 @@ bool CMyBitmap::CheckStringPixels(const char* pszString, DWORD dwPixels, const c
 		else
 			s_FontSet.push_back(pMyFont);
 	}
+	if (!pMyFont)
+		return false;
 	int nStrLen = strlen(pszString);
 	int n = 0;
 	for ( n = 0; n < nStrLen; n++ )
@@ -2350,7 +2343,7 @@ public:
 	virtual void		Destroy	( void );
 	virtual int			GetTextureID ( void );
 	virtual C3Texture*	GetTexture	( void )	{return m_pTexture;}
-	virtual BOOL		LockRect ( RECT rect );
+	virtual bool		LockRect ( RECT rect );
 	virtual void		SetPixel ( int x, int y, DWORD dwColor );
 	virtual void		Unlock ( void );
 public:
@@ -2366,7 +2359,7 @@ C3DTextureX::C3DTextureX ()
 	m_pTexture	=NULL;
 	m_lock.pBits = NULL;
 }
-BOOL C3DTextureX::LockRect ( RECT rect )
+bool C3DTextureX::LockRect ( RECT rect )
 {
 	if (!m_pTexture || m_lock.pBits)
 		return false;

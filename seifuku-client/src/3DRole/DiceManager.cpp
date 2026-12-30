@@ -1,7 +1,7 @@
 #include "DiceManager.h"
 #include "AllMsg.h"
 #include "Hero.h"
-#include "GamePlayerSet.h"
+#include "GamePlayerset.h"
 
 const DWORD DICEBET_TIME = 50 * 1000;
 

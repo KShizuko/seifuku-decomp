@@ -1,7 +1,7 @@
 #include "AllMsg.h"
-#include "BaseFunc.h"
-#include "Hero.h"
-#include "GamePlayerSet.h"
+#include "basefunc.h"
+#include "hero.h"
+#include "gameplayerset.h"
 #include "Entrance.h"
 #include "GameDataSet.h"
 

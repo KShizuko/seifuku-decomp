@@ -6,7 +6,7 @@ class CDataThread : public IDataThread
 {
 public:
 	CDataThread ();
-	virtual ~CDataThread ();
+	~CDataThread ();
 
 	virtual int		Release ();
 	virtual void	SetPriority ( int nPriority );
@@ -34,7 +34,7 @@ static std::vector<IDataThreadItem*>	s_vecWork;
 static std::vector<IDataThreadItem*>	s_vecPending;
 static HANDLE	s_hEventWork	= NULL;
 static HANDLE	s_hEventQuit	= NULL;
-static int		s_nIdle			= 0;
+static int		s_nIdle			= 1;
 
 class CDataThreadLock
 {

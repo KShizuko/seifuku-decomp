@@ -144,10 +144,6 @@ public:
 	std::map< DWORD, CActionDelayInfo >	m_setActionDelayInfo;
 	std::map< DWORD, CActionCtrlInfo >	m_setActionCtrlInfo;
 
-	VECTOR_WEAPONCOMBIN			m_setWeaponCombinInfo;
-	MAP_ACTIONMAPEFFECT			m_setMapEffectInfo;
-	MAP_GAME3DEFFECTINFO		m_setGame3DEffectInfo[3];
-	MAP_GAMESOUNDINFO			m_setSoundInfo;
 	VECTOR_PETINFO				m_setPetInfo;
 	VECTOR_TEXTACTION			m_setTextAction;
 	VECTOR_TIPSINFO				m_setTipsInfo;
@@ -162,7 +158,11 @@ public:
 	MAP_NPCTYPEINFO				m_setNpcType;
 	MAP_NPCXTYPEINFO			m_setNpcXType;
 	MAP_GAMEMAPINFO				m_setGameMapInfo;
+	VECTOR_WEAPONCOMBIN			m_setWeaponCombinInfo;
 	MAP_ACTIONINFO				m_setActionInfo;
+	MAP_ACTIONMAPEFFECT			m_setMapEffectInfo;
+	MAP_GAME3DEFFECTINFO		m_setGame3DEffectInfo[3];
+	MAP_GAMESOUNDINFO			m_setSoundInfo;
 	MAP_TRANSFORMINFO			m_setTransFormInfo;
 	MAP_MONSTERINFO				m_setMonsterInfo;
 };
@@ -1348,7 +1348,7 @@ BOOL	C3DRoleDataX::CreateUserHelpInfo()
 		}
 		m_setUserHelpInfo.push_back(info);
 	}
-	delete pIni;
+	SAFE_DELETE(pIni);
 	return true;
 }
 const char*	C3DRoleDataX::GetUserHelpInfoLineByIndex(int nProfessional, int nLevel, int nSyndicate, int nMarriage, int nMete, int nIndex)

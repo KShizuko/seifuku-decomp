@@ -12,7 +12,7 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{A1B2C3D4-0005-4000-8000-000000000005}</ProjectGuid>
-    <RootNamespace>client</RootNamespace>
+    <RootNamespace>MyShell</RootNamespace>
     <Keyword>MFCProj</Keyword>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -31,22 +31,21 @@
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)..\3DRole;$(ProjectDir)..\3DRole\Network;$(ProjectDir)..\3DGameMap;$(ProjectDir)..\3DBaseCode;$(SeifukuRoot)src\Graphic;$(SeifukuRoot)src\GraphicData;$(SeifukuRoot)src\GameData;$(SeifukuRoot)src\GameInput;$(SeifukuRoot)src\Role3D;$(SeifukuRoot)src\RoleView;$(SeifukuRoot)src\C3_CORE_DLL;$(SeifukuRoot)src\NDSound;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(SeifukuRoot)src\3DRole;$(SeifukuRoot)src\3DRole\Network;$(SeifukuRoot)src\3DGameMap;$(SeifukuRoot)src\BaseCode;$(SeifukuRoot)src\graphic;$(SeifukuRoot)src\GraphicData;$(SeifukuRoot)src\GameData;$(SeifukuRoot)src\GameInput;$(SeifukuRoot)src\Role3D;$(SeifukuRoot)src\RoleView;$(SeifukuRoot)src\C3_CORE_DLL\include;$(SeifukuRoot)src\NDSound;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>_ENGLISH_VERSION;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
       <AdditionalDependencies>netapi32.lib;$(SeifukuRoot)bin\$(Configuration)\graphic.lib;$(SeifukuRoot)bin\$(Configuration)\GraphicData.lib;$(SeifukuRoot)bin\$(Configuration)\GameData.lib;$(SeifukuRoot)bin\$(Configuration)\GameInput.lib;$(SeifukuRoot)bin\$(Configuration)\Role3D.lib;$(SeifukuRoot)bin\$(Configuration)\RoleView.lib;$(SeifukuRoot)bin\$(Configuration)\C3_CORE_DLL.lib;$(SeifukuRoot)bin\$(Configuration)\NDsound.lib;ws2_32.lib;winmm.lib;dinput8.lib;dxguid.lib;wininet.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <SubSystem>Windows</SubSystem>
-      <GenerateManifest>false</GenerateManifest>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="MyShell.cpp" />
-    <ClInclude Include="..\3DBaseCode\mouse.H" />
+    <ClInclude Include="..\BaseCode\Mouse.h" />
     <ClInclude Include="BaseFunc.h" />
     <ClInclude Include="..\3DRole\BoothMask.h" />
     <ClInclude Include="..\3DRole\Network\NetworkDef.h" />
-    <ClInclude Include="..\3DBaseCode\TxtMsgSet.h" />
+    <ClInclude Include="..\BaseCode\TxtMsgSet.h" />
     <ClInclude Include="..\3DRole\ChatLog.h" />
     <ClInclude Include="..\3DRole\GameMsg.h" />
     <ClInclude Include="..\3DRole\Network\EncryptClient.h" />
@@ -65,7 +64,7 @@
     <ClInclude Include="..\3DRole\Player.h" />
     <ClInclude Include="..\3DRole\MagicData.h" />
     <ClInclude Include="..\3DRole\Magic.h" />
-    <ClInclude Include="..\3DBaseCode\GameDataSetProvisional.h" />
+    <ClInclude Include="..\BaseCode\GameDataSetProvisional.h" />
     <ClInclude Include="..\3DRole\Pet.h" />
     <ClInclude Include="..\3DRole\Friend.h" />
     <ClInclude Include="..\3DRole\Enemy.h" />
@@ -83,12 +82,12 @@
     <ClInclude Include="..\3DRole\Professional.h" />
     <ClInclude Include="..\3DRole\Booth.h" />
     <ClInclude Include="..\3DRole\BoothManager.h" />
-    <ClInclude Include="..\3DBaseCode\NetStringPacker.h" />
+    <ClInclude Include="..\BaseCode\NetStringPacker.h" />
     <ClInclude Include="..\3DRole\Bulletin.h" />
     <ClInclude Include="..\3DRole\Dummy.h" />
     <ClInclude Include="..\3DRole\DiceManager.h" />
     <ClInclude Include="..\3DRole\Check.h" />
-    <ClInclude Include="..\3DBaseCode\MyTimer.h" />
+    <ClInclude Include="..\BaseCode\MyTimer.h" />
     <ClInclude Include="..\3DRole\Hero.h" />
     <ClInclude Include="..\3DGameMap\MagicEffect.h" />
     <ClInclude Include="..\3DRole\GamePlayerSet.h" />
@@ -164,10 +163,10 @@
     <ClInclude Include="..\3DRole\Register.h" />
     <ClInclude Include="..\3DRole\ShopData.h" />
     <ClInclude Include="..\3DRole\Shop.h" />
-    <ClInclude Include="..\3DGameMap\firebug.h" />
-    <ClInclude Include="..\3DGameMap\cloud.h" />
-    <ClInclude Include="..\3DGameMap\weather.h" />
-    <ClInclude Include="..\3DGameMap\airbubble.h" />
+    <ClInclude Include="..\3DGameMap\FireBug.h" />
+    <ClInclude Include="..\3DGameMap\Cloud.h" />
+    <ClInclude Include="..\3DGameMap\Weather.h" />
+    <ClInclude Include="..\3DGameMap\AirBubble.h" />
     <ClInclude Include="..\3DGameMap\SkyLayer.h" />
     <ClInclude Include="..\3DGameMap\Rose.h" />
     <ClInclude Include="..\3DGameMap\PatternRose.h" />
@@ -175,7 +174,7 @@
     <ClInclude Include="..\3DGameMap\SkyRose.h" />
     <ClInclude Include="..\3DRole\ImgNumCounter.h" />
     <ClInclude Include="..\3DRole\3DSimpleRole.h" />
-    <ClInclude Include="..\3DBaseCode\Physics.h" />
+    <ClInclude Include="..\BaseCode\Physics.h" />
     <ClInclude Include="..\3DGameMap\3DMapSimpleObj.h" />
     <ClInclude Include="..\3DGameMap\StringInfoView.h" />
     <ClInclude Include="..\3DGameMap\AniInfoView.h" />
@@ -184,7 +183,7 @@
     <ClInclude Include="..\3DGameMap\3DMagicMapItem.h" />
     <ClInclude Include="..\3DGameMap\2DMapSceneObj.h" />
     <ClInclude Include="..\3DGameMap\SceneLayer.h" />
-    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="StdAfx.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="MyShell.h" />
     <ClInclude Include="MyButton.h" />
@@ -272,44 +271,44 @@
     <ClInclude Include="MyShellDlg.h" />
     <ClInclude Include="BkWnd.h" />
     <ClInclude Include="..\3DRole\RC5_321216.h" />
-    <ClInclude Include="..\3DBaseCode\MD5.h" />
+    <ClInclude Include="..\BaseCode\MD5.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="MyShell.rc" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="clientlib.vcxproj">
+    <ProjectReference Include="ClientLib.vcxproj">
       <Project>{A1B2C3D4-0007-4000-8000-000000000007}</Project>
     </ProjectReference>
-    <ProjectReference Include="..\C3_CORE_DLL\c3core.vcxproj">
+    <ProjectReference Include="..\C3_CORE_DLL\C3_CORE_DLL.vcxproj">
       <Project>{A1B2C3D4-0003-4000-8000-000000000003}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>
-    <ProjectReference Include="..\Graphic\graphic.vcxproj">
+    <ProjectReference Include="..\graphic\graphic.vcxproj">
       <Project>{A1B2C3D4-000A-4000-8000-00000000000A}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>
-    <ProjectReference Include="..\GraphicData\graphicdata.vcxproj">
+    <ProjectReference Include="..\GraphicData\GraphicData.vcxproj">
       <Project>{A1B2C3D4-000C-4000-8000-00000000000C}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>
-    <ProjectReference Include="..\GameData\gamedata.vcxproj">
+    <ProjectReference Include="..\GameData\GameData.vcxproj">
       <Project>{A1B2C3D4-000E-4000-8000-00000000000E}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>
-    <ProjectReference Include="..\GameInput\gameinput.vcxproj">
+    <ProjectReference Include="..\GameInput\GameInput.vcxproj">
       <Project>{A1B2C3D4-0010-4000-8000-000000000010}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>
-    <ProjectReference Include="..\Role3D\role3d.vcxproj">
+    <ProjectReference Include="..\Role3D\Role3D.vcxproj">
       <Project>{A1B2C3D4-0012-4000-8000-000000000012}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>
-    <ProjectReference Include="..\RoleView\roleview.vcxproj">
+    <ProjectReference Include="..\RoleView\RoleView.vcxproj">
       <Project>{A1B2C3D4-0014-4000-8000-000000000014}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>
-    <ProjectReference Include="..\NDSound\ndsound.vcxproj">
+    <ProjectReference Include="..\NDSound\NDSound.vcxproj">
       <Project>{A1B2C3D4-0001-4000-8000-000000000001}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>

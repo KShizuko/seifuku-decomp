@@ -398,7 +398,7 @@ public:
         typedef int (__fastcall *FnInt)(CMyBitmap*, void*);
         typedef void (__fastcall *FnSize)(CMyBitmap*, void*, int&, int&);
         typedef BOOL (__fastcall *FnPos)(CMyBitmap*, void*, CMyPos);
-        typedef BOOL (__fastcall *FnLock)(CMyBitmap*, void*, RECT);
+        typedef bool (__fastcall *FnLock)(CMyBitmap*, void*, RECT);
         typedef void (__fastcall *FnPixel)(CMyBitmap*, void*, int, int, DWORD);
         typedef void (__fastcall *FnVoid)(CMyBitmap*, void*);
         Assert::AreEqual<DWORD>(32, ((FnDword) vt[4])(p, 0));

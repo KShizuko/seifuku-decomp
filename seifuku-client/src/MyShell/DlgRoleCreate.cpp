@@ -2,7 +2,7 @@
 #include "MyShell.h"
 #include "DlgRoleCreate.h"
 
-#include "AllMsg.h"
+#include "allmsg.h"
 #include "Hero.h"
 
 #ifdef _DEBUG
@@ -67,28 +67,39 @@ LRESULT CDlgRoleCreate::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 									   true ) ;
 			m_DlgProIntro.ShowWindow ( SW_SHOW ) ;
 
+			char szIntro[1024] ;
 			int nPro = m_btRoleType ;
 			if ( m_btRoleType > 3 )
 				nPro = m_btRoleType - 4 ;
 			switch ( nPro )
 			{
 			case 0:
-				m_DlgProIntro.m_Sta1.SetWindowText ( GameDataSetQuery()->GetStr ( 10385 ) ) ;
-				m_DlgProIntro.m_Sta2.SetWindowText ( GameDataSetQuery()->GetStr ( 10386 ) ) ;
-				m_DlgProIntro.m_Sta3.SetWindowText ( GameDataSetQuery()->GetStr ( 10401 ) ) ;
+				strcpy ( szIntro, GameDataSetQuery()->GetStr ( 10385 ) ) ;
+				m_DlgProIntro.m_Sta1.SetWindowText ( szIntro ) ;
+				strcpy ( szIntro, GameDataSetQuery()->GetStr ( 10386 ) ) ;
+				m_DlgProIntro.m_Sta2.SetWindowText ( szIntro ) ;
+				strcpy ( szIntro, GameDataSetQuery()->GetStr ( 10401 ) ) ;
+				m_DlgProIntro.m_Sta3.SetWindowText ( szIntro ) ;
 				break ;
 			case 1:
-				m_DlgProIntro.m_Sta1.SetWindowText ( GameDataSetQuery()->GetStr ( 10383 ) ) ;
-				m_DlgProIntro.m_Sta2.SetWindowText ( GameDataSetQuery()->GetStr ( 10384 ) ) ;
+				strcpy ( szIntro, GameDataSetQuery()->GetStr ( 10383 ) ) ;
+				m_DlgProIntro.m_Sta1.SetWindowText ( szIntro ) ;
+				strcpy ( szIntro, GameDataSetQuery()->GetStr ( 10384 ) ) ;
+				m_DlgProIntro.m_Sta2.SetWindowText ( szIntro ) ;
 				break ;
 			case 2:
-				m_DlgProIntro.m_Sta1.SetWindowText ( GameDataSetQuery()->GetStr ( 10392 ) ) ;
-				m_DlgProIntro.m_Sta2.SetWindowText ( GameDataSetQuery()->GetStr ( 10393 ) ) ;
+				strcpy ( szIntro, GameDataSetQuery()->GetStr ( 10392 ) ) ;
+				m_DlgProIntro.m_Sta1.SetWindowText ( szIntro ) ;
+				strcpy ( szIntro, GameDataSetQuery()->GetStr ( 10393 ) ) ;
+				m_DlgProIntro.m_Sta2.SetWindowText ( szIntro ) ;
 				break ;
 			case 3:
-				m_DlgProIntro.m_Sta1.SetWindowText ( GameDataSetQuery()->GetStr ( 10387 ) ) ;
-				m_DlgProIntro.m_Sta2.SetWindowText ( GameDataSetQuery()->GetStr ( 10388 ) ) ;
-				m_DlgProIntro.m_Sta3.SetWindowText ( GameDataSetQuery()->GetStr ( 10389 ) ) ;
+				strcpy ( szIntro, GameDataSetQuery()->GetStr ( 10387 ) ) ;
+				m_DlgProIntro.m_Sta1.SetWindowText ( szIntro ) ;
+				strcpy ( szIntro, GameDataSetQuery()->GetStr ( 10388 ) ) ;
+				m_DlgProIntro.m_Sta2.SetWindowText ( szIntro ) ;
+				strcpy ( szIntro, GameDataSetQuery()->GetStr ( 10389 ) ) ;
+				m_DlgProIntro.m_Sta3.SetWindowText ( szIntro ) ;
 				break ;
 			}
 			m_RoleCreateNameEdt.SetFocus () ;
@@ -170,14 +181,13 @@ void CDlgRoleCreate::Show()
 		IAni* ShowAni = GameDataSetQuery()->GetDataAni ( ( char * )g_strControlAni,
 													  "Dialog3",
 													  EXIGENCE_IMMEDIATE ) ;
-		if ( ShowAni == NULL )
-			return ;
+		if ( ShowAni != NULL )
+			ShowAni->Show ( m_b1024 != 0, 0, 0 );
 
 		CMyPos posA, posB ;
 		int nSize ;
 		if ( !m_b1024 )
 		{
-			ShowAni->Show ( 0, 0, 0 );
 			posA.x = 155 ;
 			posA.y = 344 ;
 			posB.x = 645 ;
@@ -186,7 +196,6 @@ void CDlgRoleCreate::Show()
 		}
 		else
 		{
-			ShowAni->Show ( 1, 0, 0 );
 			posA.x = 215 ;
 			posA.y = 430 ;
 			posB.x = 807 ;

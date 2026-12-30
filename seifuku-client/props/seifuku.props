@@ -4,6 +4,7 @@
     <SeifukuRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..'))</SeifukuRoot>
     <OutDir>$(SeifukuRoot)bin\$(Configuration)\</OutDir>
     <IntDir>$(SeifukuRoot)obj\$(ProjectName)\$(Configuration)\</IntDir>
+    <GenerateManifest>false</GenerateManifest>
   </PropertyGroup>
 
   <ItemDefinitionGroup>

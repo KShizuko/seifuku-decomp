@@ -5,7 +5,7 @@
 #pragma once
 #endif
 
-#include "BaseFunc.h"
+#include "Basefunc.h"
 
 class CPhysics
 {

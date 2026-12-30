@@ -28,7 +28,7 @@
   <Import Project="..\..\props\seifuku.props" />
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\include;$(SeifukuRoot)src\Graphic;$(SeifukuRoot)src\3DBaseCode;$(SeifukuRoot)src\C3_CORE_DLL;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\include;$(SeifukuRoot)src\graphic;$(SeifukuRoot)src\BaseCode;$(SeifukuRoot)src\C3_CORE_DLL\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <UseFullPaths>true</UseFullPaths>
       <RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebugDLL</RuntimeLibrary>
       <RuntimeLibrary Condition="'$(Configuration)'=='Release'">MultiThreadedDLL</RuntimeLibrary>
@@ -50,7 +50,7 @@
     <ClCompile Include="ND_Bitmap_multi_tests.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Graphic\graphic.vcxproj">
+    <ProjectReference Include="..\..\src\graphic\graphic.vcxproj">
       <Project>{A1B2C3D4-000A-4000-8000-00000000000A}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>

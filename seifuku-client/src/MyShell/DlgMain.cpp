@@ -4,7 +4,7 @@
 #include "GameMsg.h"
 
 #include "Hero.h"
-#include "3DGameMap.h"
+#include "3DGamemap.h"
 #include "GameMsg.h"
 #include "NetMsg.h"
 #include <stdlib.h>
@@ -322,18 +322,17 @@ BOOL CDlgMain::OnInitDialog()
 	m_DlgExercise.MoveWindow ( CMyBitmap::GetScreenWidth () / 2 - rect.Width () / 2, 100, rect.Width (), rect.Height (), false ) ;
 
 	CRect Drect ;
-	CDlgMain::GetWindowRect ( Drect ) ;
-	m_ExpPrg.GetWindowRect ( rect ) ;
-	m_rcTip[0] = CRect ( rect.left - Drect.left, rect.top - Drect.top - 2, rect.right - Drect.left, rect.bottom - Drect.top + 2 ) ;
-	m_RunChk.GetWindowRect ( rect ) ;
-	m_rcTip[1] = CRect ( rect.left - Drect.left, rect.top - Drect.top, rect.right - Drect.left, rect.bottom - Drect.top ) ;
+	m_ExpPrg.GetWindowRect ( Drect ) ;
+	m_rcTip[0] = CRect ( Drect.left - rect.left, Drect.top - rect.top - 2, Drect.right - rect.left, Drect.bottom - rect.top + 2 ) ;
+	m_RunChk.GetWindowRect ( Drect ) ;
+	m_rcTip[1] = CRect ( Drect.left - rect.left, Drect.top - rect.top, Drect.right - rect.left, Drect.bottom - rect.top ) ;
 	m_rcTip[2] = CRect ( 0, 0, 0, 0 ) ;
-	m_MapChk.GetWindowRect ( rect ) ;
-	m_rcTip[3] = CRect ( rect.left - Drect.left, rect.top - Drect.top, rect.right - Drect.left, rect.bottom - Drect.top ) ;
-	m_ScreenMoveChk.GetWindowRect ( rect ) ;
-	m_rcTip[4] = CRect ( rect.left - Drect.left, rect.top - Drect.top, rect.right - Drect.left, rect.bottom - Drect.top ) ;
-	m_StandChk.GetWindowRect ( rect ) ;
-	m_rcTip[5] = CRect ( rect.left - Drect.left, rect.top - Drect.top, rect.right - Drect.left, rect.bottom - Drect.top ) ;
+	m_MapChk.GetWindowRect ( Drect ) ;
+	m_rcTip[3] = CRect ( Drect.left - rect.left, Drect.top - rect.top, Drect.right - rect.left, Drect.bottom - rect.top ) ;
+	m_ScreenMoveChk.GetWindowRect ( Drect ) ;
+	m_rcTip[4] = CRect ( Drect.left - rect.left, Drect.top - rect.top, Drect.right - rect.left, Drect.bottom - rect.top ) ;
+	m_StandChk.GetWindowRect ( Drect ) ;
+	m_rcTip[5] = CRect ( Drect.left - rect.left, Drect.top - rect.top, Drect.right - rect.left, Drect.bottom - rect.top ) ;
 
 	CFile file ;
 	file.Open ( "Ini/ProgressXp.rgn", CFile::modeRead ) ;
@@ -765,7 +764,7 @@ void CDlgMain::OnMainSetup()
 	}
 	else
 	{
-		m_DlgSetup.OnSetupBtnReturn () ;
+		m_DlgSetup.Exit () ;
 		return ;
 	}
 }
@@ -1070,8 +1069,12 @@ void CDlgMain::SetProgressRange()
 		m_bNoMana = false ;
 	}
 	m_ForcePrg.ResetValue ( 0, g_objHero.GetMaxPhysicalForce () ) ;
+	DWORD dwForce = g_objHero.GetPhysicalForce () ;
 	m_XpPrg.ResetValue ( 0, g_objHero.GetMaxXP () ) ;
+	DWORD dwXp = g_objHero.GetXP () ;
 	m_ExpPrg.ResetValue ( 0, g_objHero.GetNextLevelExp () ) ;
+	DWORD dwExp = g_objHero.GetExp () ;
+	( void ) dwLife ; ( void ) dwForce ; ( void ) dwXp ; ( void ) dwExp ;
 }
 
 void CDlgMain::OpenNpcShop(int nNpcType, OBJID idNpc)

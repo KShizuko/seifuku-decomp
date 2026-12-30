@@ -1,5 +1,5 @@
 #include "MapItemManager.h"
-#include "3DGameMap.h"
+#include "3DGamemap.h"
 #include "Hero.h"
 
 CMapItemManager::CMapItemManager()

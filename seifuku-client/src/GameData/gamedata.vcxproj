@@ -12,7 +12,7 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{A1B2C3D4-000E-4000-8000-00000000000E}</ProjectGuid>
-    <RootNamespace>gamedata</RootNamespace>
+    <RootNamespace>GameData</RootNamespace>
     <Keyword>Win32Proj</Keyword>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -30,7 +30,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(SeifukuRoot)src\3DBaseCode;$(SeifukuRoot)src\GraphicData;$(SeifukuRoot)src\Graphic;$(SeifukuRoot)src\C3_CORE_DLL;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(SeifukuRoot)src\BaseCode;$(SeifukuRoot)src\GraphicData;$(SeifukuRoot)src\graphic;$(SeifukuRoot)src\C3_CORE_DLL\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>GAMEDATA_EXPORTS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
@@ -39,17 +39,17 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="DllMain.cpp" />
-    <ClCompile Include="..\Graphic\BaseFunc.cpp" />
-    <ClInclude Include="..\Graphic\BaseFunc.h" />
-    <ClCompile Include="..\3DBaseCode\MyIni.cpp" />
-    <ClCompile Include="..\3DBaseCode\EncryptFile.cpp" />
-    <ClInclude Include="..\3DBaseCode\MyIni.h" />
-    <ClInclude Include="..\3DBaseCode\EncryptFile.h" />
+    <ClCompile Include="..\graphic\BaseFunc.cpp" />
+    <ClInclude Include="..\graphic\BaseFunc.h" />
+    <ClCompile Include="..\BaseCode\MyIni.cpp" />
+    <ClCompile Include="..\BaseCode\EncryptFile.cpp" />
+    <ClInclude Include="..\BaseCode\MyIni.h" />
+    <ClInclude Include="..\BaseCode\EncryptFile.h" />
     <ClCompile Include="3DRoleData.cpp" />
     <ClInclude Include="3DRoleData.h" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\GraphicData\graphicdata.vcxproj">
+    <ProjectReference Include="..\GraphicData\GraphicData.vcxproj">
       <Project>{A1B2C3D4-000C-4000-8000-00000000000C}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>

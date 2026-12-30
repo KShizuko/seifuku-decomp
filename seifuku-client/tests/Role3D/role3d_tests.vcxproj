@@ -12,7 +12,7 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{A1B2C3D4-0013-4000-8000-000000000013}</ProjectGuid>
-    <RootNamespace>role3d_tests</RootNamespace>
+    <RootNamespace>Role3D_tests</RootNamespace>
     <Keyword>Win32Proj</Keyword>
     <ProjectSubType>NativeUnitTestProject</ProjectSubType>
   </PropertyGroup>
@@ -28,13 +28,13 @@
   <Import Project="..\..\props\seifuku.props" />
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\include;$(SeifukuRoot)src\Role3D;$(SeifukuRoot)src\3DBaseCode;$(SeifukuRoot)src\GraphicData;$(SeifukuRoot)src\Graphic;$(SeifukuRoot)src\C3_CORE_DLL;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\include;$(SeifukuRoot)src\Role3D;$(SeifukuRoot)src\BaseCode;$(SeifukuRoot)src\GraphicData;$(SeifukuRoot)src\graphic;$(SeifukuRoot)src\C3_CORE_DLL\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <UseFullPaths>true</UseFullPaths>
       <PreprocessorDefinitions>ROLE3D_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
       <AdditionalLibraryDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\lib\x86;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>$(SeifukuRoot)obj\role3d\$(Configuration)\Game3DEffectEx.obj;$(SeifukuRoot)obj\role3d\$(Configuration)\3DRolePart.obj;$(SeifukuRoot)obj\role3d\$(Configuration)\3DSimpleObj.obj;$(SeifukuRoot)obj\role3d\$(Configuration)\3DRoleEx.obj;$(SeifukuRoot)obj\role3d\$(Configuration)\MyHeap.obj;$(SeifukuRoot)obj\role3d\$(Configuration)\BaseFunc.obj;$(SeifukuRoot)bin\$(Configuration)\GraphicData.lib;$(SeifukuRoot)bin\$(Configuration)\graphic.lib;winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>$(SeifukuRoot)obj\Role3D\$(Configuration)\Game3DEffectEx.obj;$(SeifukuRoot)obj\Role3D\$(Configuration)\3DRolePart.obj;$(SeifukuRoot)obj\Role3D\$(Configuration)\3DSimpleObj.obj;$(SeifukuRoot)obj\Role3D\$(Configuration)\3DRoleEx.obj;$(SeifukuRoot)obj\Role3D\$(Configuration)\MyHeap.obj;$(SeifukuRoot)obj\Role3D\$(Configuration)\BaseFunc.obj;$(SeifukuRoot)bin\$(Configuration)\GraphicData.lib;$(SeifukuRoot)bin\$(Configuration)\graphic.lib;winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -44,7 +44,7 @@
     <ClCompile Include="3DRoleEx_tests.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Role3D\role3d.vcxproj">
+    <ProjectReference Include="..\..\src\Role3D\Role3D.vcxproj">
       <Project>{A1B2C3D4-0012-4000-8000-000000000012}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>

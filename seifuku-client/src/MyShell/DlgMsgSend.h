@@ -41,6 +41,7 @@ protected:
 	virtual BOOL OnInitDialog();
 	afx_msg void OnMove(int x, int y);
 	afx_msg void OnBtnHelp();
+	afx_msg void OnMsgsendBtnCloses();
 	afx_msg void OnMsgsendCloseb();
 	afx_msg void OnMsgsendSend();
 	afx_msg void OnMsgsendAllmsg();

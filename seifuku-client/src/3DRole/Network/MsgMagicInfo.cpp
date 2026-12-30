@@ -1,6 +1,6 @@
 #include "MsgMagicInfo.h"
 #include "Hero.h"
-#include "GamePlayerSet.h"
+#include "GamePlayerset.h"
 #include "Pet.h"
 
 CMsgMagicInfo::CMsgMagicInfo()

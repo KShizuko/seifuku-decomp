@@ -89,7 +89,7 @@ public:
 	virtual void	SetColor	( BYTE a, BYTE r, BYTE g, BYTE b ) = 0;
 	virtual int		IsbTransparentFormat() = 0;
 	virtual BOOL	IsTransparent(CMyPos posPoint) = 0;
-	virtual BOOL	LockRect ( RECT rect ) = 0;
+	virtual bool	LockRect ( RECT rect ) = 0;
 	virtual void	SetPixel ( int x, int y, DWORD dwColor ) = 0;
 	virtual void	Unlock ( void ) = 0;
 
@@ -207,7 +207,7 @@ public:
 	virtual void		Destroy	( void ) = 0;
 	virtual int			GetTextureID ( void ) = 0;
 	virtual C3Texture*	GetTexture	( void ) = 0;
-	virtual BOOL		LockRect ( RECT rect ) = 0;
+	virtual bool		LockRect ( RECT rect ) = 0;
 	virtual void		SetPixel ( int x, int y, DWORD dwColor ) = 0;
 	virtual void		Unlock ( void ) = 0;
 };

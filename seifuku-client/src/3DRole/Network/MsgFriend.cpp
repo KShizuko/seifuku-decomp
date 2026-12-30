@@ -1,7 +1,7 @@
-#include "AllMsg.h"
-#include "GameMsg.h"
-#include "Hero.h"
-#include "Friend.h"
+#include "allmsg.h"
+#include "gamemsg.h"
+#include "hero.h"
+#include "friend.h"
 #include "GamePlayerSet.h"
 #include "GameDataSet.h"
 

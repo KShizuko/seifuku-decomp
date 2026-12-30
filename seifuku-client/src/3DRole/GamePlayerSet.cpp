@@ -1,5 +1,5 @@
 #pragma warning(disable:4786)
-#include "Player.h"
+#include "player.h"
 #include "GamePlayerSet.h"
 #include "3DGameMap.h"
 #include "Hero.h"
@@ -129,14 +129,13 @@ BOOL CGamePlayerSet::AddPlayer(CPlayer* pPlayer)
 
 BOOL CGamePlayerSet::DelPlayer(OBJID id, BOOL bDelObj)
 {
-	int nPlayerAmount	=m_dequePlayer.size();
-
 	CPlayer* pMyPlayer = this->GetPlayer(id);
 	if(pMyPlayer && pMyPlayer->IsMyPet())
 	{
 		g_objHero.DelPet(id);
 	}
 
+	int nPlayerAmount	=m_dequePlayer.size();
 	for (int i=nPlayerAmount-1; i>=0; i--)
 	{
 		CPlayer* pPlayer = m_dequePlayer[i];

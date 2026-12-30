@@ -98,7 +98,7 @@ LRESULT CDlgNpcBuy::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 		if ( !wParam )
 		{
 			DXPlaySound ( "Sound/DlgClose.wav" ) ;
-			m_bShow = wParam ;
+			m_bShow = false ;
 		}
 		else
 		{
@@ -108,7 +108,7 @@ LRESULT CDlgNpcBuy::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 			{
 				DXPlaySound ( "Sound/DlgOpen.wav" ) ;
 				m_nFrameMode = 1 ;
-				m_bShow = wParam ;
+				m_bShow = true ;
 				m_dwLastShowTime = 0 ;
 				CDlgNpcBuy::MoveWindow ( -rect.Width(), m_Pnt.y, rect.Width(), rect.Height(), true ) ;
 			}

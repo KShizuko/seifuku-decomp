@@ -1,10 +1,10 @@
 #include "AllMsg.h"
-#include "Hero.h"
+#include "hero.h"
 #include "GameMsg.h"
 #include "GameDataSet.h"
-#include "SkyLayer.h"
-#include "3DGameMap.h"
-#include "GamePlayerSet.h"
+#include "skylayer.h"
+#include "3dgamemap.h"
+#include "gameplayerset.h"
 
 CMsgItem::CMsgItem()
 {

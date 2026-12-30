@@ -2,7 +2,7 @@
 #define HEADER_SKYROSE_KATTY
 
 #include <windows.h>
-#include "MapObj.h"
+#include "mapobj.h"
 
 class CSkyRose :public CMapObj {
 public:

@@ -1,9 +1,9 @@
 #pragma warning(disable:4786)
-#include "BaseFunc.h"
-#include "3DGameMap.h"
-#include "Role.h"
-#include "GamePlayerSet.h"
-#include "Hero.h"
+#include "basefunc.H"
+#include "3dgamemap.H"
+#include "role.H"
+#include "gameplayerset.H"
+#include "hero.H"
 #include "GameMsg.h"
 
 #define _USE_ASTAR

@@ -427,7 +427,7 @@ TQPRESULT CTqPackage::Open ( const char *filename )
 
 void CTqPackage::ProcessDir ( const char *pszDir )
 {
-	char szPath[260] ;
+	char szPath[256] ;
 	struct _finddata_t fd ;
 
 	if ( strlen ( pszDir ) == 0 )

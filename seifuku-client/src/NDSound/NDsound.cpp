@@ -4,10 +4,10 @@
 #include <dxerr8.h>
 #include <dsound.h>
 #include <math.h>
-#include "dsutil.h"
+#include "DSUtil.h"
 #include "NDsound.h" 
 #include "media.h"
-#include "3DSound.h" 
+#include "3dSound.h" 
 
 const	DWORD  DSOUND_3D_SOUND		= 0x00000008;
 CNDsound sound;

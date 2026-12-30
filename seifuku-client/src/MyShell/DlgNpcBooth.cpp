@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "MyShell.h"
+#include "myshell.h"
 #include "DlgNpcBooth.h"
 
 #include "Hero.h"
@@ -412,8 +412,7 @@ void CDlgNpcBooth::OnNpcboothBtnClose()
 
 void CDlgNpcBooth::OnNpcboothBtnCloseb()
 {
-	CDlgNpcBooth::ShowWindow ( SW_HIDE ) ;
-	CDlgNpcBooth::GetParent ()->PostMessage ( WM_MY_MESSAGE, ON_NPCBOOTH_CLOSE ) ;
+	CDlgNpcBooth::OnNpcboothBtnClose () ;
 }
 
 void CDlgNpcBooth::OnBtnHelp()

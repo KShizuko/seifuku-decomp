@@ -9,8 +9,8 @@
 #include <deque>
 using namespace std;
 
-#include "BaseFunc.h"
-#include "TxtMsgSet.h"
+#include "basefunc.h"
+#include "txtMsgSet.h"
 #include "NetworkDef.h"
 #include "ChatLog.h"
 const int _MAX_EMOTIONSIZE			= 16;

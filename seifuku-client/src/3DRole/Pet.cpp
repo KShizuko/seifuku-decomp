@@ -668,9 +668,6 @@ BOOL	CPet::ProcessCommand()
 
 	case _ACTION_WALKL:
 		{
-			CMyPos posPet;
-			this->GetPos(posPet);
-
 			CMsgWalk msg;
 			if(msg.Create(this->GetID(),this->GetDir()+8*::RandGet(31)))
 				msg.Send();
@@ -680,9 +677,6 @@ BOOL	CPet::ProcessCommand()
 	case _ACTION_RUNL:
 	case _ACTION_RUNR:
 		{
-			CMyPos posPet;
-			this->GetPos(posPet);
-
 			CMsgWalk msg;
 			if(msg.Create(this->GetID(),this->GetDir()+8*::RandGet(31), 1))
 				msg.Send();

@@ -5,7 +5,7 @@
 #pragma once
 #endif
 
-#include "BaseFunc.h"
+#include "basefunc.h"
 
 const int _LOOPTIME_MAX	=99999999;
 

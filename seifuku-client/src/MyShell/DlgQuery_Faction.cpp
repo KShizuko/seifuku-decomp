@@ -144,7 +144,7 @@ LRESULT CDlgQuery_Faction::WindowProc(UINT message, WPARAM wParam, LPARAM lParam
 	case LB_SETSEL:
 		if ( wParam == 0 )
 		{
-			char strText[52] ;
+			char strText[64] ;
 			m_LstMember.GetText ( lParam, strText ) ;
 			for ( int i = 18; i >= 0; i-- )
 			{
@@ -337,8 +337,7 @@ void CDlgQuery_Faction::Show()
 			m_BtnOk.Show ( m_Pnt.x, m_Pnt.y ) ;
 			m_BtnCancel.Show ( m_Pnt.x, m_Pnt.y ) ;
 			break ;
-		case 3:
-		case 4:
+		default:
 			m_StaLine1.Show ( m_Pnt.x, m_Pnt.y ) ;
 			m_StaLine2.Show ( m_Pnt.x, m_Pnt.y ) ;
 			m_StaLine3.Show ( m_Pnt.x, m_Pnt.y ) ;
@@ -605,7 +604,7 @@ void CDlgQuery_Faction::OnFactionBtnFriend()
 	int nAmount = g_objPlayerSet.GetAllySyndicateAmount () ;
 	for ( int i = 0; i < nAmount; i++ )
 	{
-		char strText[16] ;
+		char strText[32] ;
 		strcpy ( strText, g_objPlayerSet.GetAllySyndicateNameByIndex ( i ) ) ;
 		if ( strText )
 			CDlgQuery_Faction::SetLine ( i, strText ) ;
@@ -634,7 +633,7 @@ void CDlgQuery_Faction::OnFactionBtnEnemy()
 	int nAmount = g_objPlayerSet.GetAntagonizeSyndicateAmount () ;
 	for ( int i = 0; i < nAmount; i++ )
 	{
-		char strText[16] ;
+		char strText[32] ;
 		strcpy ( strText, g_objPlayerSet.GetAntagonizeNameByIndex ( i ) ) ;
 		if ( strText )
 			CDlgQuery_Faction::SetLine ( i, strText ) ;
@@ -714,7 +713,7 @@ void CDlgQuery_Faction::SetMemberList()
 		SynMemberInfo* pInfo = g_objHero.GetSynMemberByIndex ( i ) ;
 		if ( pInfo )
 		{
-			char strText[28] ;
+			char strText[32] ;
 			sprintf ( strText, "%-19s%d", pInfo->szName, pInfo->ucRank ) ;
 			if ( pInfo->bOnLine )
 			{

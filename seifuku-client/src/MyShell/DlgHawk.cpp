@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "MyShell.h"
+#include "myshell.h"
 #include "DlgHawk.h"
 
 #include "Hero.h"
@@ -81,7 +81,9 @@ HBRUSH CDlgHawk::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor)
 {
 	pDC->SetBkMode ( TRANSPARENT ) ;
 
-	return m_HbrBlack ;
+	if ( nCtlColor = CTLCOLOR_EDIT )
+		return m_HbrBlack ;
+	return m_Hbr ;
 }
 
 BOOL CDlgHawk::OnInitDialog()

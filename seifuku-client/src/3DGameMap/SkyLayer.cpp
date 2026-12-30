@@ -1,6 +1,6 @@
-#include "SkyLayer.h"
-#include "SkyRose.h"
-#include "PatternRose.h"
+#include "skylayer.h"
+#include "skyrose.h"
+#include "patternrose.h"
 
 void CSkyLayer::AddObj(CMapObj* obj)
 {

@@ -2,12 +2,12 @@
 #include <stdlib.h>
 #include <math.h>
 #include <assert.h>
-#include "weather.h"
-#include "3DGameMap.h"
+#include "Weather.h"
+#include "3dgamemap.h"
 #include "gamedataset.h"
-#include "BaseFunc.h"
+#include "basefunc.h"
 #include <string.h>
-#include "../NDSound/NDsound.h"
+#include "../NDSound/ndsound.h"
 
 #define HZK24c "hzk24k"
 #define HZK24t "hzk24t" 
@@ -3015,7 +3015,7 @@ BOOL  CFireworkLetterSys::GetPoint(char *zw,int X,int Y)
 			else
 			{
 				X += -15; 
-				fp=NULL;
+				fp=fopen(HZK24t,"rb+");
 				if(fp==NULL)
 					return FALSE;
 				num=155+zw[n];
@@ -3050,7 +3050,7 @@ BOOL  CFireworkLetterSys::GetPoint(char *zw,int X,int Y)
 		{
 			BYTE *wm;
 			wm= (BYTE *)malloc(72);
-			fp=NULL;
+			fp=fopen(HZK24c,"rb+");
 			if(fp==NULL)
 			{
 				return FALSE;

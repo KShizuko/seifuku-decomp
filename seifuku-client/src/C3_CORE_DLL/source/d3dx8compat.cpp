@@ -62,7 +62,8 @@ namespace
         const DWORD flags = RdD(p + 8);
         img.height = RdD(p + 12);
         img.width = RdD(p + 16);
-        const DWORD mipCount = (flags & 0x20000) ? RdD(p + 28) : 0;
+        (void) flags;
+        const DWORD mipCount = RdD(p + 28);
         const BYTE* pf = p + 76;
         const DWORD pfFlags = RdD(pf + 4), fourCC = RdD(pf + 8), bits = RdD(pf + 12);
         img.fileFormat = D3DXIFF_DDS;
@@ -83,14 +84,13 @@ namespace
             for (UINT i = 0; i < img.mipLevels; i++)
             {
                 size_t sz = DxtLevelSize(w, h, blockBytes);
-                if (off + sz > n) { img.mipLevels = i; break; }
+                if (off + sz > n) return false;
                 img.levelOffset.push_back(off);
                 img.levelSize.push_back(sz);
                 off += sz;
                 w = w > 1 ? w / 2 : 1;
                 h = h > 1 ? h / 2 : 1;
             }
-            if (img.mipLevels == 0) return false;
             img.blocks.assign(p + 128, p + off);
             for (size_t i = 0; i < img.levelOffset.size(); i++) img.levelOffset[i] -= 128;
             return true;
@@ -127,7 +127,7 @@ namespace
         img.height = RdW(p + 14);
         if (!img.width || !img.height) return false;
         img.fileFormat = D3DXIFF_TGA;
-        img.format = bpp == 32 ? D3DFMT_A8R8G8B8 : D3DFMT_X8R8G8B8;
+        img.format = bpp == 32 ? D3DFMT_A8R8G8B8 : D3DFMT_R8G8B8;
         img.argb.resize((size_t) img.width * img.height);
         const bool topDown = (desc & 0x20) != 0;
         const UINT bytes = bpp / 8;
@@ -164,42 +164,90 @@ namespace
 
     bool DecodeBMP(const BYTE* p, UINT n, SeifukuImage& img)
     {
-        if (n < 54 || p[0] != 'B' || p[1] != 'M') return false;
-        const DWORD dataOff = RdD(p + 10), hdrSize = RdD(p + 14);
+        if (n < 54 || p[0] != 'B' || p[1] != 'M' || RdD(p + 2) > n) return false;
+        const BYTE* bi = p + 14;
+        const UINT avail = n - 14;
+        const DWORD hdrSize = RdD(bi);
         if (hdrSize < 40) return false;
-        const int w = (int) RdD(p + 18), hRaw = (int) RdD(p + 22);
-        const WORD bpp = RdW(p + 28);
-        const DWORD comp = RdD(p + 30);
-        DWORD clrUsed = RdD(p + 46);
-        if (w <= 0 || hRaw == 0 || comp != 0 || (bpp != 8 && bpp != 24 && bpp != 32))
+        const int w = (int) RdD(bi + 4), hRaw = (int) RdD(bi + 8);
+        const WORD planes = RdW(bi + 12), bpp = RdW(bi + 14);
+        const DWORD comp = RdD(bi + 16);
+        DWORD clrUsed = RdD(bi + 32);
+        if (bpp <= 8 && clrUsed == 0) clrUsed = 1u << bpp;
+        if ((unsigned __int64) hdrSize + (unsigned __int64) clrUsed * 4 > avail || planes != 1) return false;
+        const DWORD pixOff = hdrSize + clrUsed * 4;
+        if (hRaw < 0 && comp != 0) return false;
+        if (w <= 0 || hRaw == 0) return false;
+        if (!((bpp == 8 && (comp == 0 || comp == 1) && clrUsed <= 256) || ((bpp == 24 || bpp == 32) && comp == 0)))
             return false;
         const bool bottomUp = hRaw > 0;
         const UINT h = (UINT) (bottomUp ? hRaw : -hRaw);
         img.width = (UINT) w; img.height = h;
         img.fileFormat = D3DXIFF_BMP;
-        img.format = D3DFMT_X8R8G8B8;
-        const BYTE* pal = p + 14 + hdrSize;
-        if (bpp == 8 && clrUsed == 0) clrUsed = 256;
-        const UINT pitch = ((UINT) w * bpp / 8 + 3) & ~3u;
-        if (dataOff + (size_t) pitch * h > n || (bpp == 8 && 14 + hdrSize + clrUsed * 4 > dataOff)) return false;
+        img.format = bpp == 8 ? D3DFMT_P8 : bpp == 24 ? D3DFMT_R8G8B8 : D3DFMT_X8R8G8B8;
         img.argb.resize((size_t) w * h);
+        if (bpp == 8)
+        {
+            DWORD pal[256];
+            const BYTE* e = bi + hdrSize;
+            for (DWORD i = 0; i < 256; i++)
+                pal[i] = i < clrUsed ? (0xFF000000 | ((DWORD) e[i * 4 + 2] << 16) | ((DWORD) e[i * 4 + 1] << 8) | e[i * 4]) : 0xFFFFFFFF;
+            const long pitch = (long) (((UINT) w + 3) & ~3u);
+            const long total = pitch * (long) h;
+            std::vector<BYTE> idx((size_t) total, 0);
+            const BYTE* s = bi + pixOff;
+            const BYTE* end = p + n;
+            if (comp == 0)
+            {
+                if ((size_t) (end - s) < (size_t) total) return false;
+                for (UINT y = 0; y < h; y++)
+                    memcpy(&idx[(size_t) y * pitch], s + (size_t) (bottomUp ? h - 1 - y : y) * pitch, (size_t) w);
+            }
+            else
+            {
+                long cur = (long) (h - 1) * pitch, rowStart = cur;
+                while (cur >= 0 && end - s >= 2)
+                {
+                    const BYTE a = s[0], b = s[1];
+                    if (a)
+                    {
+                        for (long i = 0; i < a; i++)
+                            if (cur + i < total) idx[(size_t) (cur + i)] = b;
+                        cur += a;
+                        s += 2;
+                    }
+                    else if (b == 0) { rowStart -= pitch; cur = rowStart; s += 2; }
+                    else if (b == 1) break;
+                    else if (b == 2)
+                    {
+                        if (end - s < 4) break;
+                        cur += (long) s[2] - (long) s[3] * pitch;
+                        s += 4;
+                    }
+                    else
+                    {
+                        for (long i = 0; i < b; i++)
+                            if (s + 2 + i < end && cur + i < total) idx[(size_t) (cur + i)] = s[2 + i];
+                        cur += b;
+                        if ((size_t) (end - s) < 2u + ((b + 1u) & ~1u)) break;
+                        s += 2 + ((b + 1) & ~1);
+                    }
+                }
+            }
+            for (UINT y = 0; y < h; y++)
+                for (UINT x = 0; x < (UINT) w; x++)
+                    img.argb[(size_t) y * w + x] = pal[idx[(size_t) y * pitch + x]];
+            return true;
+        }
+        const UINT bytes = bpp / 8, pitch = ((UINT) w * bytes + 3) & ~3u;
+        if ((unsigned __int64) pixOff + (unsigned __int64) pitch * h > avail) return false;
         for (UINT y = 0; y < h; y++)
         {
-            const BYTE* row = p + dataOff + (size_t) (bottomUp ? h - 1 - y : y) * pitch;
+            const BYTE* row = bi + pixOff + (size_t) (bottomUp ? h - 1 - y : y) * pitch;
             for (UINT x = 0; x < (UINT) w; x++)
             {
-                DWORD px;
-                if (bpp == 8)
-                {
-                    const BYTE* e = pal + (size_t) row[x] * 4;
-                    px = row[x] < clrUsed ? (0xFF000000 | ((DWORD) e[2] << 16) | ((DWORD) e[1] << 8) | e[0]) : 0xFF000000;
-                }
-                else
-                {
-                    const BYTE* s = row + (size_t) x * bpp / 8;
-                    px = 0xFF000000 | ((DWORD) s[2] << 16) | ((DWORD) s[1] << 8) | s[0];
-                }
-                img.argb[(size_t) y * w + x] = px;
+                const BYTE* s = row + (size_t) x * bytes;
+                img.argb[(size_t) y * w + x] = 0xFF000000 | ((DWORD) s[2] << 16) | ((DWORD) s[1] << 8) | s[0];
             }
         }
         return true;
@@ -271,6 +319,8 @@ namespace
                f == D3DFMT_A8R3G3B2 || f == D3DFMT_DXT1 || f == D3DFMT_DXT2 || f == D3DFMT_DXT3 || f == D3DFMT_DXT4 || f == D3DFMT_DXT5;
     }
 
+    inline DWORD Nibble(DWORD c) { return (c * 30 + 255) / 510; }
+
     inline bool PutPixel(BYTE* d, D3DFORMAT f, DWORD px)
     {
         const DWORD a = px >> 24, r = (px >> 16) & 0xFF, g = (px >> 8) & 0xFF, b = px & 0xFF;
@@ -281,7 +331,7 @@ namespace
         case D3DFMT_R5G6B5:   *(WORD*) d = (WORD) (((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3)); return true;
         case D3DFMT_X1R5G5B5: *(WORD*) d = (WORD) (0x8000 | ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3)); return true;
         case D3DFMT_A1R5G5B5: *(WORD*) d = (WORD) (((a >> 7) << 15) | ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3)); return true;
-        case D3DFMT_A4R4G4B4: *(WORD*) d = (WORD) (((a >> 4) << 12) | ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4)); return true;
+        case D3DFMT_A4R4G4B4: *(WORD*) d = (WORD) ((Nibble(a) << 12) | (Nibble(r) << 8) | (Nibble(g) << 4) | Nibble(b)); return true;
         default: return false;
         }
     }
@@ -375,9 +425,12 @@ namespace
                 DWORD c[4] = { src[(size_t) y0 * sw + x0], src[(size_t) y0 * sw + x1], src[(size_t) y1 * sw + x0], src[(size_t) y1 * sw + x1] };
                 DWORD acc[4] = { 0, 0, 0, 0 };
                 for (int k = 0; k < 4; k++) { acc[0] += c[k] >> 24; acc[1] += (c[k] >> 16) & 0xFF; acc[2] += (c[k] >> 8) & 0xFF; acc[3] += c[k] & 0xFF; }
-                dst[(size_t) y * dw + x] = ((acc[0] / 4) << 24) | ((acc[1] / 4) << 16) | ((acc[2] / 4) << 8) | (acc[3] / 4);
+                dst[(size_t) y * dw + x] = (((acc[0] + 2) / 4) << 24) | (((acc[1] + 2) / 4) << 16) | (((acc[2] + 2) / 4) << 8) | ((acc[3] + 2) / 4);
             }
     }
+
+    HRESULT CheckTextureRequirements(LPDIRECT3DDEVICE9 pDevice, UINT* pWidth, UINT* pHeight, UINT* pMipLevels, DWORD usage,
+                                     D3DFORMAT* pFormat, D3DPOOL pool);
 
     HRESULT CreateFromImage(LPDIRECT3DDEVICE9 pDevice, SeifukuImage& img, UINT Width, UINT Height, UINT MipLevels, DWORD Usage,
                             D3DFORMAT Format, D3DPOOL Pool, D3DCOLOR ColorKey, D3DXIMAGE_INFO* pSrcInfo, LPDIRECT3DTEXTURE9* ppTexture)
@@ -390,17 +443,30 @@ namespace
             pSrcInfo->MipLevels = img.mipLevels; pSrcInfo->Format = img.format;
             pSrcInfo->ResourceType = D3DRTYPE_TEXTURE; pSrcInfo->ImageFileFormat = img.fileFormat;
         }
+        D3DFORMAT fmt = Format;
+        if (fmt == D3DFMT_UNKNOWN)
+        {
+            fmt = img.format;
+            if (ColorKey && !img.compressed && !HasAlpha(fmt)) fmt = D3DFMT_A8R8G8B8;
+            if (Pool != D3DPOOL_SCRATCH && fmt == D3DFMT_R8G8B8) fmt = D3DFMT_X8R8G8B8;
+        }
+        if (fmt == D3DFMT_P8) fmt = D3DFMT_X8R8G8B8;
+        UINT reqW = img.width, reqH = img.height, levels = MipLevels;
+        HRESULT hrReq = CheckTextureRequirements(pDevice, &reqW, &reqH, &levels, Usage, &fmt, Pool);
+        if (FAILED(hrReq)) return hrReq;
         UINT full = 1;
         for (UINT w = img.width, h = img.height; w > 1 || h > 1; w = w > 1 ? w / 2 : 1, h = h > 1 ? h / 2 : 1) full++;
-        UINT levels = (MipLevels == 0 || MipLevels == D3DX_DEFAULT) ? full : MipLevels;
         if (levels > full) levels = full;
-        if (img.compressed && levels > img.mipLevels && (Format == D3DFMT_UNKNOWN || Format == img.format))
+        if (img.compressed && fmt != img.format)
             DecompressToArgb(img);
+        else if (img.compressed && levels > img.mipLevels)
+        {
+            DecompressToArgb(img);
+            fmt = D3DFMT_A8R8G8B8;
+        }
 
         if (img.compressed)
         {
-            if (Format != D3DFMT_UNKNOWN && Format != img.format)
-                return E_NOTIMPL;
             LPDIRECT3DTEXTURE9 tex = 0;
             HRESULT hr = pDevice->CreateTexture(img.width, img.height, levels, Usage, img.format, Pool, &tex, NULL);
             if (FAILED(hr)) return hr;
@@ -423,9 +489,6 @@ namespace
             return D3D_OK;
         }
 
-        D3DFORMAT fmt = Format == D3DFMT_UNKNOWN ? img.format : Format;
-        if (fmt == D3DFMT_R8G8B8) fmt = D3DFMT_X8R8G8B8;
-        if (ColorKey && !HasAlpha(fmt)) fmt = D3DFMT_A8R8G8B8;
         if (!BytesPerPixel(fmt)) return E_NOTIMPL;
         if (ColorKey)
             for (size_t i = 0; i < img.argb.size(); i++)

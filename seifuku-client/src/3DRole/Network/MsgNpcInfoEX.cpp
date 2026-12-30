@@ -1,5 +1,5 @@
-#include "MsgNpcInfoEx.h"
-#include "GamePlayerSet.h"
+#include "MsgNpcInfoEX.h"
+#include "GamePlayerset.h"
 #include "Player.h"
 #include "3DRoleData.h"
 #include "3DGameMap.h"

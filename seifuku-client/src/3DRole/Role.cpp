@@ -1,17 +1,19 @@
 #pragma warning(disable:4786)
-#include "BaseFunc.h"
+#include "basefunc.H"
 #include "nd_bitmap.H"
 #include "ani.H"
-#include "3DGameMap.h"
+#include "3dgamemap.H"
 #include "3droledata.H"
-#include "Role.h"
-#include "Hero.h"
-#include "GameMsg.h"
+#include "role.H"
+#include "Hero.H"
+#include "GameMsg.H"
 #include "GameDataSet.H"
 #include "GamePlayerSet.h"
 #include "Item.h"
 #include "Physics.h"
 #include <math.h>
+
+#define SFK_ROLE_RELEASE(p)	{ if(p){ try{ (p)->Release(); } catch(...){} (p)=NULL; } }
 
 const int _MAX_ROLEDATA		=2;
 const int _DEFAULT_JUMP_HEIGH = 120;
@@ -39,11 +41,9 @@ void CRole::Init(void)
 	m_Info.nFlyOffset = 0;
 	m_bVisible = true;
 	m_nPreAction = -1;
-	if(m_objEffect)
-		m_objEffect->Release();
+	SFK_ROLE_RELEASE(m_objEffect);
 	m_objEffect = ::Game3DEffectCreate(NULL);
-	if(m_objScrEffect)
-		m_objScrEffect->Release();
+	SFK_ROLE_RELEASE(m_objScrEffect);
 	m_objScrEffect = ::Game3DEffectCreate(NULL);
 }
 
@@ -51,11 +51,7 @@ BOOL CRole::Create(UINT uLook, int nViewType)
 {
 	m_Info.usLook = uLook;
 	m_nViewType = nViewType;
-	if (m_pIRoleView)
-	{
-		m_pIRoleView->Release();
-		m_pIRoleView = NULL;
-	}
+	SFK_ROLE_RELEASE(m_pIRoleView);
 	if (nViewType == _ROLE_VIEW_TASKNPC && uLook / 10000 != 0)
 		nViewType = _ROLE_VIEW_NPCX;
 	m_pIRoleView = ::RoleViewCreate(nViewType);
@@ -70,11 +66,7 @@ BOOL CRole::Create(UINT uLook, int nViewType, OBJID id, CMyPos pos)
 	m_Info.id = id;
 	m_Info.usLook = uLook;
 	m_nViewType = nViewType;
-	if(m_pIRoleView)
-	{
-		m_pIRoleView->Release();
-		m_pIRoleView = NULL;
-	}
+	SFK_ROLE_RELEASE(m_pIRoleView);
 	if (nViewType == _ROLE_VIEW_TASKNPC && uLook / 10000 != 0)
 		nViewType = _ROLE_VIEW_NPCX;
 	m_pIRoleView = ::RoleViewCreate(nViewType);
@@ -93,21 +85,12 @@ void CRole::Destroy(void)
 	{
 		if(m_nViewType == _ROLE_VIEW_TERRAIN)
 			g_objGameMap.DeleteTerrainNpc(m_Info.id);
-		m_pIRoleView->Release();
-		m_pIRoleView = NULL;
+		SFK_ROLE_RELEASE(m_pIRoleView);
 	}
 	this->ClrAniEffect(NULL);
 	this->Init();
-	if(m_objEffect)
-	{
-		m_objEffect->Release();
-		m_objEffect = NULL;
-	}
-	if(m_objScrEffect)
-	{
-		m_objScrEffect->Release();
-		m_objScrEffect = NULL;
-	}
+	SFK_ROLE_RELEASE(m_objEffect);
+	SFK_ROLE_RELEASE(m_objScrEffect);
 }
 
 void CRole::AllotRes()
@@ -910,7 +893,6 @@ void CRole::ShootArrow(OBJID idTarget, int nHpLose)
 	pPlayer->GetPos(posTarget);
 
 	CCommand cmd;
-	memset(&cmd, 0, sizeof(CCommand));
 	cmd.iType		=_COMMAND_ATTACK;
 	cmd.iStatus		=_CMDSTATUS_BEGIN;
 	cmd.idTarget	=idTarget;

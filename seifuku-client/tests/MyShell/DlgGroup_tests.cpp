@@ -64,8 +64,9 @@ public:
         Assert::IsTrue(offsetof(CDlgGroup, m_GroupBtn1) == btn1);
         Assert::IsTrue(offsetof(CDlgGroup, m_GroupBtn2) == btn1 + 1 * btn);
         Assert::IsTrue(offsetof(CDlgGroup, m_GroupBtn4) == btn1 + 2 * btn);
-        Assert::IsTrue(offsetof(CDlgGroup, m_GroupCloseBtn) == btn1 + 3 * btn);
-        Assert::IsTrue(offsetof(CDlgGroup, m_BtnHelp) == btn1 + 4 * btn);
-        Assert::IsTrue(sizeof(CDlgGroup) == RoundUp(btn1 + 5 * btn, __alignof(CDlgGroup)));
+        Assert::IsTrue(offsetof(CDlgGroup, m_GroupBtn5) == btn1 + 3 * btn);
+        Assert::IsTrue(offsetof(CDlgGroup, m_GroupCloseBtn) == btn1 + 4 * btn);
+        Assert::IsTrue(offsetof(CDlgGroup, m_BtnHelp) == btn1 + 5 * btn);
+        Assert::IsTrue(sizeof(CDlgGroup) == RoundUp(btn1 + 6 * btn, __alignof(CDlgGroup)));
     }
 };

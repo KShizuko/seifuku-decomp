@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "MyShell.h"
+#include "myshell.h"
 #include "DlgHotkey.h"
 
 #ifdef _DEBUG
@@ -144,7 +144,9 @@ LRESULT CDlgHotkey::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 HBRUSH CDlgHotkey::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor)
 {
 	pDC->SetBkMode ( TRANSPARENT ) ;
-	return m_HbrBlack ;
+	if ( nCtlColor = CTLCOLOR_EDIT )
+		return m_HbrBlack ;
+	return m_Hbr ;
 }
 
 BOOL CDlgHotkey::OnInitDialog()
@@ -177,7 +179,7 @@ BOOL CDlgHotkey::OnInitDialog()
 	m_BtnCloseB.Init ( rect.left, rect.top, "Button3" ) ;
 	m_BtnClose.Init ( rect.left, rect.top, "Button5" ) ;
 
-	m_StaOld.Init ( rect.left, rect.top ) ;
+	m_StaOld.Init ( rect.left, rect.top, 0, NULL, "NULL" ) ;
 
 	m_HotKey.MoveWindow ( 0, 0, 0, 0, true ) ;
 
@@ -268,7 +270,7 @@ void CDlgHotkey::OnHotkeyClose()
 
 void CDlgHotkey::OnHotkeyCloseb()
 {
-	CDlgHotkey::ShowWindow ( SW_HIDE ) ;
+	CDlgHotkey::OnHotkeyClose () ;
 }
 
 void CDlgHotkey::OnHotkeyBtnChange()

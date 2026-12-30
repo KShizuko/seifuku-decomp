@@ -1,9 +1,9 @@
 #ifndef _NETMSG_H
 #define _NETMSG_H
 
-#include "BaseFunc.h"
+#include "basefunc.h"
 #include "NetworkDef.h"
-#include "Socket.h"
+#include "socket.h"
 
 class CNetwork
 {

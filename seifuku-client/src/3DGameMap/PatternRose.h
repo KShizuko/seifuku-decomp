@@ -6,7 +6,7 @@
 #include "Ani.h"
 #include "MapObj.h"
 #include <deque>
-#include "Rose.h"
+#include "rose.h"
 using namespace std;
 
 

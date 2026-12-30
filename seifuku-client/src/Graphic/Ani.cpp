@@ -1,6 +1,6 @@
-#include "BaseFunc.h"
-#include "ND_Bitmap.h"
-#include "Ani.h"
+#include "basefunc.H"
+#include "nd_bitmap.H"
+#include "ani.H"
 #include "MyBitmapX.h"
 #include "MyHeap.h"
 #include <mmsystem.h>
@@ -177,8 +177,15 @@ BOOL CAniX::Create(AniIndexInfo* pInfo, BOOL bHalf)
 		{
 			for(int j=0; j<i+1; j++)
 			{
-				if (!(bHalf && j != 0 && (j%2 == 0)) && m_pbmpFrame[j])
-					delete m_pbmpFrame[j];
+				if(bHalf)
+				{
+					if((j == 0)||(j%2 != 0))
+						SAFE_DELETE(m_pbmpFrame[j]);
+				}
+				else
+				{
+					SAFE_DELETE(m_pbmpFrame[j]);
+				}
 
 				m_pbmpFrame[j]	=NULL;
 			}

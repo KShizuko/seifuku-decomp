@@ -13,8 +13,8 @@
 #include <mmsystem.h>
 #include <dxerr8.h>
 #include <dsound.h>
-#include "dsutil.h"
-#include "NDsound.h" 
+#include "DSUtil.h"
+#include "ndsound.h" 
 
 CSoundManager::CSoundManager()
 {

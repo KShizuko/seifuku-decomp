@@ -49,7 +49,7 @@ public:
         Assert::IsTrue(DlgExerciseProbe::BlessTime() == b + 0x1C);
         const size_t as = __alignof(CMyStatic);
         const size_t ab = __alignof(CMyButton);
-        const size_t sta = RoundUp(b + 0x20, as);
+        const size_t sta = RoundUp(b + 0x28, as);
         Assert::IsTrue(offsetof(CDlgExercise, m_StaSettle2) == sta);
         Assert::IsTrue(offsetof(CDlgExercise, m_StaSpare) == sta + 4 * sizeof(CMyStatic));
         Assert::IsTrue(offsetof(CDlgExercise, m_StaClock) == sta + 14 * sizeof(CMyStatic));

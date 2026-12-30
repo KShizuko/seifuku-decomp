@@ -41,6 +41,7 @@ public:
 	CMyButton		m_GroupBtn1 ;
 	CMyButton		m_GroupBtn2 ;
 	CMyButton		m_GroupBtn4 ;
+	CMyButton		m_GroupBtn5 ;
 	CMyButton		m_GroupCloseBtn ;
 	CMyButton		m_BtnHelp ;
 

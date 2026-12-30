@@ -100,7 +100,7 @@ void Sprite_Rotate ( C3Sprite *lpSprite, int nAngle )
 	float y = ( lpSprite->vertex[1].y - lpSprite->vertex[0].y ) / 2.0f + lpSprite->vertex[0].y;
 
 	D3DXMATRIX matRotate, matTranslate;
-	D3DXMatrixRotationZ ( &matRotate, ( float )( nAngle % 360 ) * 0.01745329f );
+	D3DXMatrixRotationZ ( &matRotate, ( float )( nAngle % 360 ) * 0.017453292f );
 	D3DXMatrixTranslation ( &matTranslate, x, y, 0 );
 	D3DXMATRIX matrix;
 	D3DXMatrixMultiply ( &matrix, &matRotate, &matTranslate );

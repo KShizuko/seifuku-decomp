@@ -59,8 +59,8 @@ BOOL CMyGrid::Init(int xPos, int yPos, BYTE btLine, BYTE btRow, BYTE btOwnerID)
 	m_GriPar.m_btGridLine = btLine ;
 	m_GriPar.m_btGridRow = btRow ;
 	m_GriPar.m_btOwnerID = btOwnerID ;
-	m_GriPar.m_btGridWidth = ( rect.Width () - (btRow - 1) * 1) / btRow ;
-	m_GriPar.m_btGridHeight = ( rect.Height () - (btLine - 1) * 1 ) / btLine ;
+	m_GriPar.m_btGridHeight = ( ( rect.bottom - rect.top ) - (btLine - 1) * 1 ) / btLine ;
+	m_GriPar.m_btGridWidth = ( ( rect.right - rect.left ) - (btRow - 1) * 1) / btRow ;
 
 
 	for ( int i = 0; i < 256; i++ )
@@ -138,7 +138,7 @@ void CMyGrid::Show(int x, int y)
 										  m_GriPar.m_btGridHeight ) ;
 						if ( m_GriPar.m_btOwnerID == DLG_MAIN )
 						{
-							char strNum[32] ;
+						char strNum[4] ;
 							sprintf ( strNum, "%d", m_GriPar.m_IconNum[j - 1] ) ;
 							CMyBitmap::ShowString ( m_GriPar.m_Point.x + nRowLeft,
 													m_GriPar.m_Point.y + nLineLeft,

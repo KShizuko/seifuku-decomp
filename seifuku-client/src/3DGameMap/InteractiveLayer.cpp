@@ -148,14 +148,16 @@ void CInteractiveLayer::ClearMapObj()
 		IF_NOT(pObj)
 			continue;
 		
-		BOOL bDel = true;
-		if((pObj->GetObjType() == MAP_NONE) ||
-			(pObj->GetObjType() == MAP_HERO) ||
-			(pObj->GetObjType() == MAP_PLAYER))
-			bDel = false;
-		
-		if(bDel)
+		switch(pObj->GetObjType())
+		{
+		case MAP_NONE:
+		case MAP_HERO:
+		case MAP_PLAYER:
+			break;
+		default:
 			SAFE_DELETE(pObj);
+			break;
+		}
 	}
 	m_setMapObj.clear();
 }

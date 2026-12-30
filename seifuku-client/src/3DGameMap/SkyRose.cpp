@@ -1,6 +1,6 @@
-#include "SkyRose.h"
-#include "PatternRose.h"
-#include "3DGameMap.h"
+#include "skyrose.h"
+#include "patternrose.h"
+#include "3dgamemap.h"
 #include "gamedataset.h"
 
 

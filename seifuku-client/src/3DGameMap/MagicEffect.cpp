@@ -224,7 +224,7 @@ BOOL CMagicEffect::ProcessBodyBody()
 	}
 	if(::TimeGet() - m_dwBegin >= infoMagicType.dwTargetDelay && m_dwMoment == 0)
 	{
-		for(int i = 0; i < (int)m_setRoleInfo.size(); i++)
+		for(int i = 0; i < m_setRoleInfo.size(); i++)
 		{
 			MagicEffectRoleInfo* pRoleInfo = m_setRoleInfo[i];
 			if(!pRoleInfo)
@@ -243,7 +243,7 @@ BOOL CMagicEffect::ProcessBodyBody()
 	}
 	if(::TimeGet() - m_dwBegin >= infoMagicType.dwTargetDelay + infoMagicType.dwTargetWoundDelay)
 	{
-		for(int i = 0; i < (int)m_setRoleInfo.size(); i++)
+		for(int i = 0; i < m_setRoleInfo.size(); i++)
 		{
 			MagicEffectRoleInfo* pRoleInfo = m_setRoleInfo[i];
 			if(!pRoleInfo)
@@ -404,7 +404,7 @@ BOOL CMagicEffect::ProcessBodyTerrainBody()
 	}
 	if(::TimeGet() - m_dwBegin >= infoMagicType.dwTargetDelay)
 	{
-		for(int i = 0; i < (int)m_setRoleInfo.size(); i++)
+		for(int i = 0; i < m_setRoleInfo.size(); i++)
 		{
 			MagicEffectRoleInfo* pRoleInfo = m_setRoleInfo[i];
 			if(!pRoleInfo)
@@ -562,7 +562,7 @@ BOOL CMagicEffect::ProcessBodyTraceBody()
 	pObj->SetWorldPos(posCurrent);
 	if(bOk)
 	{
-		for(int i = 0; i < (int)m_setRoleInfo.size(); i++)
+		for(int i = 0; i < m_setRoleInfo.size(); i++)
 		{
 			MagicEffectRoleInfo* pRoleInfo = m_setRoleInfo[i];
 			if(!pRoleInfo)

@@ -1,9 +1,9 @@
 #include <stdlib.h>
-#include "firebug.h"
-#include "3DGameMap.h"
-#include "BaseFunc.h"
+#include "fireBug.h"
+#include "3dgamemap.h"
+#include "basefunc.h"
 #include "gamedataset.h"
-#include "../NDSound/NDsound.h"
+#include "../NDSound/ndsound.h"
 
 const int FLYFLOWER_PER_LAYER	=  6;
 const int FLYING_MAX_AMOUNT		= 150;

@@ -1,6 +1,6 @@
-#include "Hero.h"
-#include "GameMsg.h"
-#include "AllMsg.h"
+#include "hero.H"
+#include "gamemsg.H"
+#include "allmsg.H"
 #include "GamePlayerSet.h"
 
 void CHero::CloseTrade(BOOL	bSuc)

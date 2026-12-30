@@ -1,4 +1,4 @@
-#include "BaseFunc.h"
+#include "basefunc.h"
 #include "3DGameMap.h"
 #include "GameMsg.h"
 #include "Hero.h"
@@ -17,6 +17,7 @@ extern UINT g_uStatus;
 CHero g_objHero;
 
 CHero::CHero()
+	: m_objLuckyEffect(NULL), m_objBlessEffect(NULL), m_objCurseEffect(NULL)
 {
 	m_nType = MAP_HERO;
 
@@ -100,29 +101,21 @@ CHero::~CHero()
 	this->DestroyMagicSet();
 	this->ClearSynWarReport();
 	this->ClearPet();
-	if (m_pKillCounter)
-	{
-		delete m_pKillCounter;
-		m_pKillCounter = NULL;
-	}
-	if (m_pKoCounter)
-	{
-		delete m_pKoCounter;
-		m_pKoCounter = NULL;
-	}
+	SAFE_DELETE(m_pKillCounter);
+	SAFE_DELETE(m_pKoCounter);
 	if (m_objLuckyEffect)
 	{
-		m_objLuckyEffect->Release();
+		try{ m_objLuckyEffect->Release(); } catch(...){}
 		m_objLuckyEffect = NULL;
 	}
 	if (m_objBlessEffect)
 	{
-		m_objBlessEffect->Release();
+		try{ m_objBlessEffect->Release(); } catch(...){}
 		m_objBlessEffect = NULL;
 	}
 	if (m_objCurseEffect)
 	{
-		m_objCurseEffect->Release();
+		try{ m_objCurseEffect->Release(); } catch(...){}
 		m_objCurseEffect = NULL;
 	}
 }
@@ -913,8 +906,8 @@ void CHero::Emotion	(int nEmotionType, CPlayer* pTarget, BOOL bFollow)
 
 	this->AbortIntone();
 	if (nEmotionType == _ACTION_DANCE1 &&
-			!this->TestStatus(USERSTATUS_PRAYFOLLOW) &&
-			(m_pEquipment[ITEMPOSITION_WEAPONR-1] || m_pEquipment[ITEMPOSITION_WEAPONL-1]))
+			(m_pEquipment[ITEMPOSITION_WEAPONR-1] || m_pEquipment[ITEMPOSITION_WEAPONL-1]) &&
+			!this->TestStatus(USERSTATUS_PRAYFOLLOW))
 	{
 		const OBJID idCanNotDanceWithWeapon = 100030;
 		g_objGameMsg.AddMsg(_TXTATR_SYSTEM, GameDataSetQuery()->GetStr(idCanNotDanceWithWeapon));
@@ -1144,8 +1137,6 @@ BOOL CHero::ProcessCommand(void)
 
 	case _ACTION_WALKL:
 		{
-			CMyPos posHero;
-			this->GetPos(posHero);
 			CMsgWalk msg;
 			if(msg.Create(this->GetID(),this->GetDir()+8*::RandGet(31)))
 				msg.Send();
@@ -1155,8 +1146,6 @@ BOOL CHero::ProcessCommand(void)
 	case _ACTION_RUNL:
 	case _ACTION_RUNR:
 		{
-			CMyPos posHero;
-			this->GetPos(posHero);
 			CMsgWalk msg;
 			if(msg.Create(this->GetID(),this->GetDir()+8*::RandGet(31), 1))
 				msg.Send();
@@ -1704,16 +1693,14 @@ void CHero::ProcessXp(void)
 }
 void CHero::ResetXpFullTime()
 {
-	m_tmXpAdd.Startup(3000);
 	this->SetXP(0);
+	m_tmXpAdd.Startup(3000);
 	if (m_objEffect)
 		m_objEffect->DeleteByName((char*)"CircleUp");
 }
 BOOL CHero::AddXp(int nXp)
 {
-	int nNewXp = this->GetXP() + nXp;
-	if (nNewXp > 100)
-		nNewXp = 100;
+	int nNewXp = __min(100, this->GetXP() + nXp);
 	this->SetXP(nNewXp);
 	return nNewXp >= 100;
 }
@@ -1809,7 +1796,7 @@ void CHero::ReplaceStatus(DWORD dwStatus)
 
 			const int TIME_DELAY = 20;
 			CMyPos posShow;
-			posShow.x = CMyBitmap::GetScreenWidth()-50;
+			posShow.x = CMyBitmap::GetScreenWidth()-80;
 			posShow.y = CMyBitmap::GetScreenHeight()-200;
 			g_objImgNumCounter.SetShowPos(posShow);
 			g_objImgNumCounter.Start(TIME_DELAY, -1, 1000);
@@ -1967,9 +1954,11 @@ void CHero::CreateLevelExp()
 		::ErrorMsg("%s open failed.", szDataFile);
 		return;
 	}
-	char szLine[1024] = "";
-	while (pFile->ReadLine(szLine, sizeof(szLine)))
+	while (true)
 	{
+		char szLine[1024] = "";
+		if (!pFile->ReadLine(szLine, sizeof(szLine)))
+			break;
 		if (strlen(szLine) <= 0)
 			continue;
 		int nLevel = 0;
@@ -1980,7 +1969,7 @@ void CHero::CreateLevelExp()
 			m_setLevelExp[nLevel - 1].dwExpUnit = dwExpUnit;
 		}
 	}
-	delete pFile;
+	SAFE_DELETE(pFile);
 }
 DWORD CHero::GetNextLevelExp()
 {
@@ -2011,7 +2000,7 @@ void CHero::GetLevelForecast(int& nLevel, int& nPercent)
 	int nDayBonus = (int)this->GetDayBonus();
 	if (nDayBonus >= 9)
 	{
-		nPercent = ::MulDiv(nExp, 100, dwExpNeed);
+		nPercent = ::MulDiv(100, nExp, dwExpNeed);
 		return;
 	}
 	if (nDayBonus >= 4)
@@ -2030,7 +2019,7 @@ void CHero::GetLevelForecast(int& nLevel, int& nPercent)
 	nLevel += nPassed;
 	if (dwUnit < 1)
 		dwUnit = 1;
-	nPercent = ::MulDiv(dwRest, 100, dwUnit);
+	nPercent = ::MulDiv(100, dwRest, dwUnit);
 }
 void CHero::DeleteRole(DWORD dwData)
 {
@@ -2059,8 +2048,7 @@ void CHero::SetPkMode(int nPkMode, BOOL bSubmit)
 			m_dwTimeMyTarget = ::TimeGet();
 			m_idWhoAttackMe = ID_NONE;
 			m_dwTimeWhoAttackMe = ::TimeGet();
-			int nAmount = m_setPetInfo.size();
-			for (int i = 0; i < nAmount; i++)
+			for (int i = 0; i < m_setPetInfo.size(); i++)
 			{
 				CPet* pPet = (CPet*)g_objPlayerSet.GetPlayer(m_setPetInfo[i], false);
 				if (pPet)

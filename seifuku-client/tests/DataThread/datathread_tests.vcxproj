@@ -12,7 +12,7 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{A1B2C3D4-0017-4000-8000-000000000017}</ProjectGuid>
-    <RootNamespace>datathread_tests</RootNamespace>
+    <RootNamespace>DataThread_tests</RootNamespace>
     <Keyword>Win32Proj</Keyword>
     <ProjectSubType>NativeUnitTestProject</ProjectSubType>
   </PropertyGroup>
@@ -40,7 +40,7 @@
     <ClCompile Include="DataThread_tests.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\DataThread\datathread.vcxproj">
+    <ProjectReference Include="..\..\src\DataThread\DataThread.vcxproj">
       <Project>{A1B2C3D4-0016-4000-8000-000000000016}</Project>
     </ProjectReference>
   </ItemGroup>

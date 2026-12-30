@@ -2,7 +2,7 @@
 #include "MyShell.h"
 #include "DlgSetup.h"
 
-#include "Hero.h"
+#include "hero.h"
 #include "NetMsg.h"
 #include "Role.h"
 #include "DlgDelRole.h"
@@ -402,6 +402,11 @@ void CDlgSetup::OnSetupBtnRight()
 		m_nInterface = 0 ;
 	sprintf ( strButton, "Button101%d", m_nInterface + 1 ) ;
 	m_SetupBtnMode.ChangeImage ( strButton ) ;
+}
+
+void CDlgSetup::Exit()
+{
+	this->OnSetupBtnReturn () ;
 }
 
 void CDlgSetup::SetScreenMode(BYTE btMode)

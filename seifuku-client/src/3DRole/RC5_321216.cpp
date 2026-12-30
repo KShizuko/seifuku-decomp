@@ -1,6 +1,6 @@
 #include <WINDOWS.h>
 #include "stdlib.h"
-#include "RC5_321216.h"
+#include "rc5_321216.h"
 
 unsigned long	rotate_left(unsigned long nData, unsigned long nCount);
 unsigned long	rotate_right(unsigned long nData, unsigned long nCount);

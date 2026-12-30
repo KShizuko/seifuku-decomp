@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "MyShell.h"
+#include "myshell.h"
 #include "DlgXp.h"
 
 #include "Hero.h"
@@ -374,8 +374,8 @@ void CDlgXp::SetBooth(BOOL bOpen)
 	{
 		CDlgXp::MoveWindow ( CMyBitmap::GetScreenWidth () - 68, CMyBitmap::GetScreenHeight () - 173, 68, 50 ) ;
 	}
-	m_XpImg1.InsertImage ( "XpSkillType2" ) ;
 	m_btBoothType = 2 ;
+	m_XpImg1.InsertImage ( "XpSkillType2" ) ;
 	CDlgXp::ShowWindow( SW_SHOW );
 }
 

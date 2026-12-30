@@ -1,4 +1,4 @@
-#include "BaseFunc.h"
+#include "basefunc.h"
 #include "c3_common.h"
 #include "AlphaMask.h"
 #include <malloc.h>

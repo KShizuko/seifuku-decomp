@@ -4,6 +4,7 @@
 #include "Role.h"
 
 C3DSimpleRole::C3DSimpleRole()
+	: m_obj3DSimpleObj(NULL), m_objEffectF(NULL), m_objEffectB(NULL), m_obj3DRole(NULL)
 {
 	m_nIndex			= -1;
 	m_nLook				= -1;
@@ -12,7 +13,6 @@ C3DSimpleRole::C3DSimpleRole()
 	m_idMotionStandBy	= ID_NONE;
 	m_idMotionBlaze		= ID_NONE;
 	m_bBlaze			= false;
-	m_obj3DSimpleObj	= NULL;
 	m_pSound			= NULL;
 	m_objEffectB		= ::Game3DEffectCreate(NULL);
 	m_objEffectF		= ::Game3DEffectCreate(NULL);
@@ -23,22 +23,22 @@ C3DSimpleRole::~C3DSimpleRole()
 {
 	if(m_obj3DSimpleObj)
 	{
-		m_obj3DSimpleObj->Release();
+		try{ m_obj3DSimpleObj->Release(); } catch(...){}
 		m_obj3DSimpleObj = NULL;
 	}
 	if(m_obj3DRole)
 	{
-		m_obj3DRole->Release();
+		try{ m_obj3DRole->Release(); } catch(...){}
 		m_obj3DRole = NULL;
 	}
 	if(m_objEffectF)
 	{
-		m_objEffectF->Release();
+		try{ m_objEffectF->Release(); } catch(...){}
 		m_objEffectF = NULL;
 	}
 	if(m_objEffectB)
 	{
-		m_objEffectB->Release();
+		try{ m_objEffectB->Release(); } catch(...){}
 		m_objEffectB = NULL;
 	}
 }

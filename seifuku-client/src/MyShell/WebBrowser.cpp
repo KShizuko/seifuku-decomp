@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "WebBrowser.h"
+#include "webbrowser.h"
 
 IMPLEMENT_DYNCREATE(CWebBrowser, CWnd)
 

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{A1B2C3D4-0003-4000-8000-000000000003}</ProjectGuid>
+    <RootNamespace>C3_CORE_DLL</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\props\seifuku.props" />
+  <Import Project="..\FreeType\FreeType.props" />
+  <PropertyGroup>
+    <TargetName>C3_CORE_DLL</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;$(SeifukuRoot)src\TqPackage;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebugDLL</RuntimeLibrary>
+      <RuntimeLibrary Condition="'$(Configuration)'=='Release'">MultiThreadedDLL</RuntimeLibrary>
+      <PreprocessorDefinitions>C3_CORE_DLL_EXPORTS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>$(OutDir)TqPackage.lib;$(OutDir)freetype2110.lib;d3d9.lib;winmm.lib;windowscodecs.lib;ole32.lib;uuid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <ModuleDefinitionFile>C3_CORE_DLL.def</ModuleDefinitionFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="source\c3_main.cpp" />
+    <ClCompile Include="source\c3_key.cpp" />
+    <ClCompile Include="source\c3_font.cpp" />
+    <ClCompile Include="source\c3_datafile.cpp" />
+    <ClCompile Include="source\c3_common.cpp" />
+    <ClCompile Include="source\c3_texture.cpp" />
+    <ClCompile Include="source\c3_profile.cpp" />
+    <ClCompile Include="source\c3_camera.cpp" />
+    <ClCompile Include="source\c3_line.cpp" />
+    <ClCompile Include="source\c3_omni.cpp" />
+    <ClCompile Include="source\c3_point.cpp" />
+    <ClCompile Include="source\c3_scene.cpp" />
+    <ClCompile Include="source\c3_sprite.cpp" />
+    <ClCompile Include="source\c3_phy.cpp" />
+    <ClCompile Include="source\c3_shape.cpp" />
+    <ClCompile Include="source\c3_ptcl.cpp" />
+    <ClCompile Include="source\c3_capscreen.cpp" />
+    <ClCompile Include="source\seifuku_jpegenc.cpp" />
+    <ClCompile Include="source\d3dx8compat.cpp" />
+    <ClInclude Include="include\d3dx8compat.h" />
+    <ClInclude Include="include\seifuku_jpegenc.h" />
+    <ClInclude Include="include\c3_common.h" />
+    <ClInclude Include="include\c3_main.h" />
+    <ClInclude Include="include\c3_texture.h" />
+    <ClInclude Include="include\c3_camera.h" />
+    <ClInclude Include="include\c3_line.h" />
+    <ClInclude Include="include\c3_omni.h" />
+    <ClInclude Include="include\c3_point.h" />
+    <ClInclude Include="include\c3_datafile.h" />
+    <ClInclude Include="include\c3_key.h" />
+    <ClInclude Include="include\c3_font.h" />
+    <ClInclude Include="include\c3_scene.h" />
+    <ClInclude Include="include\c3_sprite.h" />
+    <ClInclude Include="include\c3_phy.h" />
+    <ClInclude Include="include\c3_shape.h" />
+    <ClInclude Include="include\c3_ptcl.h" />
+    <ClInclude Include="include\c3_capscreen.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

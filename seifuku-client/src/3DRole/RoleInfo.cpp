@@ -1,8 +1,8 @@
 #pragma warning(disable:4786)
-#include "BaseFunc.h"
+#include "basefunc.H"
 #include "ani.H"
-#include "3DGameMap.h"
-#include "Role.h"
+#include "3dgamemap.H"
+#include "role.H"
 #include "3droledata.H"
 #include "Item.h"
 

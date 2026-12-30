@@ -1,7 +1,7 @@
-#include "Hero.h"
+#include "hero.h"
 #include "GameMsg.h"
-#include "AllMsg.h"
-#include "GamePlayerSet.h"
+#include "allmsg.h"
+#include "GamePlayerset.h"
 #include "GameDataSet.h"
 
 BOOL CHero::AddFriend(CFriend* pFriend)

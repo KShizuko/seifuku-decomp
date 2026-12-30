@@ -43,7 +43,10 @@ void CMsgTick::Process(void* pInfo)
 	else
 		m_pInfo->dwChkData	= 0x9D4B5703;
 	for (int i = 0; i < 4; i++)
-		m_pInfo->dwRandom[i] = (::RandGet(0xFFFF) << 16) + ::RandGet(0xFFFF);
+	{
+		DWORD dwLow = ::RandGet(0xFFFF);
+		m_pInfo->dwRandom[i] = dwLow + (::RandGet(0xFFFF) << 16);
+	}
 	this->Send();
 
 	const DWORD INTERVAL_TICK = 10*1000;

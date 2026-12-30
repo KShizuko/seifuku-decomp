@@ -185,7 +185,7 @@ void CTeam::Show(CMyPos posBegin)
 						if(pBmp)
 						{
 							CMyPos posShow;
-							posShow.x = _SCR_WIDTH - 48;
+							posShow.x = CMyBitmap::GetScreenWidth() - 48;
 							posShow.y = posBegin.y - 20;
 							pBmp->Show(posShow.x, posShow.y);
 						}
@@ -202,7 +202,7 @@ void CTeam::Show(CMyPos posBegin)
 		if(pInfo && pInfo->id != g_objHero.GetID())
 		{
 			CMyPos posShow;
-			posShow.x = _SCR_WIDTH - sizeBmp.iWidth;
+			posShow.x = CMyBitmap::GetScreenWidth() - sizeBmp.iWidth;
 			posShow.y = posBegin.y + nIconAmount * (sizeBmp.iHeight + 20) + 48;
 
 			IAni* pAni = RoleDataQuery()->GetPlayerFaceIcon (pInfo->dwFace, 0);
@@ -225,7 +225,7 @@ void CTeam::Show(CMyPos posBegin)
 						m_nFocusIndexFrame = i;
 						CMySize sizeFont;
 						CMyBitmap::GetFontSize(sizeFont);
-						CMyBitmap::ShowString(_SCR_WIDTH - sizeFont.iWidth * strlen(pInfo->szName), posShow.y-sizeFont.iHeight, 0xffff00, pInfo->szName); 
+						CMyBitmap::ShowString(CMyBitmap::GetScreenWidth() - sizeFont.iWidth * strlen(pInfo->szName), posShow.y-sizeFont.iHeight, 0xffff00, pInfo->szName); 
 					}
 					if(pInfo->bActive)
 					{
@@ -271,7 +271,7 @@ void CTeam::Show(CMyPos posBegin)
 					
 					{
 						int nHeight = pInfo->dwHp * sizeBmp.iHeight / pInfo->dwMaxHp;
-						posShow.x = _SCR_WIDTH - sizeHpBar.iWidth;
+						posShow.x = CMyBitmap::GetScreenWidth() - sizeHpBar.iWidth;
 						posShow.y = posShow.y + sizeHpBar.iHeight - nHeight;
 						if(nHeight*3 < sizeHpBar.iHeight)
 						{

@@ -12,7 +12,7 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{A1B2C3D4-0011-4000-8000-000000000011}</ProjectGuid>
-    <RootNamespace>gameinput_tests</RootNamespace>
+    <RootNamespace>GameInput_tests</RootNamespace>
     <Keyword>Win32Proj</Keyword>
     <ProjectSubType>NativeUnitTestProject</ProjectSubType>
   </PropertyGroup>
@@ -39,7 +39,7 @@
     <ClCompile Include="GameInput_tests.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\GameInput\gameinput.vcxproj">
+    <ProjectReference Include="..\..\src\GameInput\GameInput.vcxproj">
       <Project>{A1B2C3D4-0010-4000-8000-000000000010}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>

@@ -1,7 +1,7 @@
 #ifndef _ITEM_H
 #define _ITEM_H
 
-#include "BaseFunc.h"
+#include "basefunc.h"
 #include "ItemData.h"
 #include "2DMapItem.h"
 
@@ -277,7 +277,7 @@ public:
 	enum {TREASURE_DRAGONBALL=1088000, TREASURE_SHOOTINGSTAR=1088001,TREASURE_SOULSTONE=1037150};
 
 	BOOL	IsDragonBall(void)		{ return (TREASURE_DRAGONBALL == GetTypeID()); }
-	BOOL	IsShootingStar(void)	{ return (TREASURE_SHOOTINGSTAR == GetTypeID()); }
+	BOOL	IsShootingStar(void)	{ return (TREASURE_SHOOTINGSTAR == GetTypeID() || TREASURE_SHOOTINGSTAR + 1 == GetTypeID()); }
 	BOOL	IsSoulStone(void)		{return (TREASURE_SOULSTONE == GetTypeID()); }
 
 	enum {SOULSTONE_ALIVE=1033020,SOULSTONE_IMPROVE=1033030};

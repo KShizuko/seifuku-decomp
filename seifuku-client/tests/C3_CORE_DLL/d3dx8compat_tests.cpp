@@ -310,6 +310,31 @@ public:
         Near(3.141592654f, D3DX_PI, L"D3DX_PI");
     }
 
+    TEST_METHOD(DegenerateInputsFollowTheLibrary)
+    {
+        D3DXVECTOR3 tiny(1.0e-7f, 0.0f, 0.0f), longer(2.0e-7f, 0.0f, 0.0f), out(9.0f, 9.0f, 9.0f);
+        D3DXVec3Normalize(&out, &tiny);
+        Assert::AreEqual(0.0f, out.x); Assert::AreEqual(0.0f, out.y); Assert::AreEqual(0.0f, out.z);
+        D3DXVec3Normalize(&out, &longer);
+        Assert::AreEqual(1.0f, out.x, 1e-6f);
+        D3DXMATRIX m;
+        D3DXMatrixRotationAxis(&m, &tiny, 1.0f);
+        Assert::AreEqual(0.5403023f, m._11, 1e-6f); Assert::AreEqual(0.5403023f, m._22, 1e-6f); Assert::AreEqual(0.5403023f, m._33, 1e-6f);
+        Assert::AreEqual(0.0f, m._12); Assert::AreEqual(0.0f, m._23); Assert::AreEqual(0.0f, m._31); Assert::AreEqual(1.0f, m._44);
+        D3DXMATRIX bad, keep;
+        D3DXMatrixIdentity(&bad); D3DXMatrixIdentity(&keep);
+        float zero = 0.0f;
+        bad._11 = zero / zero;
+        keep._41 = 7.0f;
+        Assert::IsNull(D3DXMatrixInverse(&keep, NULL, &bad));
+        Assert::AreEqual(7.0f, keep._41);
+        D3DXPLANE plane(0.0f, 1.0f, 0.0f, 0.0f);
+        D3DXVECTOR3 a(0.0f, 1.0f, 0.0f), b(0.0f, zero / zero, 0.0f), hit;
+        Assert::IsNull(D3DXPlaneIntersectLine(&hit, &plane, &a, &b));
+        D3DXVECTOR3 pt(0.0f, 0.0f, 0.0f), from(0.0f, -10.0f, 0.0f), up(0.0f, 1.0f, 0.0f);
+        Assert::IsTrue(D3DXBoxBoundProbe(&pt, &pt, &from, &up) == FALSE);
+    }
+
     TEST_METHOD(BoxBoundProbe)
     {
         D3DXVECTOR3 lo(-10.0f, 0.0f, -10.0f), hi(10.0f, 5.0f, 10.0f);

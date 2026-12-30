@@ -2,8 +2,8 @@
 #include "3DGameMap.h"
 
 C3DMapSimpleObj::C3DMapSimpleObj()
+	: m_obj3DSimpleObj(NULL)
 {
-	m_obj3DSimpleObj = NULL;
 	m_nType = MAP_3DSIMPLE;
 	m_dwTimeBegin = ::TimeGet();
 	m_dwFrameInterval = 33;
@@ -17,7 +17,7 @@ C3DMapSimpleObj::~C3DMapSimpleObj()
 {
 	if(m_obj3DSimpleObj)
 	{
-		m_obj3DSimpleObj->Release();
+		try{ m_obj3DSimpleObj->Release(); } catch(...){}
 		m_obj3DSimpleObj = NULL;
 	}
 }

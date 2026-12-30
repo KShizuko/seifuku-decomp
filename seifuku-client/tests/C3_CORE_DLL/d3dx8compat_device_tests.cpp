@@ -160,7 +160,10 @@ public:
                                                          D3DFMT_UNKNOWN, D3DPOOL_MANAGED, D3DX_DEFAULT, D3DX_DEFAULT, 0, &info, NULL, &tex);
         Assert::IsTrue(SUCCEEDED(hr));
         Assert::AreEqual<unsigned>(4, info.Width); Assert::AreEqual<unsigned>(2, info.Height);
-        Assert::AreEqual<int>(D3DFMT_X8R8G8B8, info.Format);
+        Assert::AreEqual<int>(D3DFMT_R8G8B8, info.Format);
+        D3DSURFACE_DESC desc;
+        tex->GetLevelDesc(0, &desc);
+        Assert::AreEqual<int>(D3DFMT_X8R8G8B8, desc.Format);
         Assert::AreEqual<int>(D3DXIFF_BMP, info.ImageFileFormat);
         Assert::AreEqual<int>(D3DRTYPE_TEXTURE, info.ResourceType);
         Assert::AreEqual<unsigned long>(1, tex->GetLevelCount());
@@ -199,8 +202,8 @@ public:
         Assert::IsTrue(SUCCEEDED(D3DXCreateTextureFromFileInMemoryEx(nr.dev, &bmp[0], (UINT) bmp.size(), D3DX_DEFAULT, D3DX_DEFAULT, D3DX_DEFAULT, 0,
                                                                      D3DFMT_UNKNOWN, D3DPOOL_MANAGED, D3DX_DEFAULT, D3DX_DEFAULT, 0, NULL, NULL, &tex)));
         Assert::AreEqual<unsigned long>(3, tex->GetLevelCount());
-        Assert::AreEqual<DWORD>(0xFF7F7F7F, Pixel(tex, 1, 0, 0));
-        Assert::AreEqual<DWORD>(0xFF7F7F7F, Pixel(tex, 2, 0, 0));
+        Assert::AreEqual<DWORD>(0xFF808080, Pixel(tex, 1, 0, 0));
+        Assert::AreEqual<DWORD>(0xFF808080, Pixel(tex, 2, 0, 0));
         tex->Release();
     }
 
@@ -249,8 +252,11 @@ public:
         Assert::IsTrue(SUCCEEDED(D3DXCreateTextureFromFileInMemoryEx(nr.dev, &dds[0], (UINT) dds.size(), D3DX_DEFAULT, D3DX_DEFAULT, 1, 0,
                                                                      D3DFMT_UNKNOWN, D3DPOOL_MANAGED, D3DX_DEFAULT, D3DX_DEFAULT, 0xFF000000, NULL, NULL, &tex)));
         tex->Release();
-        Assert::IsTrue(FAILED(D3DXCreateTextureFromFileInMemoryEx(nr.dev, &dds[0], (UINT) dds.size(), D3DX_DEFAULT, D3DX_DEFAULT, 1, 0,
-                                                                  D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, D3DX_DEFAULT, D3DX_DEFAULT, 0, NULL, NULL, &tex)));
+        Assert::IsTrue(SUCCEEDED(D3DXCreateTextureFromFileInMemoryEx(nr.dev, &dds[0], (UINT) dds.size(), D3DX_DEFAULT, D3DX_DEFAULT, 1, 0,
+                                                                     D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, D3DX_DEFAULT, D3DX_DEFAULT, 0, NULL, NULL, &tex)));
+        tex->GetLevelDesc(0, &desc);
+        Assert::AreEqual<int>(D3DFMT_A8R8G8B8, desc.Format);
+        tex->Release();
     }
 
     TEST_METHOD(DdsDxt3WithMoreLevelsThanTheFileIsDecodedAndFiltered)
@@ -280,6 +286,105 @@ public:
         tex->GetLevelDesc(0, &desc);
         Assert::AreEqual<int>(D3DFMT_DXT3, desc.Format);
         tex->Release();
+    }
+
+    TEST_METHOD(BmpRle8IsDecodedAsTheBinaryDoes)
+    {
+        NullRefDevice nr;
+        if (!nr.dev) { Logger::WriteMessage("no NULLREF device; skipped"); return; }
+        static const BYTE rle[] = {
+            4, 1,
+            0, 0,
+            0, 3, 0, 2, 5, 0,
+            0, 2, 0, 1,
+            1, 2,
+            0, 1 };
+        std::vector<BYTE> v;
+        const DWORD off = 14 + 40 + 3 * 4;
+        v.push_back('B'); v.push_back('M'); Put32(v, off + sizeof(rle)); Put32(v, 0); Put32(v, 9999);
+        Put32(v, 40); Put32(v, 4); Put32(v, 3); Put16(v, 1); Put16(v, 8); Put32(v, 1); Put32(v, sizeof(rle)); Put32(v, 0); Put32(v, 0); Put32(v, 3); Put32(v, 0);
+        Put32(v, 0x00112233); Put32(v, 0x00FF0000); Put32(v, 0x0000FF00);
+        v.insert(v.end(), rle, rle + sizeof(rle));
+        LPDIRECT3DTEXTURE9 tex = 0;
+        D3DXIMAGE_INFO info;
+        Assert::IsTrue(SUCCEEDED(D3DXCreateTextureFromFileInMemoryEx(nr.dev, &v[0], (UINT) v.size(), D3DX_DEFAULT, D3DX_DEFAULT, 1, 0,
+                                                                     D3DFMT_UNKNOWN, D3DPOOL_MANAGED, D3DX_FILTER_POINT, D3DX_FILTER_POINT, 0, &info, NULL, &tex)));
+        Assert::AreEqual<int>(D3DFMT_P8, info.Format);
+        D3DSURFACE_DESC desc;
+        tex->GetLevelDesc(0, &desc);
+        Assert::AreEqual<int>(D3DFMT_X8R8G8B8, desc.Format);
+        Assert::AreEqual<DWORD>(0xFFFF0000, Pixel(tex, 0, 0, 2));
+        Assert::AreEqual<DWORD>(0xFFFF0000, Pixel(tex, 0, 3, 2));
+        Assert::AreEqual<DWORD>(0xFF112233, Pixel(tex, 0, 0, 1));
+        Assert::AreEqual<DWORD>(0xFF00FF00, Pixel(tex, 0, 1, 1));
+        Assert::AreEqual<DWORD>(0xFFFFFFFF, Pixel(tex, 0, 2, 1));
+        Assert::AreEqual<DWORD>(0xFF112233, Pixel(tex, 0, 3, 1));
+        Assert::AreEqual<DWORD>(0xFF00FF00, Pixel(tex, 0, 3, 0));
+        Assert::AreEqual<DWORD>(0xFF112233, Pixel(tex, 0, 0, 0));
+        tex->Release();
+        std::vector<BYTE> big(v);
+        big[2] = 0xFF; big[3] = 0xFF;
+        Assert::AreEqual<HRESULT>(D3DXERR_INVALIDDATA, D3DXCreateTextureFromFileInMemoryEx(nr.dev, &big[0], (UINT) big.size(), D3DX_DEFAULT, D3DX_DEFAULT, 1, 0,
+                                                                     D3DFMT_UNKNOWN, D3DPOOL_MANAGED, D3DX_DEFAULT, D3DX_DEFAULT, 0, NULL, NULL, &tex));
+        Assert::AreEqual<HRESULT>((HRESULT) 0x88760B59, D3DXERR_INVALIDDATA);
+    }
+
+    TEST_METHOD(A4R4G4B4IsRoundedToNearest)
+    {
+        NullRefDevice nr;
+        if (!nr.dev) { Logger::WriteMessage("no NULLREF device; skipped"); return; }
+        const DWORD px[4] = { 0xF0090F, 0xF7F6FF, 0x000810, 0x808080 };
+        std::vector<BYTE> bmp = MakeBmp24(4, 1, px);
+        LPDIRECT3DTEXTURE9 tex = 0;
+        Assert::IsTrue(SUCCEEDED(D3DXCreateTextureFromFileInMemoryEx(nr.dev, &bmp[0], (UINT) bmp.size(), D3DX_DEFAULT, D3DX_DEFAULT, 1, 0,
+                                                                     D3DFMT_A4R4G4B4, D3DPOOL_MANAGED, D3DX_FILTER_POINT, D3DX_FILTER_POINT, 0, NULL, NULL, &tex)));
+        D3DLOCKED_RECT lr;
+        tex->LockRect(0, &lr, NULL, D3DLOCK_READONLY);
+        const WORD* w = (const WORD*) lr.pBits;
+        Assert::AreEqual<int>(0xFE11, w[0]);
+        Assert::AreEqual<int>(0xFFEF, w[1]);
+        Assert::AreEqual<int>(0xF001, w[2]);
+        Assert::AreEqual<int>(0xF888, w[3]);
+        tex->UnlockRect(0);
+        tex->Release();
+        BYTE blocks[32];
+        memset(blocks, 0xFF, 8); *(WORD*) (blocks + 8) = 0xF800; *(WORD*) (blocks + 10) = 0xF800; memset(blocks + 12, 0, 4);
+        memset(blocks + 16, 0xFF, 8); *(WORD*) (blocks + 24) = 0x001F; *(WORD*) (blocks + 26) = 0x001F; memset(blocks + 28, 0, 4);
+        std::vector<BYTE> dds = MakeDdsDxt3(blocks, 32);
+        Assert::IsTrue(SUCCEEDED(D3DXCreateTextureFromFileInMemoryEx(nr.dev, &dds[0], (UINT) dds.size(), D3DX_DEFAULT, D3DX_DEFAULT, 1, 0,
+                                                                     D3DFMT_A4R4G4B4, D3DPOOL_MANAGED, D3DX_FILTER_POINT, D3DX_FILTER_POINT, 0, NULL, NULL, &tex)));
+        tex->LockRect(0, &lr, NULL, D3DLOCK_READONLY);
+        w = (const WORD*) lr.pBits;
+        Assert::AreEqual<int>(0xFF00, w[0]);
+        Assert::AreEqual<int>(0xF00F, w[7]);
+        tex->UnlockRect(0);
+        tex->Release();
+    }
+
+    TEST_METHOD(DdsLevelCountIsReadWithoutTheFlagAndAShortFileFails)
+    {
+        NullRefDevice nr;
+        if (!nr.dev) { Logger::WriteMessage("no NULLREF device; skipped"); return; }
+        BYTE blocks[48];
+        for (int i = 0; i < 48; i++) blocks[i] = (BYTE) (i * 5 + 1);
+        std::vector<BYTE> dds = MakeDdsDxt3(blocks, 48);
+        dds[28] = 2;
+        LPDIRECT3DTEXTURE9 tex = 0;
+        D3DXIMAGE_INFO info;
+        Assert::IsTrue(SUCCEEDED(D3DXCreateTextureFromFileInMemoryEx(nr.dev, &dds[0], (UINT) dds.size(), D3DX_DEFAULT, D3DX_DEFAULT, 2, 0,
+                                                                     D3DFMT_UNKNOWN, D3DPOOL_SYSTEMMEM, D3DX_DEFAULT, D3DX_DEFAULT, 0, &info, NULL, &tex)));
+        Assert::AreEqual<unsigned>(2, info.MipLevels);
+        D3DSURFACE_DESC desc;
+        tex->GetLevelDesc(0, &desc);
+        Assert::AreEqual<int>(D3DFMT_DXT3, desc.Format);
+        D3DLOCKED_RECT lr;
+        tex->LockRect(1, &lr, NULL, D3DLOCK_READONLY);
+        Assert::AreEqual(0, memcmp(lr.pBits, blocks + 32, 16));
+        tex->UnlockRect(1);
+        tex->Release();
+        dds.resize(dds.size() - 8);
+        Assert::IsTrue(FAILED(D3DXCreateTextureFromFileInMemoryEx(nr.dev, &dds[0], (UINT) dds.size(), D3DX_DEFAULT, D3DX_DEFAULT, 1, 0,
+                                                                  D3DFMT_UNKNOWN, D3DPOOL_SYSTEMMEM, D3DX_DEFAULT, D3DX_DEFAULT, 0, NULL, NULL, &tex)));
     }
 
     TEST_METHOD(FromFileReadsTheFileAndRejectsGarbage)

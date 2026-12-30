@@ -7,12 +7,10 @@ CZoomNum::CZoomNum()
 
 CZoomNum::~CZoomNum()
 {
-	for(int i = 0; i < (int)m_setInfo.size(); i++)
+	for(int i = 0; i < m_setInfo.size(); i++)
 	{
 		ZoomNumInfo* pInfo = &m_setInfo[i];
-		if(pInfo->pImgString)
-			delete pInfo->pImgString;
-		pInfo->pImgString = NULL;
+		SAFE_DELETE(pInfo->pImgString);
 	}
 	m_setInfo.clear();
 }

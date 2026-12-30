@@ -1,8 +1,8 @@
-#include "Hero.h"
-#include "GameMsg.h"
-#include "AllMsg.h"
+#include "hero.H"
+#include "gamemsg.H"
+#include "allmsg.H"
 #include "GamePlayerSet.h"
-#include "3DGameMap.h"
+#include "3DGamemap.h"
 void CHero::OpenPackage(OBJID idPackage, int nType)
 {
 	const int _MAX_ITEM_AMOUNT = 20;

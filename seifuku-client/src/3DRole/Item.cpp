@@ -1,5 +1,5 @@
-#include "BaseFunc.h"
-#include "Item.h"
+#include "basefunc.h"
+#include "item.h"
 #include "3DRoleData.h"
 #include "3DGameMap.h"
 #include "Hero.h"

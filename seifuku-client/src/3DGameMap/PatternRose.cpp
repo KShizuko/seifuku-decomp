@@ -1,10 +1,10 @@
-#include "BaseFunc.h"
-#include "3DGameMap.h"
+#include "basefunc.h"
+#include "3dgamemap.h"
 #include "PatternRose.h"
 #include <math.h>
 #include "nd_bitmap.h"
-#include "SkyLayer.h"
-#include "SkyRose.h"
+#include "skylayer.h"
+#include "skyrose.h"
 #include "gamedataset.h"
 
 #define HZK24c "hzk24k"
@@ -468,7 +468,7 @@ BOOL  PatternRose::GetPoint(int *nArray,char *zw,int X,int Y)
 			else
 			{
 				X += -15;
-				fp=fopen(HZK24t,"rb++");
+				fp=fopen(HZK24t,"rb+");
 				if(fp==NULL)
 					return FALSE;
 				num=155+zw[n];
@@ -504,7 +504,7 @@ BOOL  PatternRose::GetPoint(int *nArray,char *zw,int X,int Y)
 		{
 			BYTE *wm;
 			wm= (BYTE *)malloc(72);
-			 fp=fopen(HZK24c,"rb++");
+			 fp=fopen(HZK24c,"rb+");
 			 if(fp==NULL)
 			 {
 				 return FALSE;

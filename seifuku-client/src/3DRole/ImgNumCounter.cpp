@@ -35,8 +35,7 @@ void CImgNumCounter::End(void)
 {
 	m_dwBeginTime	= 0;
 	m_nCurrent		= 0;
-	int nAmount = m_setNumImg.size();
-	for(int i = 0; i < nAmount; i ++)
+	for(int i = 0; i < m_setNumImg.size(); i ++)
 	{
 		SAFE_DELETE(m_setNumImg[i].pImgString);
 	}

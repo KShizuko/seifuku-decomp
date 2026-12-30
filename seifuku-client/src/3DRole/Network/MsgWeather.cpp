@@ -1,7 +1,7 @@
 #include "AllMsg.h"
 #include "MsgWeather.h"
 #include "SkyLayer.h"
-#include "3DGameMap.h"
+#include "3dgamemap.h"
 
 const int MAX_WEATHER_INTENSITY	= 1023;
 const int MAX_WEATHER_DIR		= 360;

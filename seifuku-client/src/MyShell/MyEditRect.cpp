@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "MyShell.h"
+#include "myshell.h"
 #include "MyEditRect.h"
 
 #ifdef _DEBUG

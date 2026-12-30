@@ -1,6 +1,6 @@
-#include "FloorLayer.h"
+#include "floorlayer.h"
 #include "ani.h"
-#include "3DGameMap.h"
+#include "3dgamemap.h"
 
 CFloorLayer * CFloorLayer::CreateNew()
 {
@@ -69,7 +69,7 @@ BOOL CFloorObj::Create(const char* pszDataFile, const char* pszIndex,int nWorldX
 {
 	if (m_pAni)
 	{
-		m_pAni->Release();
+		try{ m_pAni->Release(); } catch(...){}
 		m_pAni = NULL;
 	}
 	m_pAni	=::AniCreate(pszDataFile, pszIndex, false);
@@ -86,7 +86,7 @@ void CFloorObj::Destroy(void)
 {
 	if (m_pAni)
 	{
-		m_pAni->Release();
+		try{ m_pAni->Release(); } catch(...){}
 		m_pAni = NULL;
 	}
 }

@@ -12,6 +12,12 @@ static struct CriticalSectionInit
 	CriticalSectionInit ()	{ InitializeCriticalSection ( &g_CriticalSection ); }
 	~CriticalSectionInit ()	{ DeleteCriticalSection ( &g_CriticalSection ); }
 } g_CriticalSectionInit;
+struct CTextureSectionLock
+{
+	CTextureSectionLock ( CRITICAL_SECTION *pcs ) : m_pcs ( pcs )	{ EnterCriticalSection ( m_pcs ); }
+	~CTextureSectionLock ()											{ LeaveCriticalSection ( m_pcs ); }
+	CRITICAL_SECTION	*m_pcs;
+};
 
 C3_CORE_DLL_API
 void Texture_Clear ( C3Texture *lpTex )
@@ -31,7 +37,7 @@ int Texture_Load ( C3Texture **lpTex,
 				   D3DCOLOR colorkey,
 				   DWORD dwFilter )
 {
-	EnterCriticalSection ( &g_CriticalSection );
+	CTextureSectionLock lock ( &g_CriticalSection );
 
 	if ( bDuplicate )
 	{
@@ -47,7 +53,6 @@ int Texture_Load ( C3Texture **lpTex,
 					g_lpTex[t]->nDupCount++;
 					*lpTex = g_lpTex[t];
 
-					LeaveCriticalSection ( &g_CriticalSection );
 					return t;
 				}
 				add++;
@@ -63,7 +68,6 @@ int Texture_Load ( C3Texture **lpTex,
 	{
 		if ( !DataFile_Load ( lpName, pBuf, dwSize ) )
 		{
-			LeaveCriticalSection ( &g_CriticalSection );
 			return -1;
 		}
 		if ( FAILED ( D3DXCreateTextureFromFileInMemoryEx ( g_D3DDevice,
@@ -83,7 +87,6 @@ int Texture_Load ( C3Texture **lpTex,
 															&( *lpTex )->lpTex ) ) )
 		{
 			DataFile_Free ( pBuf );
-			LeaveCriticalSection ( &g_CriticalSection );
 			return -1;
 		}
 		DataFile_Free ( pBuf );
@@ -103,7 +106,6 @@ int Texture_Load ( C3Texture **lpTex,
 			{
 				g_lpTex[t] = *lpTex;
 				g_lpTex[t]->nID = t;
-				LeaveCriticalSection ( &g_CriticalSection );
 				return t;
 			}
 		}
@@ -125,7 +127,6 @@ int Texture_Load ( C3Texture **lpTex,
 													NULL,
 													&( *lpTex )->lpTex ) ) )
 		{
-			LeaveCriticalSection ( &g_CriticalSection );
 			return -1;
 		}
 
@@ -145,12 +146,10 @@ int Texture_Load ( C3Texture **lpTex,
 			{
 				g_lpTex[t] = *lpTex;
 				g_lpTex[t]->nID = t;
-				LeaveCriticalSection ( &g_CriticalSection );
 				return t;
 			}
 		}
 	}
-	LeaveCriticalSection ( &g_CriticalSection );
 	return -1;
 }
 
@@ -159,7 +158,7 @@ void Texture_Unload ( C3Texture **lpTex )
 {
 	if ( --( *lpTex )->nDupCount <= 0 )
 	{
-		EnterCriticalSection ( &g_CriticalSection );
+		CTextureSectionLock lock ( &g_CriticalSection );
 
 		g_lpTex[( *lpTex )->nID] = 0;
 
@@ -168,8 +167,6 @@ void Texture_Unload ( C3Texture **lpTex )
 		SafeDelete ( *lpTex );
 
 		g_dwTexCount--;
-
-		LeaveCriticalSection ( &g_CriticalSection );
 	}
 }
 C3_CORE_DLL_API
@@ -179,12 +176,6 @@ BOOL Texture_Update ( C3Texture *lpSrcTex, C3Texture *lpDestTex )
 		return false;
 	return true;
 }
-struct CTextureSectionLock
-{
-	CTextureSectionLock ( CRITICAL_SECTION *pcs ) : m_pcs ( pcs )	{ EnterCriticalSection ( m_pcs ); }
-	~CTextureSectionLock ()											{ LeaveCriticalSection ( m_pcs ); }
-	CRITICAL_SECTION	*m_pcs;
-};
 C3_CORE_DLL_API
 BOOL Texture_Create ( C3Texture **lpTex,
 					  DWORD dwWidth,

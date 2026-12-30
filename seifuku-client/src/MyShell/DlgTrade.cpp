@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "MyShell.h"
 #include "DlgTrade.h"
-#include "GamePlayerSet.h"
+#include "gameplayerset.h"
 
 #include "Hero.h"
 #include "GameMsg.h"
@@ -89,7 +89,7 @@ LRESULT CDlgTrade::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 		{
 			m_bShow = true ;
 			m_nChange = 0 ;
-			char strLevel[16] ;
+			char strLevel[32] ;
 			sprintf ( strLevel, "%s%d", GameDataSetQuery()->GetStr ( 10442 ), g_objHero.GetPlayerTradeLevel () ) ;
 			m_TradeStaNpcName.SetWindowText( g_objHero.GetPlayerTradeName () ) ;
 			m_nNpcNameLen = strlen ( g_objHero.GetPlayerTradeName () ) ;

@@ -2,12 +2,12 @@
 #include "MyShell.h"
 #include "MyShellDlg.h"
 
-#include "BaseFunc.h"
-#include "3DGameMap.h"
-#include "Role.h"
-#include "GamePlayerSet.h"
-#include "Hero.h"
-#include "GameMsg.h"
+#include "basefunc.h"
+#include "3dgamemap.h"
+#include "role.h"
+#include "gameplayerset.h"
+#include "hero.h"
+#include "gamemsg.h"
 #include "GameDataSet.h"
 #include "GameDataSetProvisional.h"
 #include "NetMsg.h"
@@ -240,7 +240,7 @@ CMyShellDlg::CMyShellDlg(CWnd* pParent )
 	m_dwGameLoop	=0;
 	m_uCmd			=CMD_NORMAL;
 
-	m_hCursorH	= ::LoadCursor( NULL, IDC_HAND ) ;
+	m_hCursorH	= ::LoadCursor( NULL, IDC_HELP ) ;
 	m_Hbr = ::CreateSolidBrush ( 0 ) ;
 
 	m_bLogin = false ;
@@ -446,6 +446,8 @@ BOOL CMyShellDlg::OnInitDialog()
 		}
 	}
 
+	int nScreenWidthUnused = CMyBitmap::GetScreenWidth () ;
+	( void ) nScreenWidthUnused ;
 	if (TestDebuger("\\\\.\\SICE")
 			|| TestDebuger("\\\\.\\SIWDEBUG")
 			|| TestDebuger("\\\\.\\NTICE")
@@ -775,6 +777,8 @@ void CMyShellDlg::OnLButtonDown(UINT nFlags, CPoint point)
 	if (pTarget && (pTarget->GetRoleType() == _ROLE_MONSTER || pTarget->GetRoleType() == _ROLE_PLAYER || pTarget->GetRoleType() == _ROLE_HERO))
 	{
 		int nTargetX, nTargetY;
+		int nHeroXUnused, nHeroYUnused;
+		g_objHero.GetPos(nHeroXUnused, nHeroYUnused);
 		pTarget->GetPos(nTargetX, nTargetY);
 
 		switch(m_uCmd)
@@ -1678,19 +1682,19 @@ LRESULT CMyShellDlg::OnMyMessage ( WPARAM wParam, LPARAM lParam )
 		m_bExit = false ;
 		if ( !m_bLogin )
 		{
-			if ( m_DlgLogin.m_bShow && !m_DlgLogin.IsWindowVisible () )
+			if ( m_DlgLogin.m_bShow && !m_DlgLogin.IsWindowEnabled () )
 			{
 				m_DlgLogin.ShowWindow ( SW_SHOW ) ;
 				m_DlgLogin.EnableWindow ( TRUE ) ;
 				m_DlgLogin.SetFocus () ;
 				DXSetSoundVolume ( 75 ) ;
 			}
-		}
-		else if ( m_DlgRoleCreate.m_bShow )
-		{
-			m_DlgRoleCreate.ShowWindow ( SW_SHOW ) ;
-			m_DlgRoleCreate.EnableWindow ( TRUE ) ;
-			m_DlgRoleCreate.SetFocus () ;
+			else if ( m_DlgRoleCreate.m_bShow )
+			{
+				m_DlgRoleCreate.ShowWindow ( SW_SHOW ) ;
+				m_DlgRoleCreate.EnableWindow ( TRUE ) ;
+				m_DlgRoleCreate.SetFocus () ;
+			}
 		}
 		break ;
 	case ON_EXERCISE_TIME:
@@ -3606,7 +3610,6 @@ void CMyShellDlg::OnIconTrade( LPARAM lParam)
 	case DLG_MPCGOODS:
 		if ( m_PickUpDlgID == DLG_NPCBUY )
 		{
-			m_bPickUp = false ;
 			CMyShellDlg::OnIconBuy ( m_IconTypeID ) ;
 			m_DlgMain.m_DlgNpcBuy.m_NpcBuySaleGri.ReSumePickUp () ;
 			m_DlgMain.m_DlgNpcBuy.m_NpcBuySaleGri.SetPickUp ( false ) ;
@@ -3903,7 +3906,7 @@ LRESULT CMyShellDlg::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 		if ( wParam == ID_HELP )
 			return true ;
 	}
-	else if ( message == WM_HSCROLL )
+	else if ( message == WM_VSCROLL )
 	{
 		g_objGameMsg.SetShowLines ( m_SliLine.GetSliderValue () / 16 + 1 ) ;
 	}
@@ -3962,7 +3965,7 @@ LRESULT CMyShellDlg::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 		case CMD_TRADEPLAYERAPPLY:
 			if ( !m_DlgMain.m_DlgTrade.m_bShow )
 			{
-				char strName[32] ;
+				char strName[16] ;
 				strcpy ( strName, g_objHero.GetApplyTradeName () ) ;
 				m_DlgConfirm.SetConfirmDlg ( 0, strName, 0 ) ;
 			}
@@ -3993,14 +3996,14 @@ LRESULT CMyShellDlg::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 			break ;
 		case CMD_TEAMINVITE:
 			{
-				char strName[32] ;
+				char strName[16] ;
 				strcpy ( strName, g_objHero.GetTeamApplyerName () ) ;
 				m_DlgConfirm.SetConfirmDlg ( 2, strName, 0 ) ;
 			}
 			break ;
 		case CMD_TEAMAPPLY:
 			{
-				char strName[32] ;
+				char strName[16] ;
 				strcpy ( strName, g_objHero.GetTeamApplyerName () ) ;
 				m_DlgConfirm.SetConfirmDlg ( 1, strName, 0 ) ;
 			}
@@ -4034,7 +4037,7 @@ LRESULT CMyShellDlg::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 				pstrTemp = strchr ( strAppName, ']' ) ;
 				if ( pstrTemp != NULL )
 					strncpy ( pstrTemp, ")", 1 ) ;
-				char strRecord[8] ;
+				char strRecord[16] ;
 				itoa ( g_objHero.GetPkMode (), strRecord, 10 ) ;
 				WritePrivateProfileString ( strAppName, "PkModeRecord", strRecord, m_strOwnerIni ) ;
 			}
@@ -4124,7 +4127,7 @@ LRESULT CMyShellDlg::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 				CPlayer* pPlayer = g_objPlayerSet.GetPlayer ( g_objHero.GetLastSyndicateApplyID () ) ;
 				if ( pPlayer != NULL )
 				{
-					char strName[32] ;
+					char strName[16] ;
 					strcpy ( strName, pPlayer->GetName () ) ;
 					m_DlgConfirm.SetConfirmDlg ( 3, strName, 0 ) ;
 				}
@@ -4132,7 +4135,7 @@ LRESULT CMyShellDlg::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 			break ;
 		case CMD_SYNDICATE_INVITE:
 			{
-				char strName[32] ;
+				char strName[16] ;
 				strcpy ( strName, g_objPlayerSet.GetSyndicateName ( g_objHero.GetLastSyndicateID () ) ) ;
 				m_DlgConfirm.SetConfirmDlg ( 4, strName, 0 ) ;
 			}
@@ -4493,7 +4496,7 @@ void CMyShellDlg::RealExit( UINT uType )
 			sprintf ( m_strOwnerIni, "Log/%s/%s/Setup.ini", g_szServerName, strHash ) ;
 		}
 
-		char strRecord[16] ;
+		char strRecord[8] ;
 
 		itoa ( m_SliLine.GetSliderValue () / 14, strRecord, 10 ) ;
 		WritePrivateProfileString ( strAppName, "LineRecord", strRecord, m_strOwnerIni ) ;
@@ -4521,7 +4524,7 @@ void CMyShellDlg::RealExit( UINT uType )
 	}
 	if ( strcmp ( "中文", GameDataSetQuery()->GetVersionInfo () ) == 0 )
 	{
-		char szUrl[256] = "" ;
+		char szUrl[1024] = "" ;
 		if ( IniStrGet ( "ini/oem.ini", "ExitPopUp", "url", szUrl ) )
 			::ShellExecute ( m_hWnd, NULL, szUrl, NULL, NULL, SW_SHOW ) ;
 		else

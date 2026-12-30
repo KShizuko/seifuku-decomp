@@ -46,6 +46,7 @@ struct TqVertex
 	BYTE		byFrame;
 	BYTE		byFlag;
 	TqVertex()	{ byMaterial = 0xFF; }
+	~TqVertex()	{}
 };
 
 class CTqTerrain

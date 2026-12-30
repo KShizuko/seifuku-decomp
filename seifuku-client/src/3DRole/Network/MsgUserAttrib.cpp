@@ -1,5 +1,5 @@
 #include "AllMsg.h"
-#include "Hero.h"
+#include "hero.h"
 #include "GamePlayerSet.h"
 #include "3DGameMap.h"
 
@@ -31,8 +31,7 @@ void CMsgUserAttrib::Process(void *pInfo)
 	if (!pPlayer)
 	{
 		{
-			int nAmount = (int)m_pInfo->dwAttributeNum;
-			for(int i = 0; i < nAmount; i ++)
+			for(int i = 0; i < (int)m_pInfo->dwAttributeNum; i ++)
 			{
 				switch(m_pInfo->aUserAttrib[i].ucAttributeType)
 				{
@@ -54,9 +53,8 @@ void CMsgUserAttrib::Process(void *pInfo)
 		}
 	}
 
-	int nAmount = (int)m_pInfo->dwAttributeNum;
 	int i;
-	for(i = 0; i < nAmount; i ++)
+	for(i = 0; i < (int)m_pInfo->dwAttributeNum; i ++)
 	{
 		switch(m_pInfo->aUserAttrib[i].ucAttributeType)
 		{

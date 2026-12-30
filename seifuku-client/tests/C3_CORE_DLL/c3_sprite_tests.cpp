@@ -157,6 +157,28 @@ public:
         Sprite_Rotate(0, 90);
     }
 
+    TEST_METHOD(RotateUsesTheBinarysDegreeFactor)
+    {
+        const DWORD bits[2] = { 0x3C8EFA35, 0x3C8EFA34 };
+        float y[2];
+        for (int i = 0; i < 2; i++)
+        {
+            float f; memcpy(&f, &bits[i], 4);
+            D3DXMATRIX m; D3DXMatrixRotationZ(&m, 300.0f * f);
+            D3DXVECTOR2 v(1000000.0f, 0.0f); D3DXVec2TransformCoord(&v, &v, &m);
+            y[i] = v.y;
+        }
+        Assert::AreNotEqual(y[0], y[1]);
+        C3Sprite s;
+        Sprite_Clear(&s);
+        s.vertex[0].x = -1000000; s.vertex[0].y = 0;
+        s.vertex[1].x = -1000000; s.vertex[1].y = 0;
+        s.vertex[2].x = 1000000;  s.vertex[2].y = 0;
+        s.vertex[3].x = 1000000;  s.vertex[3].y = 0;
+        Sprite_Rotate(&s, 300);
+        Assert::AreEqual(y[0], s.vertex[2].y);
+    }
+
     TEST_METHOD(LoadSetCoorDrawLockUnload)
     {
         DllDevice dd;

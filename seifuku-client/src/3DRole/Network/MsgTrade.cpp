@@ -1,4 +1,4 @@
-#include "AllMsg.h"
+#include "allmsg.h"
 #include "Hero.h"
 
 CMsgTrade::CMsgTrade()

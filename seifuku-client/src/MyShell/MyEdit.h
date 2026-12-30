@@ -71,6 +71,7 @@ private:
 		afx_msg void OnEnable(BOOL bEnable);
 		afx_msg void OnKillFocus(CWnd* pNewWnd);
 		afx_msg void OnSetFocus(CWnd* pOldWnd);
+		afx_msg HBRUSH OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor);
 
 		DECLARE_MESSAGE_MAP()
 		friend struct MyEditProbe;

@@ -56,6 +56,7 @@ public:
 	virtual LRESULT WindowProc(UINT message, WPARAM wParam, LPARAM lParam);
 
 public:
+	void Exit();
 	void SetScreenMode(BYTE btMode);
 	void ResetInterface();
 	afx_msg HBRUSH OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor);

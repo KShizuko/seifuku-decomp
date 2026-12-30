@@ -1,5 +1,5 @@
 #pragma warning(disable:4786)
-#include "../NDSound/NDsound.h"
+#include "../NDSound/ndsound.h"
 
 #include "MapSound.h"
 #include "Nd_Bitmap.h"

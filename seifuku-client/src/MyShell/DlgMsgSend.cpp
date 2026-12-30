@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "MyShell.h"
+#include "myshell.h"
 #include "DlgMsgSend.h"
 
 #include "Hero.h"
@@ -38,7 +38,7 @@ BEGIN_MESSAGE_MAP(CDlgMsgSend, CDialog)
 	ON_WM_CTLCOLOR()
 	ON_WM_MOVE()
 	ON_BN_CLICKED(IDC_BTN_HELP, OnBtnHelp)
-	ON_BN_CLICKED(IDC_MSGSEND_BTN_CLOSES, OnMsgsendCloseb)
+	ON_BN_CLICKED(IDC_MSGSEND_BTN_CLOSES, OnMsgsendBtnCloses)
 	ON_BN_CLICKED(IDC_MSGSEND_CLOSEB, OnMsgsendCloseb)
 	ON_BN_CLICKED(IDC_MSGSEND_ALLMSG, OnMsgsendAllmsg)
 	ON_BN_CLICKED(IDC_MSGSEND_SEND, OnMsgsendSend)
@@ -84,7 +84,9 @@ LRESULT CDlgMsgSend::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 HBRUSH CDlgMsgSend::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor)
 {
 	pDC->SetBkMode ( TRANSPARENT ) ;
-	return m_HbrBlack ;
+	if ( nCtlColor = CTLCOLOR_EDIT )
+		return m_HbrBlack ;
+	return m_Hbr ;
 }
 
 BOOL CDlgMsgSend::OnInitDialog()
@@ -151,6 +153,11 @@ void CDlgMsgSend::Show()
 void CDlgMsgSend::OnBtnHelp()
 {
 	CDlgMsgSend::GetParent ()->PostMessage ( WM_MY_MESSAGE, ON_HELPDLG_SHOW, DLG_MSGSEND ) ;
+}
+
+void CDlgMsgSend::OnMsgsendBtnCloses()
+{
+	CDlgMsgSend::ShowWindow ( SW_HIDE ) ;
 }
 
 void CDlgMsgSend::OnMsgsendCloseb()

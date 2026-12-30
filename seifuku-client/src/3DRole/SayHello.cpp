@@ -1,4 +1,4 @@
-#include "SayHello.h"
+#include "sayhello.h"
 #include "Gamedataset.h"
 #include "nd_bitmap.h"
 #include <list>

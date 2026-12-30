@@ -10,7 +10,7 @@
 
 
 #include "stdafx.h"
-#include "BaseFunc.h"
+#include "basefunc.H"
 #include <time.h>
 #include <mmsystem.h>
 #include <direct.h>

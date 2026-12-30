@@ -13,8 +13,8 @@
 #include <dmusici.h>
 #include <dsound.h>
 #include <dxerr8.h>
-#include "dmutil.h"
-#include "dsutil.h"
+#include "DMUtil.h"
+#include "DsUtil.h"
 
 VOID DXUtil_ConvertAnsiStringToWide( WCHAR* wstrDestination, const CHAR* strSource, 
                                      int cchDestChar=-1 )

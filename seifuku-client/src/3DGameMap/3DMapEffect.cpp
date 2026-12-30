@@ -1,11 +1,11 @@
 #include "3DMapEffect.h"
 #include "InteractiveLayer.h"
-#include "3DGameMap.h"
+#include "3Dgamemap.h"
 
 BOOL C3DMapEffect::s_bStroke = false;
 C3DMapEffect::C3DMapEffect()
+	: m_objEffect(NULL)
 {
-	m_objEffect = NULL;
 	m_bDie = false;
 	m_nOffsetY = 0;
 	strcpy(m_szIndex, "");

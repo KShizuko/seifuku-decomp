@@ -20,7 +20,7 @@ static_assert(offsetof(MsgFuseProbe::Info, idUser) == 0x4, "");
 static_assert(offsetof(MsgFuseProbe::Info, usAction) == 0x8, "");
 static_assert(offsetof(MsgFuseProbe::Info, usAmount) == 0xA, "");
 static_assert(offsetof(MsgFuseProbe::Info, dwData) == 0xC, "");
-static_assert(std::is_same<decltype(static_cast<BOOL (CMsgFuse::*)(OBJID, USHORT, DWORD)>(&CMsgFuse::Create)), BOOL (CMsgFuse::*)(OBJID, USHORT, DWORD)>::value, "");
+static_assert(std::is_same<decltype(static_cast<void (CMsgFuse::*)(OBJID, USHORT, DWORD)>(&CMsgFuse::Create)), void (CMsgFuse::*)(OBJID, USHORT, DWORD)>::value, "");
 static_assert(std::is_same<decltype(&CMsgFuse::Append), void (CMsgFuse::*)(DWORD)>::value, "");
 static_assert(std::is_same<decltype(static_cast<BOOL (CMsgFuse::*)(char*, DWORD)>(&CMsgFuse::Create)), BOOL (CMsgFuse::*)(char*, DWORD)>::value, "");
 

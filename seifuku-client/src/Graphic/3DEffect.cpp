@@ -482,7 +482,7 @@ void C3DEffectX::SetColor(DWORD dwColor)
 	for(DWORD i = 0; i < m_dwPhys; i++)
 	{
 		if(m_Phy[i])
-			Phy_SetColor(m_Phy[i], (dwColor >> 24) / 255.0f, ((dwColor >> 16) & 0xff) / 255.0f, ((dwColor >> 8) & 0xff) / 255.0f, (dwColor & 0xff) / 255.0f);
+			Phy_SetColor(m_Phy[i], (float)(dwColor >> 24) * (1.0f / 255), (float)((dwColor >> 16) & 0xff) * (1.0f / 255), (float)((dwColor >> 8) & 0xff) * (1.0f / 255), (float)(dwColor & 0xff) * (1.0f / 255));
 	}
 }
 

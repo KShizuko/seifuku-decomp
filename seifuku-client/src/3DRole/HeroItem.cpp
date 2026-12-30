@@ -1,7 +1,7 @@
-#include "BaseFunc.h"
-#include "Hero.h"
-#include "GameMsg.h"
-#include "AllMsg.h"
+#include "basefunc.H"
+#include "hero.H"
+#include "gamemsg.H"
+#include "allmsg.H"
 #include "GamePlayerSet.h"
 #include "Shop.h"
 #include "3DGameMap.h"
@@ -42,8 +42,7 @@ BOOL CHero::AddItem(CItem* pItem)
 	{
 		OBJID idTarget = ID_NONE;
 		int nMinAmount = 999999999;
-		int nAmount = m_dequeItem.size();
-		for(int i = 0; i < nAmount; i ++)
+		for(int i = 0; i < this->GetItemAmount(); i ++)
 		{
 			CItem* pOldItem = this->GetItemByIndex(i);
 			if(pOldItem && pOldItem->GetTypeID() == pItem->GetTypeID()
@@ -195,7 +194,7 @@ void CHero::PickUpItem(OBJID id, int x, int y)
 
 void CHero::BuyItem(OBJID idType)
 {
-	if (g_objHero.GetItemAmount() >= _MAX_HEROITEM)
+	if (this->GetItemAmount() >= _MAX_HEROITEM)
 	{
 		OBJID idPackageFull = 100045 ;
 		g_objGameMsg.AddMsg(GameDataSetQuery()->GetStr(idPackageFull), _TXTATR_SHOP);
@@ -352,7 +351,7 @@ void CHero::UseItem(OBJID id)
 			m_objEffect->Add((char*)pMedia->strEffect.c_str());
 		if (pMedia->strSound.length() > 0)
 		{
-			int nWorldX = 0, nWorldY = 0;
+			int nWorldX, nWorldY;
 			this->GetWorldPos(nWorldX, nWorldY);
 			::DXPlaySound((char*)pMedia->strSound.c_str(), nWorldX, nWorldY, 2000, 0, 100);
 		}
@@ -406,15 +405,15 @@ BOOL CHero::TryItem(CItem* pItem)
 			return false;
 	}
 	int nReqProfession = pItem->GetProfessionRequired ();
-	int nProfession = this->GetProfession();
 	if ( nReqProfession != 0 )
 	{
-		int nRequireProfSort	= nReqProfession/10;
+		int nRequireProfSort	= (nReqProfession%1000)/10;
 		int nRequireProfLevel	= nReqProfession%10;
+		int nProfession = this->GetProfession();
 
 		if (nRequireProfSort == 19)
 		{
-			if ((DWORD)(nProfession%1000)/10 < 10)
+			if (g_objHero.GetProfessionSort() < 10)
 				return false;
 		}
 		else if (nRequireProfSort != (nProfession%1000)/10)
@@ -780,7 +779,7 @@ void CHero::ImproveItem(OBJID idItem, OBJID idTreasure)
 void CHero::UpLevelItem(OBJID idItem, OBJID idTreasure)
 {
 	CItem* pTreasure = this->GetItem(idTreasure);
-	if (!pTreasure || !(pTreasure->IsShootingStar() || pTreasure->GetTypeID() == CItem::TREASURE_SHOOTINGSTAR + 1))
+	if (!pTreasure || !pTreasure->IsShootingStar())
 		return;
 
 	CItem* pItem = this->GetItem(idItem);

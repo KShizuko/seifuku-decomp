@@ -3,7 +3,7 @@
 #include "GamePlayerSet.h"
 #include "GameMsg.h"
 #include "GameDataSet.h"
-#include "3DGameMap.h"
+#include "3dGameMap.h"
 #include "AllMsg.h"
 #include "3DRoleData.h"
 #include "NDsound.h"

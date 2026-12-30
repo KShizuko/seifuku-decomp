@@ -398,7 +398,7 @@ void CDlgTask::SetLineIndex(BYTE btType)
 			m_TaskBtnAnswer.Init ( rect.left, rect.top, "Button230" ) ;
 			if ( m_nAnswerIndex % 2 == 0 )
 				m_nDlgHeight += 44 ;
-			else if ( m_nAnswerIndex == m_nAnswerAmount )
+			else if ( m_nAnswerIndex % 2 == 1 && m_nAnswerIndex == m_nAnswerAmount )
 				m_nDlgHeight += 44 ;
 		}
 		break ;

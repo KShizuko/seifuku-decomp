@@ -29,7 +29,7 @@ public:
 	virtual int		IsbTransparentFormat();
 	virtual BOOL	IsTransparent(CMyPos posPoint);
 	virtual void	ShowBlend ( int x, int y, RECT *lpSrc, DWORD dwWidth, DWORD dwHeight, int alpha, int nRotateAngle, DWORD dwSrcBlend, DWORD dwDestBlend );
-	virtual BOOL	LockRect ( RECT rect );
+	virtual bool	LockRect ( RECT rect );
 	virtual void	SetPixel ( int x, int y, DWORD dwColor );
 	virtual void	Unlock ( void );
 

@@ -37,8 +37,10 @@ enum
 	_GAME3DEFFECT_STATE_ENDED	= 4,
 };
 
-typedef struct
+struct Game3DEffectExInfo
 {
+	Game3DEffectExInfo ()	{ pIDInfo = NULL; nInfoAmount = 0; dwPauseTime = 0; bAutoDelete = true; nId = -1; }
+	~Game3DEffectExInfo ()	{ delete[] pIDInfo; }
 	Game3DEffectIdInfo* pIDInfo;
 	int		nInfoAmount;
 	char	szIndex[64];
@@ -66,7 +68,7 @@ typedef struct
 	int		nId;
 	DWORD	dwStepCount;
 
-}Game3DEffectExInfo;
+};
 
 #include <deque>
 using namespace std;
@@ -99,7 +101,7 @@ public:
 	virtual void	Rotate		( float x, float y, float z, int nIndex = -1, bool bById = true ) = 0;
 	virtual void	Scale		( float x, float y, float z, int nIndex = -1, bool bById = true ) = 0;
 	virtual void	SetPos		( float x, float y, float z, int nIndex = -1, bool bById = true ) = 0;
-	virtual void	SetDir		( int nAngle, int nId = -1 ) = 0;
+	virtual void	SetDir		( int nId, int nAngle ) = 0;
 	virtual void	BindMatrix	( D3DXMATRIXA16* pMatrix, int nId = -1 ) = 0;
 	virtual void	Reset		( void ) = 0;
 	virtual void	SetOffset3	( int nX, int nY, int nZ, int nId = -1 ) = 0;
@@ -145,7 +147,7 @@ public:
 	virtual void	Rotate		( float x, float y, float z, int nIndex = -1, bool bById = true );
 	virtual void	Scale		( float x, float y, float z, int nIndex = -1, bool bById = true );
 	virtual void	SetPos		( float x, float y, float z, int nIndex = -1, bool bById = true );
-	virtual void	SetDir		( int nAngle, int nId = -1 );
+	virtual void	SetDir		( int nId, int nAngle );
 	virtual void	BindMatrix	( D3DXMATRIXA16* pMatrix, int nId = -1 );
 	virtual void	Reset		( void );
 	virtual void	SetOffset3	( int nX, int nY, int nZ, int nId = -1 );

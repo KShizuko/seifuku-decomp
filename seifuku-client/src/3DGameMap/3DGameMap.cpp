@@ -1,7 +1,7 @@
 #pragma warning(disable:4786)
 #include "3DGameMap.h"
 #include "TerrainLayer.h"
-#include "InteractiveLayer.h"
+#include "Interactivelayer.h"
 #include "SurfaceLayer.h"
 #include "SceneLayer.h"
 #include "FloorLayer.h"
@@ -11,14 +11,14 @@
 #include "2DMapPuzzleObj.h"
 #include "GameDataSet.h"
 #include "InfoViewManager.h"
-#include "GameMsg.h"
+#include "Gamemsg.h"
 #include "3DMagicMapItem.h"
 #include "3DRoleData.h"
 
 CGameMap g_objGameMap;
 CGameMap::CGameMap()
+	: m_objRegionEffect(NULL)
 {
-	m_objRegionEffect = NULL;
 	m_setMapLayer.clear();
 	CTerrainLayer* pTerrainLayer =  CTerrainLayer::CreateNew();
 	this->AddLayer(pTerrainLayer);
@@ -73,7 +73,6 @@ CGameMap::~CGameMap()
 	if(m_objRegionEffect)
 	{
 		m_objRegionEffect->Release();
-		m_objRegionEffect = NULL;
 	}
 }
 void CGameMap::Reset()

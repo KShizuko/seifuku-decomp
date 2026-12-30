@@ -1,5 +1,5 @@
 #pragma warning(disable:4786)
-#include "2DMapCoverObj.h"
+#include "2DMapCOverObj.h"
 #include "3DGameMap.h"
 #include "GameDataSet.h"
 BOOL C2DMapCoverObj::s_bStroke = false;

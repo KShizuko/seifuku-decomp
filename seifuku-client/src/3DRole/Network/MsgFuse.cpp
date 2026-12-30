@@ -21,7 +21,7 @@ BOOL CMsgFuse::Create(char* pMsgBuf, DWORD dwSize)
 	return true;
 }
 
-BOOL CMsgFuse::Create(OBJID idUser, USHORT usAction, DWORD dwData)
+void CMsgFuse::Create(OBJID idUser, USHORT usAction, DWORD dwData)
 {
 	this->Init();
 
@@ -31,7 +31,6 @@ BOOL CMsgFuse::Create(OBJID idUser, USHORT usAction, DWORD dwData)
 	m_pInfo->dwData[0]	=dwData;
 	m_unMsgType	=_MSG_TYPE1028;
 	m_unMsgSize	=sizeof(MSG_Info);
-	return true;
 }
 
 void CMsgFuse::Append(DWORD dwData)

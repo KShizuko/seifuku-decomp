@@ -4,22 +4,22 @@ Targeting patch 4351.
 
 ## Layout
 
-- `src\3DBaseCode` - shared base code: the ini reader, the heap, the encrypted files; the exe's helpers
 - `src\3DGameMap` - the map: terrain, layers, map objects, path finding
-- `src\3DRole` - the roles, the hero, items, magic, effects
+- `src\3DRole` - the roles, the hero, items, magic, effects; Network: the messages
+- `src\BaseCode` - shared base code: the ini reader, the heap, the encrypted files; the exe's helpers
 - `src\C3_CORE_DLL` - C3_CORE_DLL.dll: the 3D engine on Direct3D 9
 - `src\DataThread` - DataThread.dll: the loading thread
 - `src\FreeType` - the FreeType 2.1.10 library C3_CORE_DLL links statically (the release itself is vendor\freetype-2.1.10)
 - `src\GameData` - GameData.dll
 - `src\GameInput` - GameInput.dll: DirectInput
-- `src\Graphic` - graphic.dll
+- `src\graphic` - graphic.dll
 - `src\GraphicData` - GraphicData.dll
-- `src\MyShell` - the application, its dialogs and controls, the resources; client.vcxproj (Conquer.exe) and clientlib.vcxproj
+- `src\MyShell` - the application, its dialogs and controls, the resources; MyShell.vcxproj (Conquer.exe) and ClientLib.vcxproj
 - `src\NDSound` - NDsound.dll: sound
 - `src\Role3D` - Role3D.dll
 - `src\RoleView` - RoleView.dll
 - `src\TqPackage` - TqPackage.dll: the .wdf packages
-- `tests\<module>` - a CppUnitTest project per module (`client_tests` is `tests\MyShell`)
+- `tests\<module>` - a CppUnitTest project per module (`<module>_tests`)
 - `vendor\freetype-2.1.10` - FreeType 2.1.10 as released (the files the build uses), its licence in `docs\`
 - `props\seifuku.props` - the settings every project shares
 - `seifuku.sln` - the solution
@@ -56,7 +56,7 @@ works as well; pick `Win32`.
 
 From `bin\Release` (or `bin\Debug`):
 
-    vstest.console.exe client_tests.dll c3core_tests.dll graphic_tests.dll /Platform:x86
+    vstest.console.exe MyShell_tests.dll C3_CORE_DLL_tests.dll graphic_tests.dll /Platform:x86
 
 (any of the `*_tests.dll`; `vstest.console.exe` is under `Common7\IDE\CommonExtensions\Microsoft\TestWindow` in the Visual Studio
 folder). Some tests write fixture files next to their sources, under `tests\<module>\fixtures`.

@@ -70,8 +70,7 @@ void C3DRoleEx::DeleteNode(RolePartNode* pNode)
 {
 	if (!pNode)
 		return;
-	SAFE_DELETE(pNode->pPart);
-	delete pNode;
+	SAFE_DELETE(pNode);
 }
 
 void C3DRoleEx::CollectTrackers(RolePartNode* pNode, std::deque<C3MotionTracker>& setTracker)
@@ -99,26 +98,26 @@ BOOL C3DRoleEx::AddPart(const char* pszKind, const char* pszBone, const char* ps
 	BOOL bInfo = pPart->Create(pszKind, id, pMatrix);
 	if (!bInfo && id != 0)
 	{
-		delete pPart;
+		SAFE_DELETE(pPart);
 		return false;
 	}
 	RolePartNode* pNode = new RolePartNode;
 	IF_NOT (pNode)
 	{
-		delete pPart;
+		SAFE_DELETE(pPart);
 		return false;
 	}
 	pNode->pPart = pPart;
 	pPart->SetLodLevel(m_nLodLevel);
-	if (!pszParentKind || _stricmp("none", pszParentKind) == 0 || !pszBone || _stricmp("none", pszBone) == 0)
+	if (!pszBone || _stricmp("none", pszBone) == 0 || !pszParentKind || _stricmp("none", pszParentKind) == 0)
 	{
-		pNode->strParent = s_szNoAttachment;
 		pNode->strBone = s_szNoAttachment;
+		pNode->strParent = s_szNoAttachment;
 	}
 	else
 	{
-		pNode->strParent = pszParentKind;
 		pNode->strBone = pszBone;
+		pNode->strParent = pszParentKind;
 	}
 	m_mapNode[pszKind] = pNode;
 	return true;
@@ -215,36 +214,36 @@ void C3DRoleEx::SetAttachment(const char* pszKind, const char* pszBone, const ch
 	RolePartNode* pNode = this->GetNode(pszKind);
 	if (!pNode)
 		return;
-	if (!pszParentKind || _stricmp("none", pszParentKind) == 0 || !pszBone || _stricmp("none", pszBone) == 0)
+	if (!pszBone || _stricmp("none", pszBone) == 0 || !pszParentKind || _stricmp("none", pszParentKind) == 0)
 	{
-		pNode->strParent = s_szNoAttachment;
 		pNode->strBone = s_szNoAttachment;
+		pNode->strParent = s_szNoAttachment;
 	}
 	else
 	{
-		pNode->strParent = pszParentKind;
 		pNode->strBone = pszBone;
+		pNode->strParent = pszParentKind;
 	}
 }
 
 void C3DRoleEx::Move(float x, float y, float z, const char* pszKind)
 {
 	for (MAP_ROLEPARTNODE::iterator it = m_mapNode.begin(); it != m_mapNode.end(); ++it)
-		if (it->second->pPart && (!pszKind || it->first == pszKind))
+		if (it->second && it->second->pPart && (!pszKind || it->first == pszKind))
 			it->second->pPart->Move(x, y, z);
 }
 
 void C3DRoleEx::Rotate(float x, float y, float z, const char* pszKind)
 {
 	for (MAP_ROLEPARTNODE::iterator it = m_mapNode.begin(); it != m_mapNode.end(); ++it)
-		if (it->second->pPart && (!pszKind || it->first == pszKind))
+		if (it->second && it->second->pPart && (!pszKind || it->first == pszKind))
 			it->second->pPart->Rotate(x, y, z);
 }
 
 void C3DRoleEx::Scale(float x, float y, float z, const char* pszKind)
 {
 	for (MAP_ROLEPARTNODE::iterator it = m_mapNode.begin(); it != m_mapNode.end(); ++it)
-		if (it->second->pPart && (!pszKind || it->first == pszKind))
+		if (it->second && it->second->pPart && (!pszKind || it->first == pszKind))
 			it->second->pPart->Scale(x, y, z);
 }
 
@@ -260,7 +259,7 @@ BOOL C3DRoleEx::HitTest(int nScrX, int nScrY, int nMapX, int nMapY, const char* 
 		return pNode->pPart->HitTest(&vFrom, &vDir);
 	}
 	for (MAP_ROLEPARTNODE::iterator it = m_mapNode.begin(); it != m_mapNode.end(); ++it)
-		if (it->second->pPart && it->second->pPart->HitTest(&vFrom, &vDir))
+		if (it->second && it->second->pPart && it->second->pPart->HitTest(&vFrom, &vDir))
 			return true;
 	return false;
 }
@@ -373,35 +372,35 @@ void C3DRoleEx::SetLightOffset(int type, float x, float y, float z, float a, flo
 void C3DRoleEx::SetTexture(I3DTexture* pTexture, I3DTexture* pMixTexture, const char* pszKind)
 {
 	for (MAP_ROLEPARTNODE::iterator it = m_mapNode.begin(); it != m_mapNode.end(); ++it)
-		if (it->second->pPart && (!pszKind || it->first == pszKind))
+		if (it->second && it->second->pPart && (!pszKind || it->first == pszKind))
 			it->second->pPart->SetTexture(pTexture, pMixTexture);
 }
 
 void C3DRoleEx::SetDrawType(int nType, const char* pszKind)
 {
 	for (MAP_ROLEPARTNODE::iterator it = m_mapNode.begin(); it != m_mapNode.end(); ++it)
-		if (it->second->pPart && (!pszKind || it->first == pszKind))
+		if (it->second && it->second->pPart && (!pszKind || it->first == pszKind))
 			it->second->pPart->SetDrawType(nType);
 }
 
 void C3DRoleEx::SetARGB(float alpha, float red, float green, float blue)
 {
 	for (MAP_ROLEPARTNODE::iterator it = m_mapNode.begin(); it != m_mapNode.end(); ++it)
-		if (it->second->pPart)
+		if (it->second && it->second->pPart)
 			it->second->pPart->SetARGB(alpha, red, green, blue);
 }
 
 void C3DRoleEx::SetFrame(DWORD dwFrame)
 {
 	for (MAP_ROLEPARTNODE::iterator it = m_mapNode.begin(); it != m_mapNode.end(); ++it)
-		if (it->second->pPart)
+		if (it->second && it->second->pPart)
 			it->second->pPart->SetFrame(dwFrame);
 }
 
 void C3DRoleEx::SetBlendFrame(DWORD dwFrame)
 {
 	for (MAP_ROLEPARTNODE::iterator it = m_mapNode.begin(); it != m_mapNode.end(); ++it)
-		if (it->second->pPart)
+		if (it->second && it->second->pPart)
 			it->second->pPart->SetBlendFrame(dwFrame);
 }
 
@@ -409,15 +408,22 @@ void C3DRoleEx::AddEffect(const char* pszIndex, const char* pszKind, BOOL bForce
 {
 	if (!pszIndex)
 		return;
-	for (MAP_ROLEPARTNODE::iterator it = m_mapNode.begin(); it != m_mapNode.end(); ++it)
-		if (it->second->pPart && (!pszKind || it->first == pszKind))
-			it->second->pPart->AddEffect(pszIndex, bForce);
+	if (!pszKind)
+	{
+		for (MAP_ROLEPARTNODE::iterator it = m_mapNode.begin(); it != m_mapNode.end(); ++it)
+			if (it->second && it->second->pPart)
+				it->second->pPart->AddEffect(pszIndex, bForce);
+		return;
+	}
+	MAP_ROLEPARTNODE::iterator it = m_mapNode.find(pszKind);
+	if (it != m_mapNode.end() && it->second && it->second->pPart)
+		it->second->pPart->AddEffect(pszIndex, bForce);
 }
 
 void C3DRoleEx::Clear3DEffect(const char* pszIndex, const char* pszKind)
 {
 	for (MAP_ROLEPARTNODE::iterator it = m_mapNode.begin(); it != m_mapNode.end(); ++it)
-		if (it->second->pPart && (!pszKind || it->first == pszKind))
+		if (it->second && it->second->pPart && (!pszKind || it->first == pszKind))
 			it->second->pPart->Clear3DEffect(pszIndex);
 }
 
@@ -430,8 +436,8 @@ BOOL C3DRoleEx::TestEffect(const char* pszIndex, const char* pszKind)
 				return true;
 		return false;
 	}
-	RolePartNode* pNode = this->GetNode(pszKind);
-	if (!pNode || !pNode->pPart)
+	MAP_ROLEPARTNODE::iterator it = m_mapNode.find(pszKind);
+	if (it == m_mapNode.end() || !it->second || !it->second->pPart)
 		return false;
-	return pNode->pPart->TestEffect(pszIndex);
+	return it->second->pPart->TestEffect(pszIndex);
 }

@@ -289,7 +289,7 @@ BOOL CDlgLogin::OnInitDialog()
 		CDlgLogin::SetServerDesc () ;
 	}
 
-	m_ServerAdv.Init ( _SCR_WIDTH > 800 ) ;
+	m_ServerAdv.Init ( CMyBitmap::GetScreenWidth() > 800 ) ;
 	CDlgLogin::SetServerAdv () ;
 
 	m_bLoad = true ;
@@ -537,7 +537,7 @@ LRESULT CDlgLogin::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 		DeleteObject ( m_HbrEdit ) ;
 		break ;
 	case WM_MOUSEMOVE:
-		::MouseSet ( ( short ) LOWORD ( lParam ), ( short ) HIWORD ( lParam ), 0 ) ;
+		::MouseSet ( LOWORD ( lParam ), ( int ) lParam / 65536, 0 ) ;
 		break ;
 	case WM_LBUTTONDOWN:
 		{
@@ -550,13 +550,13 @@ LRESULT CDlgLogin::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 					int nPosY = pInfo->nPosY ;
 					int nWidth = strlen ( pInfo->szText ) * pInfo->nFontSize / 2 ;
 					int nHeight = pInfo->nFontSize ;
-					int nMouseX = ( short ) LOWORD ( lParam ) ;
-					int nMouseY = ( short ) HIWORD ( lParam ) ;
+					int nMouseX = LOWORD ( lParam ) ;
+					int nMouseY = ( int ) lParam / 65536 ;
 					if ( nMouseX >= nPosX && nMouseX < nPosX + nWidth && nMouseY >= nPosY && nMouseY <= nPosY + nHeight )
 						::ShellExecute ( m_hWnd, NULL, pInfo->szUrl, NULL, NULL, SW_SHOW ) ;
 				}
 			}
-			::MouseSet ( ( short ) LOWORD ( lParam ), ( short ) HIWORD ( lParam ), 1 ) ;
+			::MouseSet ( LOWORD ( lParam ), ( int ) lParam / 65536, 1 ) ;
 		}
 		break ;
 	case WM_COMMAND:
@@ -578,7 +578,7 @@ LRESULT CDlgLogin::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 
 void CDlgLogin::OnLoginBtnOk()
 {
-	char strText[16] ;
+	char strText[64] ;
 	itoa ( m_nCurGroup, strText, 10 ) ;
 	WritePrivateProfileString ( "Group", "GroupRecord", strText, g_strSetupIni ) ;
 	itoa ( m_nCurrentFocus, strText, 10 ) ;

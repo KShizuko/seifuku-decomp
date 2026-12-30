@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "cloud.h"
-#include "3DGameMap.h"
+#include "3dgamemap.h"
 #include "gamedataset.h"
  
 BOOL CCloud::Create(int nCloud0,int nCloud1,int nCloud2,int nCloud3)

@@ -13,7 +13,7 @@
 
 typedef struct
 {
-	BOOL	bDirEnable;
+	bool	bDirEnable;
 	int		nShowTime;
 	char	szEffect[32];
 }ActionMapEffectInfo;

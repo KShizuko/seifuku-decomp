@@ -1,5 +1,5 @@
 #pragma warning(disable:4786)
-#include "Layer.h"
+#include "layer.h"
 
 HANDLE	CLayer::s_hHeap	=NULL;
 UINT	CLayer::s_uNumAllocsInHeap	=0;

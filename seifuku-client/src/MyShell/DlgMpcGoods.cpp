@@ -221,8 +221,7 @@ void CDlgMpcGoods::SetGridContain()
 {
 	m_MpcGoodsGri.RemoveIcon ( 0, 0, true ) ;
 
-	int nAmount = g_objHero.GetItemAmount();
-	for ( int i = 0; i < nAmount; i++ )
+	for ( int i = 0; i < g_objHero.GetItemAmount(); i++ )
 	{
 		CItem* pItem = g_objHero.GetItemByIndex ( i ) ;
 		if ( pItem != NULL )

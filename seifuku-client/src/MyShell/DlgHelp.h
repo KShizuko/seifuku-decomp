@@ -5,7 +5,7 @@
 #pragma once
 #endif
 
-#include "WebBrowser.h"
+#include "Webbrowser.h"
 
 class CDlgHelp : public CDialog
 {

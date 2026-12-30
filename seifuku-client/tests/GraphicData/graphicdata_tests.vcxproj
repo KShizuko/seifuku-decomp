@@ -12,7 +12,7 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{A1B2C3D4-000D-4000-8000-00000000000D}</ProjectGuid>
-    <RootNamespace>graphicdata_tests</RootNamespace>
+    <RootNamespace>GraphicData_tests</RootNamespace>
     <Keyword>Win32Proj</Keyword>
     <ProjectSubType>NativeUnitTestProject</ProjectSubType>
   </PropertyGroup>
@@ -28,12 +28,12 @@
   <Import Project="..\..\props\seifuku.props" />
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\include;$(SeifukuRoot)src\GraphicData;$(SeifukuRoot)src\3DBaseCode;$(SeifukuRoot)src\Graphic;$(SeifukuRoot)src\C3_CORE_DLL;$(SeifukuRoot)src\TqPackage;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\include;$(SeifukuRoot)src\GraphicData;$(SeifukuRoot)src\BaseCode;$(SeifukuRoot)src\graphic;$(SeifukuRoot)src\C3_CORE_DLL\include;$(SeifukuRoot)src\TqPackage;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <UseFullPaths>true</UseFullPaths>
     </ClCompile>
     <Link>
       <AdditionalLibraryDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\lib\x86;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>$(SeifukuRoot)bin\$(Configuration)\GraphicData.lib;$(SeifukuRoot)bin\$(Configuration)\graphic.lib;d3d9.lib;$(SeifukuRoot)obj\graphicdata\$(Configuration)\BaseFunc.obj;$(SeifukuRoot)obj\graphicdata\$(Configuration)\MyIni.obj;$(SeifukuRoot)obj\graphicdata\$(Configuration)\StrRes.obj;winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>$(SeifukuRoot)bin\$(Configuration)\GraphicData.lib;$(SeifukuRoot)bin\$(Configuration)\graphic.lib;d3d9.lib;$(SeifukuRoot)obj\GraphicData\$(Configuration)\BaseFunc.obj;$(SeifukuRoot)obj\GraphicData\$(Configuration)\MyIni.obj;$(SeifukuRoot)obj\GraphicData\$(Configuration)\StrRes.obj;winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -43,7 +43,7 @@
     <ClCompile Include="StrRes_tests.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\GraphicData\graphicdata.vcxproj">
+    <ProjectReference Include="..\..\src\GraphicData\GraphicData.vcxproj">
       <Project>{A1B2C3D4-000C-4000-8000-00000000000C}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>

@@ -4,6 +4,7 @@
 #include "3droledata.h"
 #include "BkWnd.h"
 #include "BaseFunc.h"
+#include "SeifukuRuntime.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -212,8 +213,6 @@ CMyShellApp::CMyShellApp()
 	m_GemInfo[20].btWeaponSkill = 0 ;
 	m_GemInfo[20].strID = 10220 ;
 
-	for ( int i = 0; i < 14; i++ )
-		m_hCursor[i] = NULL ;
 	m_GemInfo[21].btAmount = 0 ;
 	m_GemInfo[21].btAtk = 0 ;
 	m_GemInfo[21].btHit = 0 ;
@@ -240,6 +239,21 @@ CMyShellApp::CMyShellApp()
 	m_GemInfo[23].btRoleExp = 0 ;
 	m_GemInfo[23].btWeaponSkill = 0 ;
 	m_GemInfo[23].strID = 10459 ;
+
+	m_hCursor[0] = NULL ;
+	m_hCursor[1] = NULL ;
+	m_hCursor[2] = NULL ;
+	m_hCursor[3] = NULL ;
+	m_hCursor[4] = NULL ;
+	m_hCursor[5] = NULL ;
+	m_hCursor[6] = NULL ;
+	m_hCursor[7] = NULL ;
+	m_hCursor[8] = NULL ;
+	m_hCursor[9] = NULL ;
+	m_hCursor[10] = NULL ;
+	m_hCursor[11] = NULL ;
+	m_hCursor[12] = NULL ;
+	m_hCursor[13] = NULL ;
 }
 
 CMyShellApp theApp;
@@ -248,6 +262,7 @@ CBkWnd *g_pBkWnd = NULL ;
 
 BOOL CMyShellApp::InitInstance()
 {
+	SeifukuRuntimeFaultsLikeVc6 ();
 	AfxEnableControlContainer();
 
 	GameDataSetQuery()->InitStrRes () ;
@@ -363,7 +378,19 @@ int CMyShellApp::ExitInstance()
 		g_pBkWnd->DestroyWindow () ;
 		delete g_pBkWnd ;
 	}
-	for ( int i = 0; i < 14; i++ )
-		::DestroyCursor ( m_hCursor[i] ) ;
+	::DestroyCursor ( m_hCursor[0] ) ;
+	::DestroyCursor ( m_hCursor[1] ) ;
+	::DestroyCursor ( m_hCursor[2] ) ;
+	::DestroyCursor ( m_hCursor[3] ) ;
+	::DestroyCursor ( m_hCursor[4] ) ;
+	::DestroyCursor ( m_hCursor[5] ) ;
+	::DestroyCursor ( m_hCursor[6] ) ;
+	::DestroyCursor ( m_hCursor[7] ) ;
+	::DestroyCursor ( m_hCursor[8] ) ;
+	::DestroyCursor ( m_hCursor[9] ) ;
+	::DestroyCursor ( m_hCursor[10] ) ;
+	::DestroyCursor ( m_hCursor[11] ) ;
+	::DestroyCursor ( m_hCursor[12] ) ;
+	::DestroyCursor ( m_hCursor[13] ) ;
 	return CWinApp::ExitInstance () ;
 }

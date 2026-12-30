@@ -3,7 +3,7 @@
 #include "GamePlayerSet.h"
 #include "Hero.h"
 #include "3droledata.H"
-#include "3DGameMap.h"
+#include "3dGameMap.h"
 #include "GameMsg.h"
 
 CMsgPlayer::CMsgPlayer()

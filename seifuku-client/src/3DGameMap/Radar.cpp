@@ -256,7 +256,7 @@ void CRadar::ShowHero(IAni* pAni)
 	CMyPos posRadar;
 	this->CellPos2RaderPos(pAni, posHero, posRadar);
 	char szAniFile[16] = "ani/MiniMap.ani";
-	char szAniIndex[8] = "hero";
+	char szAniIndex[] = "hero";
 	IAni* pAniHero = GameDataSetQuery()->GetDataAni(szAniFile, szAniIndex);
 	if(!pAniHero)
 		return;

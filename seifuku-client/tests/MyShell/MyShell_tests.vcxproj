@@ -12,7 +12,7 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{A1B2C3D4-0006-4000-8000-000000000006}</ProjectGuid>
-    <RootNamespace>client_tests</RootNamespace>
+    <RootNamespace>MyShell_tests</RootNamespace>
     <Keyword>Win32Proj</Keyword>
     <ProjectSubType>NativeUnitTestProject</ProjectSubType>
   </PropertyGroup>
@@ -29,7 +29,7 @@
   <Import Project="..\..\props\seifuku.props" />
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\include;$(SeifukuRoot)src\MyShell;$(SeifukuRoot)src\3DRole;$(SeifukuRoot)src\3DRole\Network;$(SeifukuRoot)src\3DGameMap;$(SeifukuRoot)src\3DBaseCode;$(SeifukuRoot)src\Graphic;$(SeifukuRoot)src\GraphicData;$(SeifukuRoot)src\GameData;$(SeifukuRoot)src\GameInput;$(SeifukuRoot)src\Role3D;$(SeifukuRoot)src\RoleView;$(SeifukuRoot)src\C3_CORE_DLL;$(SeifukuRoot)src\NDSound;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\include;$(SeifukuRoot)src\MyShell;$(SeifukuRoot)src\3DRole;$(SeifukuRoot)src\3DRole\Network;$(SeifukuRoot)src\3DGameMap;$(SeifukuRoot)src\BaseCode;$(SeifukuRoot)src\graphic;$(SeifukuRoot)src\GraphicData;$(SeifukuRoot)src\GameData;$(SeifukuRoot)src\GameInput;$(SeifukuRoot)src\Role3D;$(SeifukuRoot)src\RoleView;$(SeifukuRoot)src\C3_CORE_DLL\include;$(SeifukuRoot)src\NDSound;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <UseFullPaths>true</UseFullPaths>
     </ClCompile>
     <Link>
@@ -43,32 +43,33 @@ copy /Y "$(ProjectDir)fixtures\ini\LevExp.dat" "$(OutDir)ini\LevExp.dat" &gt;nul
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\MyShell\clientlib.vcxproj">
+    <ProjectReference Include="..\..\src\MyShell\ClientLib.vcxproj">
       <Project>{A1B2C3D4-0007-4000-8000-000000000007}</Project>
     </ProjectReference>
-    <ProjectReference Include="..\..\src\GraphicData\graphicdata.vcxproj">
+    <ProjectReference Include="..\..\src\GraphicData\GraphicData.vcxproj">
       <Project>{A1B2C3D4-000C-4000-8000-00000000000C}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>
-    <ProjectReference Include="..\..\src\GameData\gamedata.vcxproj">
+    <ProjectReference Include="..\..\src\GameData\GameData.vcxproj">
       <Project>{A1B2C3D4-000E-4000-8000-00000000000E}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>
-    <ProjectReference Include="..\..\src\GameInput\gameinput.vcxproj">
+    <ProjectReference Include="..\..\src\GameInput\GameInput.vcxproj">
       <Project>{A1B2C3D4-0010-4000-8000-000000000010}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>
-    <ProjectReference Include="..\..\src\Role3D\role3d.vcxproj">
+    <ProjectReference Include="..\..\src\Role3D\Role3D.vcxproj">
       <Project>{A1B2C3D4-0012-4000-8000-000000000012}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>
-    <ProjectReference Include="..\..\src\RoleView\roleview.vcxproj">
+    <ProjectReference Include="..\..\src\RoleView\RoleView.vcxproj">
       <Project>{A1B2C3D4-0014-4000-8000-000000000014}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="BaseFunc_tests.cpp" />
+    <ClCompile Include="SeifukuRuntime_tests.cpp" />
     <ClCompile Include="GameMsg_tests.cpp" />
     <ClCompile Include="NetMsg_tests.cpp" />
     <ClCompile Include="FloatingStr_tests.cpp" />
@@ -294,7 +295,7 @@ copy /Y "$(ProjectDir)fixtures\ini\LevExp.dat" "$(OutDir)ini\LevExp.dat" &gt;nul
     <ClCompile Include="Path_bodies_tests.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\MyShell\client.vcxproj">
+    <ProjectReference Include="..\..\src\MyShell\MyShell.vcxproj">
       <Project>{A1B2C3D4-0005-4000-8000-000000000005}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>

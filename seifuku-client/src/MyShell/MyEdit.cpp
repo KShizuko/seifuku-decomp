@@ -37,6 +37,7 @@ BEGIN_MESSAGE_MAP(CMyEdit, CEdit)
 	ON_WM_ENABLE()
 	ON_WM_KILLFOCUS()
 	ON_WM_SETFOCUS()
+	ON_WM_CTLCOLOR()
 END_MESSAGE_MAP()
 
 void CMyEdit::OnDrawItem(int nIDCtl, LPDRAWITEMSTRUCT lpDrawItemStruct)
@@ -464,4 +465,10 @@ LRESULT CMyEdit::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 	}
 
 	return CEdit::WindowProc(message, wParam, lParam);
+}
+
+HBRUSH CMyEdit::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor)
+{
+	pDC->SetBkMode ( TRANSPARENT ) ;
+	return NULL ;
 }

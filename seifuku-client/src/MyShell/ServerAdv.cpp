@@ -84,9 +84,9 @@ void CServerAdv::Init(BOOL b1024)
 	if(!bDownload)
 		return;
 
-	CInternetSession	session;
 	try
 	{
+		CInternetSession	session;
 		CInternetFile* file = (CInternetFile*)session.OpenURL(szUrl);
 		if(file)
 		{

@@ -1,4 +1,4 @@
-#include "BaseFunc.h"
+#include "basefunc.H"
 #include "nd_bitmap.H"
 #include "GameMsg.h"
 #include "Player.h"
@@ -350,7 +350,7 @@ BOOL CGameMsgUnit::GetText(char* pszText)
 {
 	if(pszText == NULL)
 		return false;
-	char szTemp[_MAX_WORDSSIZE * 2]="";
+	char szTemp[_MAX_WORDSSIZE * 2];
 	switch(m_unTxtAttribute)
 	{
 	case _TXTATR_SYSTEM:
@@ -547,7 +547,7 @@ void CGameMsg::Show(BOOL bCapture)
 	}
 	catch(...)
 	{
-		char szTemp[384];
+		char szTemp[256];
 		sprintf(szTemp, "Display system area message,Amount=%d,DequeIndex=%d,MsgIndex=%d", m_nSysAreaAmount, m_nSysAreaShowIndex[i * 2], m_nSysAreaShowIndex[i * 2 + 1]);
 		::MessageBox(g_hGameWnd, szTemp, "Error", MB_OK);
 		return;
@@ -582,7 +582,7 @@ void CGameMsg::Show(BOOL bCapture)
 	}
 	catch(...)
 	{
-		char szTemp[384];
+		char szTemp[256];
 		sprintf(szTemp, "Display manage area message,Amount=%d,DequeIndex=%d,MsgIndex=%d", m_nManAreaAmount, m_nManAreaShowIndex[i * 2], m_nManAreaShowIndex[i * 2 + 1]);
 		::MessageBox(g_hGameWnd, szTemp, "Error", MB_OK);
 		return;
@@ -625,7 +625,7 @@ void CGameMsg::Show(BOOL bCapture)
 	}
 	catch(...)
 	{
-		char szTemp[384];
+		char szTemp[256];
 		sprintf(szTemp, "Display normal area message,Amount=%d,DequeIndex=%d,MsgIndex=%d", m_nNorAreaAmount, m_nNorAreaShowIndex[i * 2], m_nNorAreaShowIndex[i * 2 + 1]);
 		::MessageBox(g_hGameWnd, szTemp, "Error", MB_OK);
 		return;
@@ -725,7 +725,7 @@ BOOL CGameMsg::AddMsg ( const char *pszSender,
 	pNewMsg->m_bSuper		= false;
 	if ( pNewMsg->m_unTxtAttribute == _TXTATR_LEAVEWORD )
 	{
-		if ( strcmp( pszSender, g_objHero.GetName() ) != 0 )
+		if ( strcmp( pNewMsg->m_szSender, g_objHero.GetName() ) != 0 )
 			m_objChatLog.LogLeaveWord ( pNewMsg ) ;
 		SAFE_DELETE( pNewMsg ) ;
 		return true;
@@ -740,7 +740,7 @@ BOOL CGameMsg::AddMsg ( const char *pszSender,
 	}
 	catch(...)
 	{
-		char szErr[256];
+		char szErr[128];
 		sprintf(szErr, "DequeMsg%d push_back error", nDequeIndex);
 		::MessageBox(g_hGameWnd, szErr, "Error", MB_OK);
 		return false;
@@ -755,7 +755,7 @@ BOOL CGameMsg::AddMsg ( const char *pszSender,
 		}
 		catch(...)
 		{
-			char szErr[256];
+			char szErr[128];
 			sprintf(szErr, "DequeMsg%d SAFE_DELETE or pop_front error", nDequeIndex);
 			::MessageBox(g_hGameWnd, szErr, "Error", MB_OK);
 			return false;
@@ -840,7 +840,7 @@ BOOL CGameMsg::AddMsg ( const char* pszMsg,
 	}
 	catch(...)
 	{
-		char szErr[256];
+		char szErr[128];
 		sprintf(szErr, "DequeMsg%d push_back error", nDequeIndex);
 		::MessageBox(g_hGameWnd, szErr, "Error", MB_OK);
 		return false;
@@ -855,7 +855,7 @@ BOOL CGameMsg::AddMsg ( const char* pszMsg,
 		}
 		catch(...)
 		{
-			char szErr[256];
+			char szErr[128];
 			sprintf(szErr, "DequeMsg%d SAFE_DELETE or pop_front error", nDequeIndex);
 			::MessageBox(g_hGameWnd, szErr, "Error", MB_OK);
 			return false;

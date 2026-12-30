@@ -1,4 +1,4 @@
-#include "BaseFunc.h"
+#include "basefunc.h"
 #include "TxtMsgSet.h"
 #include "Entrance.h"
 

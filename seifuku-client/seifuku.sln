@@ -2,110 +2,110 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ndsound", "src\NDSound\ndsound.vcxproj", "{A1B2C3D4-0001-4000-8000-000000000001}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "NDSound", "src\NDSound\NDSound.vcxproj", "{A1B2C3D4-0001-4000-8000-000000000001}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ndsound_tests", "tests\NDSound\ndsound_tests.vcxproj", "{A1B2C3D4-0002-4000-8000-000000000002}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "NDSound_tests", "tests\NDSound\NDSound_tests.vcxproj", "{A1B2C3D4-0002-4000-8000-000000000002}"
 	ProjectSection(ProjectDependencies) = postProject
 		{A1B2C3D4-0001-4000-8000-000000000001} = {A1B2C3D4-0001-4000-8000-000000000001}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "freetype", "src\FreeType\freetype.vcxproj", "{A1B2C3D4-0018-4000-8000-000000000018}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "FreeType", "src\FreeType\FreeType.vcxproj", "{A1B2C3D4-0018-4000-8000-000000000018}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "c3core", "src\C3_CORE_DLL\c3core.vcxproj", "{A1B2C3D4-0003-4000-8000-000000000003}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "C3_CORE_DLL", "src\C3_CORE_DLL\C3_CORE_DLL.vcxproj", "{A1B2C3D4-0003-4000-8000-000000000003}"
 	ProjectSection(ProjectDependencies) = postProject
 		{A1B2C3D4-0008-4000-8000-000000000008} = {A1B2C3D4-0008-4000-8000-000000000008}
 		{A1B2C3D4-0018-4000-8000-000000000018} = {A1B2C3D4-0018-4000-8000-000000000018}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "c3core_tests", "tests\C3_CORE_DLL\c3core_tests.vcxproj", "{A1B2C3D4-0004-4000-8000-000000000004}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "C3_CORE_DLL_tests", "tests\C3_CORE_DLL\C3_CORE_DLL_tests.vcxproj", "{A1B2C3D4-0004-4000-8000-000000000004}"
 	ProjectSection(ProjectDependencies) = postProject
 		{A1B2C3D4-0003-4000-8000-000000000003} = {A1B2C3D4-0003-4000-8000-000000000003}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "clientlib", "src\MyShell\clientlib.vcxproj", "{A1B2C3D4-0007-4000-8000-000000000007}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ClientLib", "src\MyShell\ClientLib.vcxproj", "{A1B2C3D4-0007-4000-8000-000000000007}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "client", "src\MyShell\client.vcxproj", "{A1B2C3D4-0005-4000-8000-000000000005}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MyShell", "src\MyShell\MyShell.vcxproj", "{A1B2C3D4-0005-4000-8000-000000000005}"
 	ProjectSection(ProjectDependencies) = postProject
 		{A1B2C3D4-0001-4000-8000-000000000001} = {A1B2C3D4-0001-4000-8000-000000000001}
 		{A1B2C3D4-0003-4000-8000-000000000003} = {A1B2C3D4-0003-4000-8000-000000000003}
 		{A1B2C3D4-0007-4000-8000-000000000007} = {A1B2C3D4-0007-4000-8000-000000000007}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "client_tests", "tests\MyShell\client_tests.vcxproj", "{A1B2C3D4-0006-4000-8000-000000000006}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MyShell_tests", "tests\MyShell\MyShell_tests.vcxproj", "{A1B2C3D4-0006-4000-8000-000000000006}"
 	ProjectSection(ProjectDependencies) = postProject
 		{A1B2C3D4-0005-4000-8000-000000000005} = {A1B2C3D4-0005-4000-8000-000000000005}
 		{A1B2C3D4-0007-4000-8000-000000000007} = {A1B2C3D4-0007-4000-8000-000000000007}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "tqpackage", "src\TqPackage\tqpackage.vcxproj", "{A1B2C3D4-0008-4000-8000-000000000008}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TqPackage", "src\TqPackage\TqPackage.vcxproj", "{A1B2C3D4-0008-4000-8000-000000000008}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "tqpackage_tests", "tests\TqPackage\tqpackage_tests.vcxproj", "{A1B2C3D4-0009-4000-8000-000000000009}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TqPackage_tests", "tests\TqPackage\TqPackage_tests.vcxproj", "{A1B2C3D4-0009-4000-8000-000000000009}"
 	ProjectSection(ProjectDependencies) = postProject
 		{A1B2C3D4-0008-4000-8000-000000000008} = {A1B2C3D4-0008-4000-8000-000000000008}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "datathread", "src\DataThread\datathread.vcxproj", "{A1B2C3D4-0016-4000-8000-000000000016}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "DataThread", "src\DataThread\DataThread.vcxproj", "{A1B2C3D4-0016-4000-8000-000000000016}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "datathread_tests", "tests\DataThread\datathread_tests.vcxproj", "{A1B2C3D4-0017-4000-8000-000000000017}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "DataThread_tests", "tests\DataThread\DataThread_tests.vcxproj", "{A1B2C3D4-0017-4000-8000-000000000017}"
 	ProjectSection(ProjectDependencies) = postProject
 		{A1B2C3D4-0016-4000-8000-000000000016} = {A1B2C3D4-0016-4000-8000-000000000016}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "graphic", "src\Graphic\graphic.vcxproj", "{A1B2C3D4-000A-4000-8000-00000000000A}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "graphic", "src\graphic\graphic.vcxproj", "{A1B2C3D4-000A-4000-8000-00000000000A}"
 	ProjectSection(ProjectDependencies) = postProject
 		{A1B2C3D4-0003-4000-8000-000000000003} = {A1B2C3D4-0003-4000-8000-000000000003}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "graphic_tests", "tests\Graphic\graphic_tests.vcxproj", "{A1B2C3D4-000B-4000-8000-00000000000B}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "graphic_tests", "tests\graphic\graphic_tests.vcxproj", "{A1B2C3D4-000B-4000-8000-00000000000B}"
 	ProjectSection(ProjectDependencies) = postProject
 		{A1B2C3D4-000A-4000-8000-00000000000A} = {A1B2C3D4-000A-4000-8000-00000000000A}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "graphicdata", "src\GraphicData\graphicdata.vcxproj", "{A1B2C3D4-000C-4000-8000-00000000000C}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GraphicData", "src\GraphicData\GraphicData.vcxproj", "{A1B2C3D4-000C-4000-8000-00000000000C}"
 	ProjectSection(ProjectDependencies) = postProject
 		{A1B2C3D4-000A-4000-8000-00000000000A} = {A1B2C3D4-000A-4000-8000-00000000000A}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "graphicdata_tests", "tests\GraphicData\graphicdata_tests.vcxproj", "{A1B2C3D4-000D-4000-8000-00000000000D}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GraphicData_tests", "tests\GraphicData\GraphicData_tests.vcxproj", "{A1B2C3D4-000D-4000-8000-00000000000D}"
 	ProjectSection(ProjectDependencies) = postProject
 		{A1B2C3D4-000C-4000-8000-00000000000C} = {A1B2C3D4-000C-4000-8000-00000000000C}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "gamedata", "src\GameData\gamedata.vcxproj", "{A1B2C3D4-000E-4000-8000-00000000000E}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GameData", "src\GameData\GameData.vcxproj", "{A1B2C3D4-000E-4000-8000-00000000000E}"
 	ProjectSection(ProjectDependencies) = postProject
 		{A1B2C3D4-000C-4000-8000-00000000000C} = {A1B2C3D4-000C-4000-8000-00000000000C}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "gamedata_tests", "tests\GameData\gamedata_tests.vcxproj", "{A1B2C3D4-000F-4000-8000-00000000000F}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GameData_tests", "tests\GameData\GameData_tests.vcxproj", "{A1B2C3D4-000F-4000-8000-00000000000F}"
 	ProjectSection(ProjectDependencies) = postProject
 		{A1B2C3D4-000E-4000-8000-00000000000E} = {A1B2C3D4-000E-4000-8000-00000000000E}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "gameinput", "src\GameInput\gameinput.vcxproj", "{A1B2C3D4-0010-4000-8000-000000000010}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GameInput", "src\GameInput\GameInput.vcxproj", "{A1B2C3D4-0010-4000-8000-000000000010}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "gameinput_tests", "tests\GameInput\gameinput_tests.vcxproj", "{A1B2C3D4-0011-4000-8000-000000000011}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GameInput_tests", "tests\GameInput\GameInput_tests.vcxproj", "{A1B2C3D4-0011-4000-8000-000000000011}"
 	ProjectSection(ProjectDependencies) = postProject
 		{A1B2C3D4-0010-4000-8000-000000000010} = {A1B2C3D4-0010-4000-8000-000000000010}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "role3d", "src\Role3D\role3d.vcxproj", "{A1B2C3D4-0012-4000-8000-000000000012}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Role3D", "src\Role3D\Role3D.vcxproj", "{A1B2C3D4-0012-4000-8000-000000000012}"
 	ProjectSection(ProjectDependencies) = postProject
 		{A1B2C3D4-000A-4000-8000-00000000000A} = {A1B2C3D4-000A-4000-8000-00000000000A}
 		{A1B2C3D4-000C-4000-8000-00000000000C} = {A1B2C3D4-000C-4000-8000-00000000000C}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "role3d_tests", "tests\Role3D\role3d_tests.vcxproj", "{A1B2C3D4-0013-4000-8000-000000000013}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Role3D_tests", "tests\Role3D\Role3D_tests.vcxproj", "{A1B2C3D4-0013-4000-8000-000000000013}"
 	ProjectSection(ProjectDependencies) = postProject
 		{A1B2C3D4-0012-4000-8000-000000000012} = {A1B2C3D4-0012-4000-8000-000000000012}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "roleview", "src\RoleView\roleview.vcxproj", "{A1B2C3D4-0014-4000-8000-000000000014}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RoleView", "src\RoleView\RoleView.vcxproj", "{A1B2C3D4-0014-4000-8000-000000000014}"
 	ProjectSection(ProjectDependencies) = postProject
 		{A1B2C3D4-0012-4000-8000-000000000012} = {A1B2C3D4-0012-4000-8000-000000000012}
 		{A1B2C3D4-000E-4000-8000-00000000000E} = {A1B2C3D4-000E-4000-8000-00000000000E}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "roleview_tests", "tests\RoleView\roleview_tests.vcxproj", "{A1B2C3D4-0015-4000-8000-000000000015}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RoleView_tests", "tests\RoleView\RoleView_tests.vcxproj", "{A1B2C3D4-0015-4000-8000-000000000015}"
 	ProjectSection(ProjectDependencies) = postProject
 		{A1B2C3D4-0014-4000-8000-000000000014} = {A1B2C3D4-0014-4000-8000-000000000014}
 	EndProjectSection

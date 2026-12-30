@@ -12,7 +12,7 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{A1B2C3D4-0002-4000-8000-000000000002}</ProjectGuid>
-    <RootNamespace>ndsound_tests</RootNamespace>
+    <RootNamespace>NDSound_tests</RootNamespace>
     <Keyword>Win32Proj</Keyword>
     <ProjectSubType>NativeUnitTestProject</ProjectSubType>
   </PropertyGroup>
@@ -33,7 +33,7 @@
     </ClCompile>
     <Link>
       <AdditionalLibraryDirectories>$(VCInstallDir)Auxiliary\VS\UnitTest\lib\x86;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>$(SeifukuRoot)obj\ndsound\$(Configuration)\dsutil.obj;$(SeifukuRoot)obj\ndsound\$(Configuration)\media.obj;$(SeifukuRoot)obj\ndsound\$(Configuration)\dmutil.obj;$(SeifukuRoot)obj\ndsound\$(Configuration)\3DSound.obj;$(SeifukuRoot)obj\ndsound\$(Configuration)\NDsound.obj;dsound.lib;dxguid.lib;winmm.lib;ole32.lib;strmiids.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>$(SeifukuRoot)obj\NDSound\$(Configuration)\dsutil.obj;$(SeifukuRoot)obj\NDSound\$(Configuration)\media.obj;$(SeifukuRoot)obj\NDSound\$(Configuration)\dmutil.obj;$(SeifukuRoot)obj\NDSound\$(Configuration)\3DSound.obj;$(SeifukuRoot)obj\NDSound\$(Configuration)\NDsound.obj;dsound.lib;dxguid.lib;winmm.lib;ole32.lib;strmiids.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -46,7 +46,7 @@
     <ClCompile Include="3DSound_tests.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\NDSound\ndsound.vcxproj">
+    <ProjectReference Include="..\..\src\NDSound\NDSound.vcxproj">
       <Project>{A1B2C3D4-0001-4000-8000-000000000001}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>

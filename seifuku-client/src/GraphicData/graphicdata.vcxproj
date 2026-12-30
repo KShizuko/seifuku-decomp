@@ -12,7 +12,7 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{A1B2C3D4-000C-4000-8000-00000000000C}</ProjectGuid>
-    <RootNamespace>graphicdata</RootNamespace>
+    <RootNamespace>GraphicData</RootNamespace>
     <Keyword>Win32Proj</Keyword>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -30,7 +30,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(SeifukuRoot)src\3DBaseCode;$(SeifukuRoot)src\Graphic;$(SeifukuRoot)src\C3_CORE_DLL;$(SeifukuRoot)src\TqPackage;$(SeifukuRoot)src\DataThread;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(SeifukuRoot)src\BaseCode;$(SeifukuRoot)src\graphic;$(SeifukuRoot)src\C3_CORE_DLL\include;$(SeifukuRoot)src\TqPackage;$(SeifukuRoot)src\DataThread;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>GRAPHICDATA_EXPORTS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
@@ -39,21 +39,21 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="DllMain.cpp" />
-    <ClCompile Include="..\Graphic\BaseFunc.cpp" />
-    <ClInclude Include="..\Graphic\BaseFunc.h" />
-    <ClCompile Include="..\3DBaseCode\MyIni.cpp" />
-    <ClInclude Include="..\3DBaseCode\MyIni.h" />
+    <ClCompile Include="..\graphic\BaseFunc.cpp" />
+    <ClInclude Include="..\graphic\BaseFunc.h" />
+    <ClCompile Include="..\BaseCode\MyIni.cpp" />
+    <ClInclude Include="..\BaseCode\MyIni.h" />
     <ClCompile Include="GameDataSet.cpp" />
     <ClInclude Include="GameDataSet.h" />
     <ClCompile Include="StrRes.cpp" />
     <ClInclude Include="StrRes.h" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Graphic\graphic.vcxproj">
+    <ProjectReference Include="..\graphic\graphic.vcxproj">
       <Project>{A1B2C3D4-000A-4000-8000-00000000000A}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>
-    <ProjectReference Include="..\DataThread\datathread.vcxproj">
+    <ProjectReference Include="..\DataThread\DataThread.vcxproj">
       <Project>{A1B2C3D4-0016-4000-8000-000000000016}</Project>
       <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>

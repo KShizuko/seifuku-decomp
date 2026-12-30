@@ -1,8 +1,8 @@
-#include "3DGameMap.h"
-#include "Rose.h"
+#include "3dgamemap.h"
+#include "rose.h"
 #include <math.h>
-#include "SkyLayer.h"
-#include "SkyRose.h"
+#include "skylayer.h"
+#include "skyrose.h"
 #include "gamedataset.h"
 
 BOOL CRose::Create(int iWorldX, int iWorldY,int iTargetX, int iTargetY,int iStep)

@@ -1,6 +1,6 @@
 #include "MsgDice.h"
 #include "Hero.h"
-#include "GameMsg.h"
+#include "gamemsg.h"
 #include "gamedataset.h"
 
 #include "GamePlayerSet.h"

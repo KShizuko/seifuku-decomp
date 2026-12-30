@@ -30,6 +30,8 @@ private:
 	int					m_nTime ;
 	int					m_nPayTime ;
 	int					m_nBlessTime ;
+	int					m_nReserved1 ;
+	int					m_nReserved2 ;
 public:
 	enum { IDD = IDD_DIALOG_EXERCISE };
 	CMyStatic			m_StaSettle2 ;

@@ -1,8 +1,8 @@
 #ifndef HEADER_FLOOR_KATTY
 #define HEADER_FLOOR_KATTY
-#include "MapLayer.h"
-#include "PatternRose.h"
-#include "Rose.h"
+#include "maplayer.h"
+#include "patternRose.h"
+#include "rose.h"
 #include <deque>
 #include "Ani.h"
 

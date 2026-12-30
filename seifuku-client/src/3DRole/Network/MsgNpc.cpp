@@ -1,6 +1,6 @@
 #include "AllMsg.h"
-#include "3DGameMap.h"
-#include "GamePlayerSet.h"
+#include "3dGameMap.h"
+#include "GamePlayerset.h"
 #include "Role.h"
 #include "Hero.h"
 

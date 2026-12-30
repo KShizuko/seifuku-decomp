@@ -5,7 +5,7 @@
 #pragma once
 #endif
 
-#include "BaseFunc.h"
+#include "basefunc.h"
 #include "ImageStringEx.h"
 
 class CImageString
